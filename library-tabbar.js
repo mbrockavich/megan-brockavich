@@ -151,4 +151,11 @@
     document.body.appendChild(overlay);
   }
   if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+
+  // Keep a saved copy of the Library on the phone so it opens fast (see library-sw.js)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(new URL('library-sw.js', base).href).catch(() => {});
+    });
+  }
 })();
