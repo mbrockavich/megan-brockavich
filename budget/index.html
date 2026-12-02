@@ -114,6 +114,10 @@
   .fact .k { font-size: 12px; color: var(--sub); } .fact .v { font-weight: 700; font-size: 17px; margin-top: 2px; }
   .tag { display: inline-block; font-size: 13px; font-weight: 600; background: var(--bg); padding: 4px 9px; border-radius: 8px; color: var(--sub); margin: 10px 6px 0 0; }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--vc, var(--faint)); flex: none; }
+  .bubble { background: var(--brand); color: #fff; border-radius: 18px 18px 4px 18px; padding: 10px 14px; margin: 0 0 10px auto; max-width: 85%; width: fit-content; font-size: 15px; white-space: pre-wrap; }
+  .reply .ans { font-size: 15px; color: var(--ink); white-space: pre-wrap; margin-top: 6px; }
+  .reply h3 { font-size: 19px; margin: 8px 0 4px; letter-spacing: -0.01em; }
+  #c-q { width: 100%; font: inherit; font-size: 16px; resize: vertical; }
   .thinking { display: flex; align-items: center; gap: 10px; color: var(--sub); }
   .spin { width: 18px; height: 18px; border: 2.5px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -223,6 +227,17 @@
 
     <!-- ASK -->
     <section class="view" id="v-ask">
+      <div class="seg" id="askMode" style="margin-bottom:12px"><button data-who="chat" class="on">Ask anything</button><button data-who="buy">Quick buy check</button></div>
+      <div id="chatWrap">
+        <div id="thread"></div>
+        <div class="card" id="chatBox">
+          <div class="chips" id="starters" style="margin-bottom:12px"></div>
+          <div class="field"><textarea id="c-q" rows="2" placeholder="Where do we stand? When can we do something? What are you about to buy?"></textarea></div>
+          <button class="btn" id="chatBtn" style="margin-top:12px">Ask</button>
+          <button class="btn plain hidden" id="chatNew" style="margin-top:6px">Start a new conversation</button>
+        </div>
+      </div>
+      <div id="buyWrap" class="hidden">
       <div class="card" id="askForm">
         <div class="field"><span class="label">What is it?</span><input id="q-item" placeholder="A new hammer, concert tickets…" autocomplete="off" /></div>
         <div class="field" style="margin-top:12px"><span class="label">Price</span><div class="price"><span>$</span><input id="q-price" inputmode="decimal" placeholder="0" class="num" /></div></div>
@@ -232,6 +247,7 @@
         <button class="btn" id="askBtn" style="margin-top:16px">Ask</button>
       </div>
       <div id="answer"></div>
+      </div>
     </section>
 
     <!-- LATER -->
@@ -565,11 +581,67 @@ function showAnswer(a) {
   if (!DEMO) refresh();
 
 }
+/* ===== ask anything (chat) ===== */
+let chatTurns = [];
+const STARTERS = ['Where do we stand this week?', "I'm about to buy something", "What's coming up before payday?", 'When can we get the new phones?'];
+function renderStarters() {
+  $('starters').innerHTML = chatTurns.length ? '' : STARTERS.map(s => `<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('');
+  $('starters').querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
+    if (/about to buy/.test(b.dataset.q)) { $('c-q').value = "I'm about to buy "; $('c-q').focus(); return; }
+    sendChat(b.dataset.q);
+  });
+  $('chatNew').classList.toggle('hidden', !chatTurns.length);
+}
+function replyCard(a) {
+  const facts = (a.numbers || []).map(n => `<div class="fact"><div class="k">${esc(n.label)}</div><div class="v num">${esc(n.value)}</div></div>`).join('');
+  const hasVerdict = a.verdict && a.verdict !== 'none';
+  const canWait = a.item && a.check_back_date && a.check_back_date > todayISO() && ['tight', 'not_yet', 'yes'].includes(a.verdict);
+  const id = 'r' + Math.random().toString(36).slice(2, 8);
+  const html = `<div class="card reply answer ${hasVerdict ? 'v-' + esc(a.verdict) : ''}" id="${id}">
+    ${hasVerdict ? `<span class="verdict">${esc(VERDICT[a.verdict] || a.verdict)}</span>` : ''}
+    <h3>${esc(a.headline)}</h3>
+    <div class="ans">${esc(a.answer)}</div>
+    ${facts ? `<div class="facts">${facts}</div>` : ''}
+    ${canWait ? `<div class="sub" style="margin-top:12px">${a.verdict === 'yes' ? 'Or wait' : 'Best time'}: <b>${nice(a.check_back_date)}</b>${a.check_back_why ? ', ' + esc(a.check_back_why) : ''}</div><button class="btn ${a.verdict === 'yes' ? 'ghost' : ''}" data-wait style="margin-top:10px">Wait, and add to Todoist</button>` : ''}
+    ${(a.follow_ups || []).length ? `<div class="chips" style="margin-top:12px">${a.follow_ups.map(f => `<button class="chip" data-f="${esc(f)}">${esc(f)}</button>`).join('')}</div>` : ''}
+  </div>`;
+  return { id, html, canWait };
+}
+async function sendChat(q) {
+  q = (q || $('c-q').value).trim(); if (!q) return;
+  $('c-q').value = ''; chatTurns.push({ role: 'user', content: q });
+  $('thread').insertAdjacentHTML('beforeend', `<div class="bubble">${esc(q)}</div><div class="card thinking" id="chatThinking"><div class="spin"></div>Checking the numbers…</div>`);
+  renderStarters(); $('chatBtn').disabled = true;
+  $('chatThinking').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  try {
+    const a = await api('POST', '/chat', { messages: chatTurns });
+    chatTurns.push({ role: 'assistant', content: `${a.headline}\n${a.answer}` });
+    $('chatThinking').remove();
+    const r = replyCard(a);
+    $('thread').insertAdjacentHTML('beforeend', r.html);
+    const el = $(r.id);
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => sendChat(b.dataset.f));
+    if (r.canWait) el.querySelector('[data-wait]').onclick = async e => {
+      const btn = e.currentTarget; btn.disabled = true;
+      try { await api('POST', '/remind', { item: a.item, price: a.price, reason: a.answer, why: a.check_back_why, date: a.check_back_date }); btn.textContent = `Waiting until ${nice(a.check_back_date)} ✓`; toast('Added to Todoist'); refresh(); }
+      catch (err) { toast(err.message); btn.disabled = false; }
+    };
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    chatTurns.pop(); $('chatThinking').outerHTML = `<div class="card"><div class="err">${esc(err.message)}</div></div>`;
+  }
+  $('chatBtn').disabled = false; renderStarters();
+}
+$('chatBtn').onclick = () => sendChat();
+$('c-q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
+$('chatNew').onclick = () => { chatTurns = []; $('thread').innerHTML = ''; renderStarters(); $('c-q').focus(); };
+seg('askMode', m => { $('chatWrap').classList.toggle('hidden', m !== 'chat'); $('buyWrap').classList.toggle('hidden', m === 'chat'); });
+renderStarters();
 $('askBtn').onclick = () => doAsk();
 $('q-price').addEventListener('keydown', e => { if (e.key === 'Enter') doAsk(); });
 
 /* ===== navigation ===== */
-const TITLES = { home: 'Today', ask: 'Can I buy this?', later: 'Later', rules: 'Rules' };
+const TITLES = { home: 'Today', ask: 'Ask', later: 'Later', rules: 'Rules' };
 function go(v) {
   document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
@@ -614,12 +686,17 @@ if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.
 
 /* ===== demo mode (?demo): sample numbers, canned answers, nothing leaves the phone ===== */
 async function demoApi(method, path, data) {
-  await new Promise(r => setTimeout(r, path === '/ask' ? 900 : 150));
+  await new Promise(r => setTimeout(r, path === '/ask' || path === '/chat' ? 900 : 150));
   if (path === '/login') return { token: 'demo', who: 'megan' };
   if (path === '/data') return state && state._demo ? state : DEMO_DATA();
   if (path === '/remind') { state.checkBacks = [...(state.checkBacks || []), { id: 'd' + Date.now(), title: `Revisit: ${data.item} ($${data.price})`, notes: data.link ? 'Link: ' + data.link : '', due: data.date }]; return { ok: true }; }
   if (path === '/done') return { ok: true };
   if (path === '/rules') { if (data.editPin !== '0000') throw new Error('Edit PIN didn\'t match. (Demo PIN is 0000.)'); return { ok: true, rules: { ...data.rules, updated_at: new Date().toISOString(), updated_by: 'Megan (app)' } }; }
+  if (path === '/chat') {
+    const q = (data.messages[data.messages.length - 1].content || '').toLowerCase();
+    if (/buy|get|order/.test(q)) return { verdict: 'tight', item: 'Wax melts', price: 50, headline: 'You can, but it uses half the week.', answer: 'You have $95 left for everyday stuff through Sunday. $50 would leave $45, about $9 a day.', numbers: [{ label: 'Left this week', value: '$95' }, { label: 'After', value: '$45' }], check_back_date: '2026-12-07', check_back_why: 'the week resets Monday', follow_ups: ['What if I wait until Monday?', 'Where do we stand this week?'] };
+    return { verdict: 'none', headline: 'You have $95 for everyday stuff through Sunday.', answer: 'That is about $19 a day. December is planned to end about $900 over, and it is on plan so far.', numbers: [{ label: 'Left this week', value: '$95' }, { label: 'Per day', value: '$19' }], follow_ups: ["What's coming up before payday?", 'Can I get takeout tonight?'] };
+  }
   if (path === '/ask') {
     const it = data.item.toLowerCase(), p = data.price, ctx = (data.context || '').toLowerCase();
     if (/nail/.test(it)) return { needs_clarification: false, verdict: 'yes', bucket: 'Household', category: 'Personal care', matched_planned: { name: 'Nails', date: '2026-11-15', amount: 100 }, headline: 'Already planned for tomorrow. Go ahead.', reason: `Nails on 11/15 for $100 is already in Upcoming Spends, so it is already counted in your $122/day. ${p > 100 ? money(p - 100) + ' over the plan comes out of the pace.' : 'Nothing new to take out.'}`, numbers: [{ label: 'Planned', value: '$100' }, { label: 'New money', value: money(Math.max(0, p - 100)) }], card: 'Apple Card' };
