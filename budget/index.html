@@ -344,7 +344,15 @@ async function api(method, path, data) {
   const res = await fetch(API + path, { method, headers: { 'Content-Type': 'application/json', ...(session ? { Authorization: 'Bearer ' + session.token } : {}) }, body: data ? JSON.stringify(data) : undefined });
   const j = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== '/login') { logout(); throw new Error('Please log in again.'); }
-  if (!res.ok) throw new Error(j.error || 'Something went wrong.');
+  if (!res.ok) {
+    const d = String(j.detail || '');
+    let msg = j.error || 'Something went wrong.';
+    if (/credit balance|billing/i.test(d)) msg = 'The Claude account for Afford It is out of credit. Add a little at platform.claude.com > Billing, then try again.';
+    else if (/401|authentication|invalid x-api-key|api key/i.test(d)) msg = 'The Claude API key for Afford It isn\'t working (it may have expired). It needs to be renewed in Cloudflare.';
+    else if (/429|rate limit|overloaded|529/i.test(d)) msg = 'Claude is busy right now. Try again in a minute.';
+    else if (d && res.status >= 500) msg += ' (' + d.slice(0, 160) + ')';
+    throw new Error(msg);
+  }
   return j;
 }
 
@@ -610,7 +618,7 @@ let chatTurns = [];
 const STARTERS = ['Where do we stand this week?', "I'm about to buy something", "What's coming up before payday?", 'When can we get the new phones?'];
 function chatState() {
   const empty = !chatTurns.length;
-  $('chatEmpty').classList.toggle('hidden', !empty);
+  $('chatEmpty').classList.toggle('hidden', !empty || !!$('thread').children.length);
   $('chatNew').classList.toggle('hidden', empty);
   $('chatHi').textContent = `Hi ${session && session.who === 'dustin' ? 'Dustin' : 'Megan'} 👋`;
   $('starters').innerHTML = STARTERS.map(s => `<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('');
