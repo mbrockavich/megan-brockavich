@@ -398,7 +398,9 @@ function render() {
   // Weekly everyday money (when the budget run provides it) replaces the monthly hero.
   const ev = s.everyday;
   if (ev && ev.weekly_budget != null) {
-    const budgetW = +ev.weekly_budget + (+ev.carryover || 0);
+    const rs = (state.rules && state.rules.settings) || {};
+    const baseW = (rs.weekly_everyday_next_from && rs.weekly_everyday_budget_next != null && String(ev.week_start) >= String(rs.weekly_everyday_next_from)) ? +rs.weekly_everyday_budget_next : +(rs.weekly_everyday_budget ?? ev.weekly_budget);
+    const budgetW = baseW + (+ev.carryover || 0);
     const spentW = +ev.spent_this_week || 0;
     const wkLeft = budgetW - spentW;
     const endD = new Date(String(ev.week_end) + 'T12:00:00'), todayD = new Date(todayISO() + 'T12:00:00');
@@ -409,7 +411,7 @@ function render() {
     $('h-left-sub').textContent = `left of ${money(budgetW)} for ${ev.covers || 'groceries, gas, vices and small stuff'} · ${nice(ev.week_start)} to ${nice(ev.week_end)}`;
     $('h-bar').style.width = pct(Math.max(0, wkLeft), budgetW) + '%';
     const items = (ev.items || []).map(i => `${esc(i.name)} ${money(i.amount, true)}`).join(', ');
-    const wkInfo = `<div class="paceinfo">This week you have <b>${money(budgetW)}</b>${ev.carryover ? ` (the ${money(ev.weekly_budget)} weekly amount ${ev.carryover > 0 ? 'plus' : 'minus'} ${money(Math.abs(ev.carryover))} from earlier weeks)` : ''} for everyday spending. Spent so far: <b>${money(spentW)}</b>${items ? ` (${items})` : ''}. That leaves <b>${money(wkLeft)}</b> for <b>${dLeft}</b> day${dLeft === 1 ? '' : 's'}.<br><br>Planned things (hair, Christmas, vet, lunches) don't come out of this; they're already in the month plan below. A new week starts Monday, and anything over or under carries into it.${ev.note ? '<br><br>' + esc(ev.note) : ''}<br><br>Spending updates with each budget run, not after every purchase.</div>`;
+    const wkInfo = `<div class="paceinfo">This week you have <b>${money(budgetW)}</b>${ev.carryover ? ` (the ${money(baseW)} weekly amount ${ev.carryover > 0 ? 'plus' : 'minus'} ${money(Math.abs(ev.carryover))} from earlier weeks)` : ''} for everyday spending. Spent so far: <b>${money(spentW)}</b>${items ? ` (${items})` : ''}. That leaves <b>${money(wkLeft)}</b> for <b>${dLeft}</b> day${dLeft === 1 ? '' : 's'}.<br><br>Planned things (hair, Christmas, vet, lunches) don't come out of this; they're already in the month plan below. A new week starts Monday, and anything over or under carries into it.${ev.note ? '<br><br>' + esc(ev.note) : ''}<br><br>Spending updates with each budget run, not after every purchase.${rs.weekly_everyday_next_from && todayISO() < rs.weekly_everyday_next_from ? `<br><br>Starting ${nice(rs.weekly_everyday_next_from)} the weekly amount goes to <b>${money(rs.weekly_everyday_budget_next)}</b>.` : ''}</div>`;
     const wpills = [`${money(spentW)} spent this week`, `${dLeft} day${dLeft === 1 ? '' : 's'} left in the week`];
     if (np) wpills.push(`Next payday ${nice(np.date)}${np.who ? ' · ' + np.who : ''}`);
     $('h-pills').innerHTML = `<details class="pill pace ${wkLeft < 0 ? 'warn' : perDayW < 20 ? 'warn' : 'ok'}"><summary><b>${money(perDayW)}/day</b> for the rest of the week<small>${wkLeft < 0 ? 'Over for this week' : perDayW < 20 ? 'Tight week, go easy' : 'On track'} · tap for details</small></summary>${wkInfo}</details>` + wpills.map(p => `<span class="pill">${esc(p)}</span>`).join('');
