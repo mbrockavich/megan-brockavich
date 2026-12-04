@@ -32,7 +32,6 @@
    ========================================================================= */
 const OWNED_BOOKS = {
   kindle: [
-    {title:"The Atlas Six", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250854513-L.jpg"},
     {title:"A Pair of Aces", author:"Marie Benedict & Victoria Christopher Murray", cover:"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1761147126l/242002398._SX318_.jpg"},
     {title:"A Court of Splintered Harmony", author:"Sarah J. Maas", cover:"https://covers.openlibrary.org/b/isbn/9781639739134-L.jpg"},
     {title:"The Count of Monte Cristo", author:"Alexandre Dumas", cover:"count-of-monte-cristo/monte-cristo-cover.jpg"},
@@ -205,6 +204,7 @@ const OWNED_BOOKS = {
     {title:"Restless Stars", author:"Caroline Peckham & Susanne Valenti", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1711995687i/198954263.jpg"},
   ],
   kindleUnlimited: [
+    {title:"The Atlas Six", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250854513-L.jpg"},
     {title:"Everything Is F*cked: A Book About Hope", author:"Mark Manson", cover:"https://covers.openlibrary.org/b/isbn/9780062888433-L.jpg"},
     {title:"Feathers So Vicious", author:"Liv Zander", cover:"https://covers.openlibrary.org/b/isbn/9781955871082-L.jpg"},
     {title:"Dungeon Crawler Carl", author:"Matt Dinniman", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1715780755i/211721806.jpg"},
