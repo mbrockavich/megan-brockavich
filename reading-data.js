@@ -138,6 +138,7 @@ const books = [
   {title:"A Lion Among Men", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1370992593i/3124249.jpg", author:"Gregory Maguire", genre:"Fantasy", pages:309, dateFinished:"2026-11-22", rating:4, pubYear:2008, pubDate:"October 2008"},
   {title:"Peculiar Stars", cover:"peculiar-stars/peculiar-stars-cover.jpg", author:"Rebecca Yarros", genre:"Romance", pages:653, dateFinished:"2026-11-30", rating:5, pubYear:2026, pubDate:"November 2026", spicy:true, note:"Rebecca Yarros has done it again! 💗"},
   {title:"The Atlas Six", cover:"https://covers.openlibrary.org/b/isbn/9781250854513-L.jpg", author:"Olivie Blake", genre:"Fantasy", pages:374, dateFinished:"2026-12-03", rating:4.75, pubYear:2020, pubDate:"January 2020", note:"I really liked this one! It's dark and very psychological, but in a magical way. It kept me intrigued the whole time, and once I got going I devoured it.\n\nThe dark academia vibes were everything.\n\nThe ending was a little surprising, and I'm still not sure how I feel about it. But I'm definitely interested to read the rest of the series."},
+  {title:"The Atlas Paradox", cover:"https://covers.openlibrary.org/b/isbn/9781250855107-L.jpg", author:"Olivie Blake", genre:"Fantasy", pages:432, dateFinished:"2026-12-06", rating:5.5, pubYear:2022, pubDate:"October 2022", spicy:true},
 ];
 
 /* Everything finished before 2026 that still shows up as "read" on a

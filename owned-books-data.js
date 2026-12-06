@@ -205,6 +205,7 @@ const OWNED_BOOKS = {
   ],
   kindleUnlimited: [
     {title:"The Atlas Six", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250854513-L.jpg"},
+    {title:"The Atlas Paradox", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250855107-L.jpg"},
     {title:"Everything Is F*cked: A Book About Hope", author:"Mark Manson", cover:"https://covers.openlibrary.org/b/isbn/9780062888433-L.jpg"},
     {title:"Feathers So Vicious", author:"Liv Zander", cover:"https://covers.openlibrary.org/b/isbn/9781955871082-L.jpg"},
     {title:"Dungeon Crawler Carl", author:"Matt Dinniman", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1715780755i/211721806.jpg"},
