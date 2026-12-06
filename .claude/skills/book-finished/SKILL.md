@@ -14,7 +14,7 @@ then shows up everywhere automatically.
 **Before touching anything, re-read the comment block at the top of
 `reading-data.js`.** It's the live source of truth for the field conventions
 (the allowed genre list, what `rating`/`spicy`/`note` mean, how `pastReads`
-differs from `books`, how `SERIES` and `activelyReading` work). That comment
+differs from `books`, how `SERIES` works). That comment
 gets edited independently of this skill, so don't rely on a copy of it here —
 go read the actual file each time.
 
@@ -67,8 +67,9 @@ Check `SERIES` in `reading-data.js` for an existing entry matching this book.
   uncertainty — if sources disagree or you can't confirm a date, leave
   `pubDate` off rather than inventing one; the file's own comment says that's
   fine.
-- Either way, ask whether to set `activelyReading: true` on the series — that
-  flag is never inferred, only set by hand, per the file's own comment.
+- Don't ask about "actively reading" — there's no such flag. A series is
+  either In Progress (computed automatically from what's read) or manually
+  marked `dnf: true`. Only touch `dnf` if she says she's dropping a series.
 
 ## 4. Ownership
 
