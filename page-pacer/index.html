@@ -210,7 +210,6 @@
   .seg label span { display: block; text-align: center; padding: 9px 4px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; color: var(--ink-soft); transition: .15s; }
   .seg input:checked + span { background: var(--rose); color: #fff; }
   .seg input:focus-visible + span { outline: 2px solid var(--blush-2); }
-  .pace-card + .pace-card { margin-top: -4px; }
   .switch { position: relative; width: 48px; height: 28px; flex: none; }
   .switch input { opacity: 0; width: 0; height: 0; }
   .switch i { position: absolute; inset: 0; background: #E9DDE2; border-radius: 99px; transition: .2s; cursor: pointer; }
@@ -525,16 +524,15 @@
     }
     $("week").innerHTML = html;
 
-    // pace — one card per deadline that has books in it
-    var paces = KINDS.map(pace), perAll = {}, combinedNeed = 0;
-    paces.forEach(function (p) { for (var id in p.per) perAll[id] = p.per[id]; combinedNeed += p.todayNeed; });
-    var active = paces.filter(function (p) { return p.count; });
+    // pace — the card only covers "finish by Sunday"; month books show their pace on their own book
+    var perAll = {}, weekPace = pace("week");
+    KINDS.forEach(function (k) { var pp = pace(k); for (var id in pp.per) perAll[id] = pp.per[id]; });
     var monthName = now.toLocaleDateString(undefined, { month: "long" });
-    function card(p, last) {
+    function card(p) {
       var title = p.kind === "month" ? "Finish by end of " + monthName : "Finish by Sunday";
       var pill = p.left === 1 ? (p.kind === "month" ? "last day of the month" : "last day of the week") : plural(p.left, "day") + " left incl. today";
       var nToday = "–", tToday = "more pages today to stay on pace", sToday = "No books with a deadline yet.", nTmr = "–", tTmr = "pages/day from tomorrow", sTmr = "", note = "";
-      if (!p.count) { pill = ""; title = "Finish by…"; }
+      if (!p.count) { sToday = "No books in this week's plan yet."; }
       else if (p.remNow === 0) {
         nToday = "0"; nTmr = "0"; sToday = "Everything's finished! 🥳"; sTmr = "Time to pick your next read.";
       } else {
@@ -549,7 +547,7 @@
           sTmr = "if you stopped now, the " + p.remNow + " left would spread over next " + (p.kind === "month" ? "month" : "week");
         }
         note = plural(p.remStart, "page") + " left across " + plural(p.count, "book") + " when today started.";
-        if (last && combinedNeed > goal) note += " " + (active.length > 1 ? "Together that's " + combinedNeed + "/day" : "That's") + " — more than your " + goal + "/day goal. Maybe move a book to a later deadline.";
+        if (p.todayNeed > goal) note += " That's more than your " + goal + "/day goal — maybe move a book to end of month.";
       }
       return '<section class="card pace-card"><div class="pace-head"><div><div class="label">' + esc(title) + '</div></div>' +
         (pill ? '<span class="pill">' + esc(pill) + "</span>" : "") + '</div><div class="pace-grid">' +
@@ -557,9 +555,7 @@
         '<div class="pace-box tmr"><div class="n">' + nTmr + '</div><div class="t">' + tTmr + '</div><div class="s">' + esc(sTmr) + "</div></div>" +
         '</div><div class="pace-note">' + esc(note) + "</div></section>";
     }
-    $("paceCards").innerHTML = active.length
-      ? active.map(function (p, i) { return card(p, i === active.length - 1); }).join("")
-      : card({ kind: "week", count: 0 }, true);
+    $("paceCards").innerHTML = card(weekPace);
 
     // books
     var reading = state.books.filter(function (b) { return !isDone(b); });
