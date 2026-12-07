@@ -215,6 +215,13 @@
   .detail-meta .star-rating{ color: var(--star); }
   .detail-note{ font-size: 12.5px; font-style:italic; color: var(--ink-soft); line-height:1.5; text-align:left;
     border-left: 2px solid var(--accent); padding-left: 10px; margin-top: 12px; white-space: pre-line; }
+  .detail-recap{ margin-top: 12px; text-align:left; border-radius: 8px; background: var(--accent-soft); }
+  .detail-recap summary{ cursor:pointer; list-style:none; padding: 9px 12px; font-size: 12.5px; font-weight:700; color: var(--accent); display:flex; align-items:center; gap:6px; }
+  .detail-recap summary::-webkit-details-marker{ display:none; }
+  .detail-recap summary::after{ content:"▸"; margin-left:auto; transition: transform .15s; }
+  .detail-recap[open] summary::after{ transform: rotate(90deg); }
+  .detail-recap .recap-spoil{ font-weight:400; font-size: 11px; opacity:.75; }
+  .detail-recap .recap-body{ padding: 0 12px 12px; font-size: 12.5px; line-height:1.55; color: var(--ink-soft); white-space: pre-line; }
 </style>
 <script src="library-tabbar.js" data-theme="paper"></script>
 </head>
@@ -277,6 +284,7 @@
     <div class="detail-pills" id="detailPills"></div>
     <div class="detail-meta" id="detailMeta"></div>
     <div class="detail-note" id="detailNote"></div>
+    <details class="detail-recap" id="detailRecap"><summary>📖 Recap <span class="recap-spoil">· spoilers</span></summary><div class="recap-body" id="detailRecapBody"></div></details>
   </div>
 </div>
 
@@ -319,7 +327,7 @@ const ALL = [];
 books.forEach(b => {
   const d = parseLocalDate(b.dateFinished);
   ALL.push({ title: b.title, author: b.author, genres: asList(b.genre), subgenre: b.subgenre, cover: b.cover,
-    rating: b.rating, spicy: !!b.spicy, note: b.note, pages: b.pages || null, date: d, exact: true,
+    rating: b.rating, spicy: !!b.spicy, note: b.note, recap: b.recap, pages: b.pages || null, date: d, exact: true,
     year: d.getFullYear(), month: d.getMonth() });
 });
 let undated = 0;
@@ -328,7 +336,7 @@ pastReads.forEach(b => {
   const d = m ? new Date(`${m[1]} 1, ${m[2]}`) : null;
   if(!d || isNaN(d)){ undated++; return; }
   ALL.push({ title: b.title, author: b.author || seriesAuthor.get(b.title) || "Unknown", genres: asList(b.genre),
-    subgenre: b.subgenre, cover: b.cover, rating: b.rating, spicy: !!b.spicy, note: b.note, pages: null,
+    subgenre: b.subgenre, cover: b.cover, rating: b.rating, spicy: !!b.spicy, note: b.note, recap: b.recap, pages: null,
     date: d, exact: false, year: d.getFullYear(), month: d.getMonth() });
 });
 
@@ -561,6 +569,10 @@ function openDetail(b){
   const note = document.getElementById("detailNote");
   note.textContent = b.note || "";
   note.style.display = b.note ? "" : "none";
+  const recap = document.getElementById("detailRecap");
+  document.getElementById("detailRecapBody").textContent = b.recap || "";
+  recap.open = false;
+  recap.style.display = b.recap ? "" : "none";
   detailOverlay.classList.add("open");
   syncScrollLock();
   document.getElementById("detailClose").focus({ preventScroll: true });

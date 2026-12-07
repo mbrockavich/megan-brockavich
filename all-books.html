@@ -537,6 +537,14 @@
   .owned-pill.u{ background:#6b7aa1; }
   .modal-note2{ font-size:12.5px; font-style:italic; color:var(--ink-soft); line-height:1.5; border-left:2px solid var(--accent); padding-left:10px; text-align:left; white-space:pre-line; }
 
+  .modal-recap2{ width:100%; margin-top:12px; text-align:left; border-radius:8px; background:var(--surface-alt); }
+  .modal-recap2 summary{ cursor:pointer; list-style:none; padding:9px 12px; font-size:12.5px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:6px; }
+  .modal-recap2 summary::-webkit-details-marker{ display:none; }
+  .modal-recap2 summary::after{ content:"▸"; margin-left:auto; color:var(--ink-faint); transition:transform .15s; }
+  .modal-recap2[open] summary::after{ transform:rotate(90deg); }
+  .modal-recap2 .recap-spoil{ font-weight:400; font-size:11px; color:var(--ink-faint); }
+  .modal-recap2 .recap-body{ padding:0 12px 12px; font-size:12.5px; line-height:1.55; color:var(--ink-soft); white-space:pre-line; }
+
   .modal-club2{ margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--surface-alt);
     font-size: 12.5px; line-height: 1.5; color: var(--ink); text-align:left; width:100%; }
   .modal-club2 .club-head{ font-weight:600; }
@@ -650,6 +658,7 @@
     <div class="modal-meta2" id="modalMeta2"></div>
     <div class="modal-owned2" id="modalOwned2"></div>
     <div class="modal-note2" id="modalNote2"></div>
+    <details class="modal-recap2" id="modalRecap2"><summary>📖 Recap <span class="recap-spoil">· spoilers</span></summary><div class="recap-body" id="modalRecapBody2"></div></details>
     <div class="modal-club2" id="modalClub2"></div>
   </div>
 </div>
@@ -723,6 +732,7 @@ function normalizeAll(){
       rating: b.rating,
       spicy: b.spicy,
       note: b.note,
+      recap: b.recap,
       dateLabel: d ? d.toLocaleDateString('en-US',{month:'short',year:'numeric'}) : "Undated",
       sortTime: d ? d.getTime() : -8640000000000000,
       pages: null,
@@ -743,6 +753,7 @@ function normalizeAll(){
       rating: b.rating,
       spicy: b.spicy,
       note: b.note,
+      recap: b.recap,
       dateLabel: d.toLocaleDateString('en-US',{month:'short',year:'numeric'}),
       sortTime: d.getTime(),
       pages: b.pages,
@@ -1757,6 +1768,10 @@ function openBookModal(b, eyebrow){
   modalOwned2.style.display = ownedFormats.length ? "flex" : "none";
   modalNote2.textContent = b.note || "";
   modalNote2.style.display = b.note ? "block" : "none";
+  const recapEl = document.getElementById("modalRecap2");
+  document.getElementById("modalRecapBody2").textContent = b.recap || "";
+  recapEl.open = false;
+  recapEl.style.display = b.recap ? "block" : "none";
   const club = CLUB_BY_TITLE.get(b.title) || [];
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   modalClub2.innerHTML = club.map(e => `

@@ -41,6 +41,9 @@ skip):
   match silently.
 - **A note/review** — even a sentence or two. Keep her voice, don't polish it
   into marketing copy.
+- **Recap (optional)** — if she shares a plot recap (e.g. a Kindle "Recap"
+  screenshot), transcribe it into `recap:` with `\n\n` between paragraphs.
+  Don't ask for one and don't write one yourself.
 - **Spicy tag** — ask, don't assume, even for romance/romantasy.
 - **Ownership format** — does she own this one (physical / Kindle / Audible /
   Kindle Unlimited)? If yes, it needs an entry in `owned-books-data.js` too
