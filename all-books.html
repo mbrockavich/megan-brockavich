@@ -535,7 +535,14 @@
   .owned-pill.a{ background:#b5726f; }
   .owned-pill.p{ background:#b5502f; }
   .owned-pill.u{ background:#6b7aa1; }
-  .modal-note2{ font-size:12.5px; font-style:italic; color:var(--ink-soft); line-height:1.5; border-left:2px solid var(--accent); padding-left:10px; text-align:left; white-space:pre-line; }
+  .modal-note2{ position:relative; width:100%; box-sizing:border-box; margin-top:14px; padding:20px 16px 14px;
+    background:#fbefa8; color:#4a4128; font-size:13px; font-style:normal; line-height:1.55; text-align:left; white-space:pre-line;
+    border:none; border-radius:2px 2px 2px 14px; transform:rotate(-0.8deg);
+    box-shadow:0 1px 1px rgba(0,0,0,.06), 0 6px 14px -6px rgba(80,60,0,.28); }
+  .modal-note2::before{ content:"✍️ My review"; display:block; margin-bottom:6px; font-size:10.5px; font-weight:700;
+    letter-spacing:.07em; text-transform:uppercase; color:#8a7530; }
+  .modal-note2::after{ content:""; position:absolute; top:-9px; left:50%; width:68px; height:18px; transform:translateX(-50%) rotate(2deg);
+    background:rgba(255,255,255,.55); box-shadow:0 1px 2px rgba(0,0,0,.08); }
 
   .modal-recap2{ width:100%; margin-top:12px; text-align:left; border-radius:8px; background:var(--surface-alt); }
   .modal-recap2 summary{ cursor:pointer; list-style:none; padding:9px 12px; font-size:12.5px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:6px; }
