@@ -797,7 +797,7 @@ const MASTER_SORTERS = {
   author: (a, b, d) => d * a.author.localeCompare(b.author),
   title: (a, b, d) => d * a.title.localeCompare(b.title),
   rating: (a, b, d) => missingLast(a.rating, b.rating, d, (x, y) => x - y),
-  dateRead: (a, b, d) => d * (a.sortTime - b.sortTime),
+  dateRead: (a, b, d) => missingLast(a.sortTime, b.sortTime, d, (x, y) => x - y),
   pubYear: (a, b, d) => missingLast(a.pubYear, b.pubYear, d, (x, y) => x - y),
 };
 /* Up to two chained sort levels; level 2 may be "none". Title is the
@@ -956,7 +956,7 @@ const OWNED_LIST = (() => {
   return Array.from(byTitle.values()).map(({owned, formats}) => {
     const read = ALL_BOOKS_BY_TITLE.get(owned.title);
     const book = read || {title: owned.title, author: owned.author || "Unknown", cover: owned.cover || null,
-      genres: [], rating: null, dateLabel: "Undated"};
+      genres: [], rating: null, dateLabel: "Undated", sortTime: null, pubYear: null};
     return {book, formats, read: !!read};
   });
 })();
@@ -964,7 +964,7 @@ const OWNED_LIST = (() => {
 /* ---------------- filter state ---------------- */
 let activeGenre = "All";
 let activeFormat = "All";
-let activeStatus = "All";   // Series tab: progress / caughtup / complete / dnf. Owned tab: unread / read
+let activeStatus = "All";   // Series tab: progress / caughtup / complete / dnf
 
 /* The Series tab is this same page opened as all-books.html?view=series
    (old #series links and series-tracker.html land here too). It shows one
@@ -974,7 +974,7 @@ const SERIES_VIEW = new URLSearchParams(location.search).get("view") === "series
    genre (and for series), instead of the browse shelf. */
 const FAV_VIEW = new URLSearchParams(location.search).get("view") === "favorites";
 /* The Owned tab is all-books.html?view=owned: every book in owned-books-data.js,
-   read or not. The "Show" dropdown picks All / Not read yet / Read. */
+   read or not. Filter by format with the chips; sort like the Books tab. */
 const OWNED_VIEW = new URLSearchParams(location.search).get("view") === "owned";
 if(OWNED_VIEW){
   document.title = "Owned · Megan's Library";
@@ -1041,7 +1041,7 @@ filterToggle.addEventListener("click", () => {
 function updateFilterCount(){
   // the chips show what's picked, so the Sort button needs no badge
   filterCount.hidden = true;
-  document.body.classList.toggle("no-sort", SERIES_VIEW || OWNED_VIEW);
+  document.body.classList.toggle("no-sort", SERIES_VIEW);
   renderChips();
 }
 
@@ -1064,9 +1064,7 @@ function renderChips(){
   const keep = chipRow.scrollLeft;
   let html = "";
   if(OWNED_VIEW){
-    const unread = OWNED_LIST.filter(o => !o.read).length;
-    html += chipHTML("all", "All", OWNED_LIST.length, activeFormat === "All" && activeStatus === "All");
-    html += chipHTML("unread", "📖 Not read yet", unread, activeFormat === "All" && activeStatus === "unread");
+    html += chipHTML("all", "All", OWNED_LIST.length, activeFormat === "All");
     ["kindle","audible","physical","kindleUnlimited"].forEach(fmt => {
       const n = OWNED_LIST.filter(o => o.formats.includes(fmt)).length;
       if(n) html += chipHTML(fmt, `${FORMAT_INFO[fmt].emoji} ${FORMAT_INFO[fmt].label}`, n, activeFormat === fmt);
@@ -1098,7 +1096,6 @@ chipRow.addEventListener("click", e => {
   if(!chip) return;
   const v = chip.dataset.v;
   if(OWNED_VIEW){
-    activeStatus = v === "unread" ? "unread" : "All";
     activeFormat = FORMAT_INFO[v] ? v : "All";
     try{ localStorage.setItem("activeFormat", activeFormat); }catch(err){}
     renderShelf(); updateFilterCount();
@@ -1170,11 +1167,7 @@ function renderPills(){
     return;
   }
   if(OWNED_VIEW){
-    const unread = OWNED_LIST.filter(o => !o.read).length;
-    addOption(genreSelect, "All", `All Owned (${OWNED_LIST.length})`, activeStatus === "All");
-    addOption(genreSelect, "unread", `📖 Not read yet (${unread})`, activeStatus === "unread");
-    addOption(genreSelect, "read", `✅ Read (${OWNED_LIST.length - unread})`, activeStatus === "read");
-    return;
+    return;  // Owned has no Show filter: the format chips cover it
   }
   addOption(genreSelect, "All", `All (${ALL_BOOKS.length})`, activeGenre === "All");
   genreList.forEach(([genre, count]) => {
@@ -1347,7 +1340,7 @@ function renderSeriesGrid(){
 }
 
 function renderShelf(){
-  const hideSort = activeGenre === "Series" || OWNED_VIEW;
+  const hideSort = activeGenre === "Series";
   document.querySelectorAll(".sort-field").forEach(f => { f.style.display = hideSort ? "none" : ""; });
   if(activeGenre === "Series"){
     renderSeriesGrid();
@@ -1433,7 +1426,6 @@ function renderShelf(){
 
 function renderOwnedGrid(){
   const matches = OWNED_LIST.filter(o =>
-    (activeStatus === "All" || (activeStatus === "read") === o.read) &&
     (activeFormat === "All" || o.formats.includes(activeFormat)) &&
     (!searchTerm || o.book.title.toLowerCase().includes(searchTerm) || o.book.author.toLowerCase().includes(searchTerm)));
   shelfCount.textContent = `Showing ${matches.length} of ${OWNED_LIST.length} owned books`;
@@ -1444,7 +1436,7 @@ function renderOwnedGrid(){
     [FORMAT_INFO[fmt].emoji, FORMAT_INFO[fmt].label, matches.filter(o => o.formats.includes(fmt))]);
   groups.forEach(([emoji, label, list], i) => {
     if(!list.length) return;
-    list.sort((a, b) => a.book.title.localeCompare(b.book.title));
+    list.sort((a, b) => compareBooks(a.book, b.book));
     const heading = document.createElement("div");
     heading.className = "shelf-subgroup-heading";
     heading.style.setProperty("--banner-color", SUBGROUP_COLORS[i % SUBGROUP_COLORS.length]);
