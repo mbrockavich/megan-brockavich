@@ -504,8 +504,8 @@ const SERIES = [
     author: "Olivie Blake",
     status: "complete",
     books: [
-      {title:"Sacred Hospitality", pubDate:"March 2022"},
       {title:"The Atlas Six"},
+      {title:"Sacred Hospitality", pubDate:"March 2022"},
       {title:"The Atlas Paradox", pubDate:"October 2022"},
       {title:"The Atlas Complex", pubDate:"January 2025"}
     ]
