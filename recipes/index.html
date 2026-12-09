@@ -101,7 +101,7 @@
   .chip-sep { flex: none; width: 1px; background: var(--line); margin: 5px 3px; }
 
   /* ---------- index cards ---------- */
-  .grid { display: grid; gap: 34px 18px; margin-top: 30px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .grid { display: grid; gap: 26px 18px; margin-top: 22px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
   .card {
     position: relative; display: flex; flex-direction: column; min-height: 168px;
     padding: 30px 16px 12px; text-decoration: none; border-radius: 0 6px 4px 4px;
@@ -114,6 +114,8 @@
     transform: rotate(var(--tilt, 0)); transition: transform .2s ease, box-shadow .2s ease;
   }
   /* the divider tab, staggered left / middle / right like a real recipe box */
+  .card .tab { transform: translateY(17px); opacity: 0; visibility: hidden; transition: transform .25s ease, opacity .2s ease, visibility .25s; }
+  .card.picked .tab { transform: none; opacity: 1; visibility: visible; }
   .card .tab {
     position: absolute; top: -17px; left: var(--tx, 10px); max-width: 62%; height: 31px;
     background: var(--tab); border-radius: 7px 7px 0 0; padding: 5px 6px 0;
@@ -250,7 +252,7 @@
   }
   .add:hover { opacity: 1; }
   .add:active { transform: scale(.9); }
-  .card.picked { box-shadow: 0 0 0 2px var(--pen), 0 8px 16px -10px rgba(70,50,25,.45); }
+  .card.picked { box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 12px 20px -10px rgba(70,50,25,.5); }
   .card.picked .add { background: var(--pen); color: var(--card); opacity: 1; }
   .icon-btn.picked { background: var(--pen); border-color: var(--pen); color: var(--card); }
   .cartbar {
@@ -447,6 +449,7 @@ const MEALS = [
   { k: 'Sauces & Spices', cats: ['Sauces & Dressings', 'Spice Blends'], color: 'Sauces & Dressings' },
 ];
 const EXTRAS = [
+  { k: "Dad's", test: r => r.cats.includes(DAD) || /\(Dad\)|via Dad/.test(r.source || ''), color: '#7A2537' },
   { k: 'Slow cooker', test: r => r.cats.includes('Crockpot') || /slow cooker|crock/i.test(r.name), color: PALETTE.Crockpot.txt },
   { k: 'Chicken', test: r => r.cats.includes('Chicken') },
   { k: 'Beef', test: r => r.cats.includes('Beef') },

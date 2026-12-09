@@ -1,5 +1,5 @@
 // Bump this on every change so the installed app picks up the new version.
-const CACHE = "recipes-v9";
+const CACHE = "recipes-v10";
 const FILES = ["./index.html", "./recipes-data.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
