@@ -1,4 +1,5 @@
-const CACHE = "recipes-v6";
+// Bump this on every change so the installed app picks up the new version.
+const CACHE = "recipes-v7";
 const FILES = ["./index.html", "./recipes-data.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -17,7 +18,8 @@ self.addEventListener("activate", (event) => {
 // Network first so new recipes show up right away; fall back to the cache in the kitchen with no signal.
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    fetch(event.request)
+    // "no-cache" makes the browser check with the server instead of reusing a stale copy.
+    fetch(event.request, event.request.url.startsWith(self.location.origin) ? { cache: "no-cache" } : {})
       .then((res) => {
         var copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));

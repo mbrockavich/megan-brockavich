@@ -136,12 +136,6 @@
     margin-top: auto; padding-top: 12px; padding-right: 40px;
     display: flex; flex-wrap: wrap; gap: 4px 12px; font: 400 .76rem 'Courier Prime', monospace; color: var(--soft);
   }
-  .stamp {
-    position: absolute; top: 10px; right: 10px; z-index: 1;
-    font: 700 .72rem 'Courier Prime', monospace; letter-spacing: .12em; text-transform: uppercase; line-height: 1;
-    color: var(--red); border: 1.5px solid var(--red); border-radius: 3px; padding: 4px 6px 3px;
-    transform: rotate(6deg); opacity: .72; mix-blend-mode: multiply;
-  }
   .empty { text-align: center; padding: 60px 0; color: var(--soft); font-family: 'Caveat', cursive; font-size: 1.5rem; }
 
   /* ---------- recipe sheet ---------- */
@@ -163,8 +157,7 @@
   }
   .rhead { padding: 26px 28px 18px; position: relative; border-bottom: 1px solid var(--red-rule); }
   .rhead .kind { font: 400 .75rem 'Courier Prime', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--deep); }
-  .rhead h1 { font-family: 'Caveat', cursive; font-weight: 600; color: var(--pen); font-size: clamp(2.3rem, 8vw, 3rem); line-height: 1; margin-top: 8px; padding-right: 70px; }
-  .rhead .stamp { top: 22px; right: 22px; font-size: .85rem; }
+  .rhead h1 { font-family: 'Caveat', cursive; font-weight: 600; color: var(--pen); font-size: clamp(2.3rem, 8vw, 3rem); line-height: 1; margin-top: 8px; }
   .rmeta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 400 .85rem 'Courier Prime', monospace; color: var(--soft); }
   .rbody { padding: 10px 28px 30px; font-size: 1.04rem; line-height: 1.65; }
   .rbody > p, .rbody details > p { margin: 10px 0; }
@@ -293,7 +286,6 @@
     .card h3 { font-size: 1.35rem; line-height: 24px; }
     .card .meta { font-size: .68rem; padding-right: 30px; }
     .add { width: 26px; height: 26px; right: 7px; bottom: 7px; font-size: 1.05rem; }
-    .stamp { font-size: .6rem; top: 8px; right: 7px; padding: 3px 4px 2px; }
     .rhead, .rbody, .rfoot { padding-left: 20px; padding-right: 20px; }
     .gl-head, .gl-actions, .gl-body, .gl-empty { padding-left: 50px; padding-right: 16px; }
     .gl { background-image: linear-gradient(to right, transparent 36px, var(--red-rule) 36px, var(--red-rule) 37px, transparent 37px); }
@@ -309,8 +301,8 @@
     <a class="home-link" href="../index.html">‹ Home</a>
     <header class="hero">
       <div class="over">from the kitchen of</div>
-      <h1>Megan's Recipe Box</h1>
-      <div class="sub">a little bit of everything, mostly Dad's</div>
+      <h1>Megan &amp; Dustin</h1>
+      <div class="sub">a little bit of everything</div>
       <div class="rule"></div>
       <div class="count" id="count"></div>
     </header>
@@ -386,7 +378,7 @@ function colorVars(r) {
   const p = PALETTE[mainCat(r)];
   return `--bg:${p.bg};--bg2:${p.bg2};--deep:${p.deep};--edge:${p.edge};--rule:${p.rule}`;
 }
-const isDad = r => r.cats.includes(DAD) || r.source === "Mike's Seafood (Dad)";
+const sourceName = s => s.replace(/\s*\((via )?Dad\)/, '');
 const notionUrl = r => 'https://www.notion.so/' + r.id;
 const byName = Object.fromEntries(RECIPES.map(r => [r.name, r]));
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
@@ -407,7 +399,6 @@ const MEALS = [
   { k: 'Sauces & Spices', cats: ['Sauces & Dressings', 'Spice Blends'], color: 'Sauces & Dressings' },
 ];
 const EXTRAS = [
-  { k: "Dad's", test: isDad, color: '#B5473A' },
   { k: 'Slow cooker', test: r => r.cats.includes('Crockpot') || /slow cooker|crock/i.test(r.name), color: PALETTE.Crockpot.deep },
   { k: 'Chicken', test: r => r.cats.includes('Chicken') },
   { k: 'Beef', test: r => r.cats.includes('Beef') },
@@ -440,7 +431,6 @@ function cardHtml(r, i) {
   const bits = [];
   if (r.time) bits.push(`<span>${esc(shortTime(r.time))}</span>`);
   return `<a class="card${picks.has(r.id) ? ' picked' : ''}" href="#${r.id}" style="${colorVars(r)}">
-    ${isDad(r) ? `<span class="stamp">Dad's</span>` : ''}
     <div class="kind">${esc(mainCat(r))}</div>
     <h3>${esc(r.name)}</h3>
     <div class="meta">${bits.join('')}</div>
@@ -458,7 +448,7 @@ function renderGrid() {
   $('grid').innerHTML = list.map(cardHtml).join('');
   $('empty').hidden = list.length > 0;
   $('count').textContent = list.length === RECIPES.length
-    ? `${RECIPES.length} recipes · ${RECIPES.filter(isDad).length} from Dad`
+    ? `${RECIPES.length} recipes`
     : `${list.length} of ${RECIPES.length} recipes`;
 }
 
@@ -550,17 +540,16 @@ function showRecipe(r) {
   const cats = r.cats.filter(c => c !== DAD);
   const meta = [];
   if (r.time) meta.push(`<span>Time: ${esc(r.time)}</span>`);
-  if (r.source) meta.push(`<span>From: ${esc(r.source)}</span>`);
+  if (r.source) meta.push(`<span>From: ${esc(sourceName(r.source))}</span>`);
   $('rcard').setAttribute('style', colorVars(r));
   $('rcard').innerHTML = `
     <div class="rhead">
-      ${isDad(r) ? `<span class="stamp">Dad's</span>` : ''}
       <div class="kind">${cats.map(esc).join(' · ')}</div>
       <h1>${esc(r.name)}</h1>
       <div class="rmeta">${meta.join('')}</div>
     </div>
     <div class="rbody">${renderBody(r.body)}</div>
-    <div class="rfoot"><span>${isDad(r) ? 'From Dad’s Mike’s Seafood recipe cards' : 'From my Notion recipe box'}</span><a href="${notionUrl(r)}" target="_blank" rel="noopener">Open in Notion ↗</a></div>`;
+    <div class="rfoot"><span>From our Notion recipe box</span><a href="${notionUrl(r)}" target="_blank" rel="noopener">Open in Notion ↗</a></div>`;
   const items = [...$('rcard').querySelectorAll('.rbody > ul > li, .rbody > ol > li')];
   const done = loadDone(r.id);
   items.forEach((li, i) => {
@@ -624,7 +613,7 @@ const picks = loadSet(PICKS_KEY), have = loadSet(HAVE_KEY);
 let listFrom = 'home';
 
 // Pull the shopping items out of a recipe: bullet points in ingredient-ish sections,
-// skipping notes, tips, steps, nutrition and Dad's original restaurant amounts.
+// skipping notes, tips, steps, nutrition and the original restaurant amounts.
 const SKIP = /note|tip|detail|leftover|equipment|nutrition|source|variation|retest|step|method|instruction|direction|procedure|ways?\b|option|pro tip|timing|make ahead|how to|safety|broiler|feed|pressure|finish/i;
 function groceryItems(md) {
   const out = []; let h2 = '', h3 = '', inToggle = false;
@@ -755,7 +744,18 @@ window.addEventListener('hashchange', route);
 renderChips(); renderGrid(); route(); updateCart();
 if (!current) document.body.dataset.wasHome = '1';
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Keep the home-screen app current: check for a new version every time it's opened or brought
+// back to the front, and reload once when a new version takes over.
+if ('serviceWorker' in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !reloading) { reloading = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>
