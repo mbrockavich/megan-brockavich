@@ -185,6 +185,16 @@
     font-family: 'Caveat', cursive; font-weight: 600; color: var(--pen); font-size: clamp(1.7rem, 6.5vw, 2.3rem); line-height: 1.05;
   }
   .rhead { padding: 20px 28px 18px; position: relative; border-bottom: 1px solid var(--line); }
+  /* a snapshot taped to the card */
+  .snap {
+    position: relative; width: min(300px, 78%); margin: 22px auto 4px; padding: 10px 10px 6px; background: #fff;
+    transform: rotate(-2.2deg); box-shadow: 0 1px 2px rgba(70,50,25,.25), 0 12px 22px -12px rgba(70,50,25,.55);
+  }
+  .snap img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .snap figcaption { font: 600 1.35rem/1.2 'Caveat', cursive; color: var(--pen); text-align: center; padding-top: 4px; }
+  .snap::before { content: ""; position: absolute; top: -11px; left: 50%; width: 90px; height: 24px; margin-left: -45px;
+    background: rgba(240,226,190,.75); transform: rotate(3deg); box-shadow: 0 1px 1px rgba(70,50,25,.12); }
+  @media (min-width: 760px) { .snap { float: right; width: 230px; margin: 18px 28px 12px 18px; } }
   .rhead .kind { font: 400 .75rem 'Courier Prime', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--deep); }
   .rmeta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 400 .85rem 'Courier Prime', monospace; color: var(--soft); }
   .rbody { padding: 10px 28px 30px; font-size: 1.04rem; line-height: 1.65; }
@@ -610,6 +620,7 @@ function showRecipe(r) {
       <div class="kind">${cats.map(esc).join(' · ')}</div>
       <div class="rmeta">${meta.join('')}</div>
     </div>
+    ${r.photo ? `<figure class="snap"><img src="${r.photo}" alt="Our ${esc(r.name)}" loading="lazy"><figcaption>ours!</figcaption></figure>` : ''}
     <div class="rbody">${renderBody(r.body)}</div>
     <div class="rfoot"><span>From our Notion recipe box</span><a href="${notionUrl(r)}" target="_blank" rel="noopener">Open in Notion ↗</a></div>`;
   const items = [...$('rcard').querySelectorAll('.rbody > ul > li, .rbody > ol > li')];

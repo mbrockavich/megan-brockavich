@@ -221,7 +221,7 @@ Original restaurant recipe
 Place brown sugar and butter in a sauté pan and cook on high heat for 1 min stirring constantly, then add water and bring to a boil, stirring continuously. When you have bubbles all around the edge of the pan start timer for 4 min. Keep stirring. After 4 min add bourbon and vanilla, bring back to a boil and boil for one more min. Remove from heat.
 </toggle>` });
 
-R({ id: '902ddda30c704d449051bded19eb6a16', name: 'Bunny Pancakes (ShopRite)', emoji: '🐰',
+R({ id: '902ddda30c704d449051bded19eb6a16', name: 'Bunny Pancakes (ShopRite)', emoji: '🐰', photo: 'photos/bunny-pancakes.jpg',
   cats: ['Breakfast'], source: 'ShopRite', time: '2 min',
   body: `## Recipe details
 
