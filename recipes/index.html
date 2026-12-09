@@ -87,6 +87,17 @@
   .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--faint)); }
   .chip:hover { color: var(--ink); }
   .chip.on { background: var(--card); border-color: var(--c, var(--ink)); color: var(--c, var(--ink)); box-shadow: 0 1px 2px rgba(80,60,30,.12); }
+  .chip .n, .tick .n { font-size: .72rem; opacity: .6; }
+  .chip .n { display: none; }
+  .extras { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 4px; }
+  .extras::-webkit-scrollbar { display: none; }
+  .extras .also { flex: none; font-family: 'Caveat', cursive; font-size: 1.2rem; color: var(--soft); margin-right: 2px; }
+  .tick { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 3px;
+    font: 400 .78rem 'Courier Prime', monospace; color: var(--soft); border: 1px dashed var(--line); background: rgba(255,253,246,.5); }
+  .tick::before { content: ""; width: 11px; height: 11px; border: 1.5px solid var(--faint); border-radius: 2px; background: var(--card); flex: none; }
+  .tick.on { color: var(--c); border: 1px solid var(--c); background: var(--card); }
+  .tick.on::before { border-color: var(--c); background: var(--c); box-shadow: inset 0 0 0 2px var(--card); }
+  .tick.none { opacity: .4; }
   .chip-sep { flex: none; width: 1px; background: var(--line); margin: 5px 3px; }
 
   /* ---------- index cards ---------- */
@@ -313,6 +324,7 @@
         <button class="surprise" id="surprise" title="Pick a random recipe">Surprise me</button>
       </div>
       <div class="chips" id="chips"></div>
+      <div class="extras" id="extras"></div>
       <div class="strip" id="strip" hidden></div>
   </div></div>
   <div class="wrap">
@@ -367,7 +379,6 @@ const PALETTE = {
 };
 // Which category "wins" the color when a recipe has several.
 const COLOR_ORDER = ['Dessert','Breakfast','Spice Blends','Sauces & Dressings','Baking','Seafood','Soup','Crockpot','Appetizer','Lunch','Dinner','Sides','Chicken','Beef'];
-const CHIP_ORDER  = ['Breakfast','Lunch','Dinner','Appetizer','Sides','Soup','Crockpot','Chicken','Beef','Seafood','Baking','Sauces & Dressings','Spice Blends','Dessert'];
 const DAD = "Mike's Seafood Recipe";
 
 function mainCat(r) { return COLOR_ORDER.find(c => r.cats.includes(c)) || 'Dinner'; }
@@ -384,21 +395,45 @@ RECIPES.sort((a, b) => a.name.localeCompare(b.name));
 RECIPES.forEach(r => r._search = (r.name + ' ' + r.cats.join(' ') + ' ' + r.source + ' ' + plain(r.body)).toLowerCase());
 
 /* ---------- home ---------- */
-const state = { q: '', cat: null, dad: false };
+// Row 1: what meal (pick one). Row 2: extra filters that stack on top (pick any).
+const MEALS = [
+  { k: 'Breakfast', cats: ['Breakfast'] },
+  { k: 'Lunch', cats: ['Lunch'] },
+  { k: 'Dinner', cats: ['Dinner'] },
+  { k: 'Appetizers', cats: ['Appetizer'], color: 'Appetizer' },
+  { k: 'Sides', cats: ['Sides'] },
+  { k: 'Soup', cats: ['Soup'] },
+  { k: 'Dessert', cats: ['Dessert'] },
+  { k: 'Sauces & Spices', cats: ['Sauces & Dressings', 'Spice Blends'], color: 'Sauces & Dressings' },
+];
+const EXTRAS = [
+  { k: "Dad's", test: isDad, color: '#B5473A' },
+  { k: 'Slow cooker', test: r => r.cats.includes('Crockpot') || /slow cooker|crock/i.test(r.name), color: PALETTE.Crockpot.deep },
+  { k: 'Chicken', test: r => r.cats.includes('Chicken') },
+  { k: 'Beef', test: r => r.cats.includes('Beef') },
+  { k: 'Seafood', test: r => r.cats.includes('Seafood') },
+  { k: 'Baking', test: r => r.cats.includes('Baking') },
+];
+const state = { q: '', meal: null, extras: new Set() };
 const $ = id => document.getElementById(id);
+const mealOf = k => MEALS.find(m => m.k === k);
+const passes = (r, meal = state.meal, extras = state.extras) =>
+  (!meal || mealOf(meal).cats.some(c => r.cats.includes(c))) &&
+  [...extras].every(k => EXTRAS.find(x => x.k === k).test(r));
 
 function renderChips() {
-  const chip = (key, label, on, style = '') =>
-    `<button class="chip${on ? ' on' : ''}" data-k="${esc(key)}" style="${style}"><span class="dot"></span>${label}</button>`;
-  let h = chip('*', 'All', !state.cat && !state.dad, '--c:#33302B');
-  h += chip('dad', "Dad's", state.dad, '--c:#B5473A');
-  h += '<span class="chip-sep"></span>';
-  for (const c of CHIP_ORDER) {
-    if (!RECIPES.some(r => r.cats.includes(c))) continue;
-    const p = PALETTE[c];
-    h += chip(c, esc(c), state.cat === c, `--c:${p.deep}`);
-  }
+  const chip = (key, label, on, color, n) =>
+    `<button class="chip${on ? ' on' : ''}" data-k="${esc(key)}" style="--c:${color}"><span class="dot"></span>${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
+  let h = chip('*', 'All', !state.meal, '#33302B');
+  for (const m of MEALS) h += chip(m.k, esc(m.k), state.meal === m.k, PALETTE[m.color || m.cats[0]].deep);
   $('chips').innerHTML = h;
+  let x = '<span class="also">also</span>';
+  for (const e of EXTRAS) {
+    const on = state.extras.has(e.k);
+    const n = RECIPES.filter(r => passes(r, state.meal, new Set([...state.extras, e.k]))).length;
+    x += `<button class="tick${on ? ' on' : ''}${!n && !on ? ' none' : ''}" data-x="${esc(e.k)}" style="--c:${e.color || PALETTE[e.k].deep}">${esc(e.k)} <span class="n">${n}</span></button>`;
+  }
+  $('extras').innerHTML = x;
 }
 
 function cardHtml(r, i) {
@@ -419,10 +454,7 @@ function shortTime(t) {
 
 function renderGrid() {
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = RECIPES.filter(r =>
-    (!state.cat || r.cats.includes(state.cat)) &&
-    (!state.dad || isDad(r)) &&
-    words.every(w => r._search.includes(w)));
+  const list = RECIPES.filter(r => passes(r) && words.every(w => r._search.includes(w)));
   $('grid').innerHTML = list.map(cardHtml).join('');
   $('empty').hidden = list.length > 0;
   $('count').textContent = list.length === RECIPES.length
@@ -433,9 +465,13 @@ function renderGrid() {
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   const k = b.dataset.k;
-  if (k === '*') { state.cat = null; state.dad = false; }
-  else if (k === 'dad') state.dad = !state.dad;
-  else state.cat = state.cat === k ? null : k;
+  state.meal = k === '*' || state.meal === k ? null : k;
+  renderChips(); renderGrid();
+});
+$('extras').addEventListener('click', e => {
+  const b = e.target.closest('.tick'); if (!b) return;
+  const k = b.dataset.x;
+  state.extras.has(k) ? state.extras.delete(k) : state.extras.add(k);
   renderChips(); renderGrid();
 });
 $('q').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
