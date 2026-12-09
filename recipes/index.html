@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Recipe Box</title>
+<meta name="theme-color" content="#FFF6EC" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Recipes" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="recipes-data.js"></script>
+<style>
+  :root {
+    --paper: #FFF6EC;
+    --card: #FFFFFF;
+    --ink: #3B2F2A;
+    --soft: #7A6A60;
+    --faint: #B9A99C;
+    --line: #EFE1D3;
+    --rose: #D4537E;
+    --radius: 22px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 8%, #FFE3EC 0, transparent 34%),
+      radial-gradient(circle at 92% 18%, #E3F1DC 0, transparent 30%),
+      radial-gradient(circle at 70% 96%, #FFF0C7 0, transparent 34%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+
+  /* ---------- top bar ---------- */
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+  .home-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 16px; font-size: 0.8rem; font-weight: 700; color: var(--soft);
+    text-decoration: none; letter-spacing: 0.02em;
+  }
+  header.hero { text-align: center; padding: 18px 0 8px; }
+  .hero h1 {
+    font-family: 'Fredoka', sans-serif; font-weight: 600;
+    font-size: clamp(2.1rem, 7vw, 3.1rem); letter-spacing: -0.01em; line-height: 1.05;
+  }
+  .hero h1 .box { display: inline-block; transform: rotate(-4deg); }
+  .hero .sub {
+    font-family: 'Caveat', cursive; font-size: 1.45rem; color: var(--rose); margin-top: 4px;
+  }
+  .hero .count { font-size: 0.82rem; color: var(--soft); font-weight: 700; margin-top: 2px; }
+
+  /* ---------- search + chips ---------- */
+  .tools { position: sticky; top: 0; z-index: 5; padding: 12px 0 8px;
+    background: rgba(255,246,236,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .search-row { display: flex; gap: 10px; }
+  .search {
+    flex: 1; display: flex; align-items: center; gap: 8px;
+    background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+    padding: 10px 16px; box-shadow: 0 2px 0 var(--line);
+  }
+  .search input {
+    flex: 1; border: none; outline: none; background: none;
+    font: 600 1rem 'Nunito', sans-serif; color: var(--ink); min-width: 0;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .surprise {
+    flex: none; background: var(--rose); color: #fff; border-radius: 999px;
+    padding: 0 16px; font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 0.95rem;
+    box-shadow: 0 3px 0 #A93A61; transition: transform .15s;
+  }
+  .surprise:active { transform: translateY(2px); box-shadow: 0 1px 0 #A93A61; }
+  .chips {
+    display: flex; gap: 7px; overflow-x: auto; padding: 12px 2px 4px; scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+    background: var(--card); border: 2px solid var(--line); color: var(--soft);
+    transition: all .15s;
+  }
+  .chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--faint)); }
+  .chip.on { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: var(--cink, #fff); }
+  .chip.on .dot { background: var(--cink, #fff); opacity: .6; }
+  .chip-sep { flex: none; width: 2px; background: var(--line); margin: 4px 2px; border-radius: 2px; }
+
+  /* ---------- grid of cards ---------- */
+  .grid {
+    display: grid; gap: 16px; margin-top: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--bg); border-radius: var(--radius);
+    padding: 16px 16px 14px; min-height: 172px; text-decoration: none;
+    box-shadow: 0 3px 0 var(--edge), 0 10px 22px -14px rgba(59,47,42,.35);
+    transition: transform .2s ease, box-shadow .2s ease;
+    overflow: hidden;
+    animation: pop .35s ease both;
+  }
+  /* index-card ruled lines */
+  .card::before {
+    content: ""; position: absolute; inset: 64px 0 0 0; pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 25px, var(--rule) 25px 26px);
+    opacity: .55;
+  }
+  .card:nth-child(4n+1) { --tilt: -0.6deg; }
+  .card:nth-child(4n+2) { --tilt: 0.5deg; }
+  .card:nth-child(4n+3) { --tilt: -0.3deg; }
+  .card:nth-child(4n)   { --tilt: 0.7deg; }
+  .card { transform: rotate(var(--tilt, 0)); }
+  .card:hover, .card:focus-visible { transform: rotate(0) translateY(-4px); outline: none;
+    box-shadow: 0 5px 0 var(--edge), 0 16px 28px -14px rgba(59,47,42,.4); }
+  .card .emoji {
+    position: relative; font-size: 2rem; line-height: 1; width: 52px; height: 52px;
+    display: grid; place-items: center; border-radius: 16px; background: rgba(255,255,255,.7);
+  }
+  .card h3 {
+    position: relative; font-family: 'Fredoka', sans-serif; font-weight: 500;
+    font-size: 1.14rem; line-height: 1.22; margin-top: 12px; color: var(--ink);
+  }
+  .card .meta {
+    position: relative; margin-top: auto; padding-top: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; color: var(--deep);
+  }
+  .pill {
+    background: rgba(255,255,255,.75); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+  }
+  .stamp {
+    position: absolute; top: 14px; right: 12px; z-index: 1;
+    font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.05rem; line-height: 1;
+    color: #2C6E9B; border: 2px solid #2C6E9B; border-radius: 10px; padding: 3px 7px 1px;
+    transform: rotate(8deg); background: rgba(255,255,255,.65);
+  }
+  .tested { color: #3F7A3A; }
+  .empty { text-align: center; padding: 60px 0; color: var(--soft); font-weight: 700; }
+  .empty div { font-size: 2.4rem; margin-bottom: 8px; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) rotate(var(--tilt,0)); } }
+
+  /* ---------- recipe view ---------- */
+  #recipe { display: none; }
+  body.reading #home { display: none; }
+  body.reading #recipe { display: block; }
+  .rtop { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 6px; gap: 10px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.92rem;
+    background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 8px 14px 8px 11px;
+  }
+  .rtools { display: flex; gap: 8px; }
+  .icon-btn {
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.8rem;
+    background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 8px 12px; color: var(--soft);
+    text-decoration: none;
+  }
+  .icon-btn.on { background: #FFE08A; border-color: #E9BE45; color: #6B4E00; }
+  .rcard {
+    max-width: 760px; margin: 8px auto 0; background: var(--card); border-radius: 28px; overflow: hidden;
+    box-shadow: 0 4px 0 var(--edge), 0 24px 40px -26px rgba(59,47,42,.45);
+  }
+  .rhead { background: var(--bg); padding: 26px 24px 20px; position: relative; }
+  .rhead .emoji { font-size: 3rem; line-height: 1; }
+  .rhead h1 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.12; margin-top: 10px; }
+  .rhead .stamp { top: 22px; right: 20px; font-size: 1.3rem; }
+  .rmeta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: var(--deep); }
+  .rmeta .pill { padding: 5px 11px; }
+  .rbody { padding: 18px 24px 28px; font-size: 1.04rem; line-height: 1.6; }
+  .rbody > p, .rbody details > p { margin: 10px 0; }
+  .rbody h2 {
+    font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 1.3rem; margin: 26px 0 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .rbody h2::after { content: ""; flex: 1; height: 3px; border-radius: 3px; background: var(--bg); }
+  .rbody h3 { font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 1.05rem; color: var(--deep); margin: 18px 0 6px; }
+  .rbody ul, .rbody ol { list-style: none; margin: 6px 0 10px; }
+  .rbody li {
+    position: relative; padding: 8px 10px 8px 40px; border-radius: 12px; cursor: pointer;
+    transition: background .15s, opacity .2s;
+  }
+  .rbody li:hover { background: #FBF5EE; }
+  .rbody ul > li::before {
+    content: ""; position: absolute; left: 10px; top: 11px; width: 18px; height: 18px;
+    border-radius: 6px; border: 2.5px solid var(--bg2); background: #fff;
+  }
+  .rbody ol { counter-reset: step; }
+  .rbody ol > li { counter-increment: step; padding-left: 46px; }
+  .rbody ol > li::before {
+    content: counter(step); position: absolute; left: 6px; top: 7px; width: 28px; height: 28px;
+    border-radius: 50%; background: var(--bg); color: var(--deep);
+    font: 600 0.9rem/28px 'Fredoka', sans-serif; text-align: center;
+  }
+  .rbody li.done { opacity: .45; text-decoration: line-through; text-decoration-color: var(--deep); }
+  .rbody ul > li.done::before { background: var(--bg2); }
+  .rbody ul > li.done::after {
+    content: ""; position: absolute; left: 16px; top: 14px; width: 6px; height: 10px;
+    border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+  }
+  .rbody ol > li.done::before { content: "✓"; background: var(--bg2); color: #fff; }
+  .rbody blockquote {
+    font-family: 'Caveat', cursive; font-size: 1.45rem; line-height: 1.3; color: var(--deep);
+    background: var(--bg); border-radius: 16px; padding: 12px 16px; margin: 14px 0; transform: rotate(-0.6deg);
+  }
+  .callout {
+    display: flex; gap: 10px; background: #FBF5EE; border: 2px dashed var(--line);
+    border-radius: 16px; padding: 12px 14px; margin: 12px 0; font-size: 0.95rem;
+  }
+  .callout .ci { font-size: 1.2rem; line-height: 1.4; }
+  .rbody details {
+    margin: 24px 0 6px; border: 2px dashed var(--bg2); border-radius: 18px; padding: 4px 16px;
+    background: repeating-linear-gradient(transparent 0 27px, #F3EADF 27px 28px);
+  }
+  .rbody summary {
+    font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.45rem; color: var(--deep);
+    cursor: pointer; padding: 6px 0; list-style: none; display: flex; align-items: center; gap: 8px;
+  }
+  .rbody summary::-webkit-details-marker { display: none; }
+  .rbody summary::before { content: "✎"; font-family: 'Nunito'; font-size: 1rem; }
+  .rbody summary::after { content: "＋"; margin-left: auto; font-family: 'Nunito'; font-size: 1rem; }
+  .rbody details[open] summary::after { content: "－"; }
+  .rbody details li { cursor: default; padding-top: 3px; padding-bottom: 3px; }
+  .rbody details li:hover { background: none; }
+  .rbody details ul > li::before { width: 7px; height: 7px; border-radius: 50%; border: none; background: var(--bg2); top: 13px; left: 18px; }
+  .rbody a { color: var(--deep); font-weight: 700; }
+  .rbody a.xref { text-decoration: none; background: var(--bg); border-radius: 8px; padding: 1px 7px; }
+  .rbody .box { display: inline-block; width: 15px; height: 15px; border: 2px solid var(--faint); border-radius: 4px; vertical-align: -2px; margin-right: 4px; }
+  .rfoot {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    border-top: 2px dashed var(--line); padding: 14px 24px 18px; font-size: 0.85rem; color: var(--soft); font-weight: 700;
+  }
+  .rfoot a { color: var(--soft); }
+  .hint { text-align: center; font-family: 'Caveat', cursive; font-size: 1.2rem; color: var(--soft); margin: 14px 0 0; }
+
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { min-height: 150px; padding: 13px 12px 12px; }
+    .card .emoji { width: 44px; height: 44px; font-size: 1.65rem; border-radius: 13px; }
+    .card h3 { font-size: 1rem; margin-top: 10px; }
+    .card::before { inset: 56px 0 0 0; }
+    .card .meta { font-size: 0.7rem; gap: 4px; }
+    .pill { padding: 2px 7px; }
+    .stamp { font-size: 0.92rem; top: 11px; right: 9px; padding: 2px 5px 0; }
+    .rhead, .rbody { padding-left: 18px; padding-right: 18px; }
+    .rfoot { padding-left: 18px; padding-right: 18px; }
+    .surprise .long { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="home">
+  <div class="wrap">
+    <a class="home-link" href="../index.html">‹ Home</a>
+    <header class="hero">
+      <h1>Megan's Recipe <span class="box">Box</span></h1>
+      <div class="sub">a little bit of everything, mostly Dad's</div>
+      <div class="count" id="count"></div>
+    </header>
+  </div>
+  <div class="tools"><div class="wrap">
+      <div class="search-row">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A99C" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="Search recipes or ingredients" autocomplete="off" />
+        </label>
+        <button class="surprise" id="surprise" title="Pick a random recipe">🎲<span class="long"> Surprise me</span></button>
+      </div>
+      <div class="chips" id="chips"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><div>🥄</div>Nothing matches that. Try another word?</div>
+  </div>
+</div>
+
+<div id="recipe">
+  <div class="wrap">
+    <div class="rtop">
+      <button class="back" id="back">‹ All recipes</button>
+      <div class="rtools">
+        <button class="icon-btn" id="wake" title="Keep the screen on while you cook" hidden>☀️ Screen on</button>
+        <button class="icon-btn" id="reset" title="Uncheck everything">↺ Reset</button>
+      </div>
+    </div>
+    <article class="rcard" id="rcard"></article>
+    <p class="hint">tap ingredients &amp; steps to check them off as you go</p>
+  </div>
+</div>
+
+<script>
+/* ---------- colors ---------- */
+// Each card is tinted by its main category. bg = card, bg2 = checkbox/accents, deep = text accent, edge = card shadow, rule = ruled lines.
+const PALETTE = {
+  'Dessert':            { bg: '#FFDCE7', bg2: '#F48FB1', deep: '#A93A61', edge: '#F3B6CA', rule: '#F7C3D3' },
+  'Breakfast':          { bg: '#FFF0BF', bg2: '#F2C94C', deep: '#8A6512', edge: '#F1D88A', rule: '#F5DE96' },
+  'Spice Blends':       { bg: '#FFD9C7', bg2: '#E9845A', deep: '#9A4321', edge: '#F2B79B', rule: '#F6C2AA' },
+  'Sauces & Dressings': { bg: '#DDF2E0', bg2: '#77BE84', deep: '#2F6B3B', edge: '#B4DDBB', rule: '#BFE3C5' },
+  'Baking':             { bg: '#F6E4CF', bg2: '#D2A26B', deep: '#7D5427', edge: '#E3C49F', rule: '#EBCDA9' },
+  'Seafood':            { bg: '#D8ECFA', bg2: '#6FAED9', deep: '#245E87', edge: '#ADD2EE', rule: '#BCDAF0' },
+  'Soup':               { bg: '#FFD6D1', bg2: '#EC7A6E', deep: '#9B3328', edge: '#F2AEA6', rule: '#F6BDB6' },
+  'Crockpot':           { bg: '#FFE3C2', bg2: '#F2A65A', deep: '#91521A', edge: '#F3C690', rule: '#F6CF9F' },
+  'Appetizer':          { bg: '#FBDDF4', bg2: '#D98BC8', deep: '#87386F', edge: '#EDB6E0', rule: '#F1C4E6' },
+  'Lunch':              { bg: '#E7F4CF', bg2: '#A3C760', deep: '#4D6A1C', edge: '#CBE2A1', rule: '#D4E8AE' },
+  'Dinner':             { bg: '#E6E0FA', bg2: '#9C8BDB', deep: '#4C3D8F', edge: '#C7BCEF', rule: '#D2C9F2' },
+  'Sides':              { bg: '#F1EBD8', bg2: '#C2AE73', deep: '#6B5A26', edge: '#DED2AE', rule: '#E5DBBB' },
+  'Chicken':            { bg: '#FFF3D6', bg2: '#E8B44A', deep: '#7E5A0E', edge: '#F0DBA6', rule: '#F3E0B2' },
+  'Beef':               { bg: '#F3DCD6', bg2: '#C27B6A', deep: '#7A3B2D', edge: '#E3BBB1', rule: '#E8C6BE' },
+};
+// Which category "wins" the color when a recipe has several.
+const COLOR_ORDER = ['Dessert','Breakfast','Spice Blends','Sauces & Dressings','Baking','Seafood','Soup','Crockpot','Appetizer','Lunch','Dinner','Sides','Chicken','Beef'];
+const CHIP_ORDER  = ['Breakfast','Lunch','Dinner','Appetizer','Sides','Soup','Crockpot','Chicken','Beef','Seafood','Baking','Sauces & Dressings','Spice Blends','Dessert'];
+const DAD = "Mike's Seafood Recipe";
+
+function mainCat(r) { return COLOR_ORDER.find(c => r.cats.includes(c)) || 'Dinner'; }
+function colorVars(r) {
+  const p = PALETTE[mainCat(r)];
+  return `--bg:${p.bg};--bg2:${p.bg2};--deep:${p.deep};--edge:${p.edge};--rule:${p.rule}`;
+}
+const isDad = r => r.cats.includes(DAD) || r.source === "Mike's Seafood (Dad)";
+const notionUrl = r => 'https://www.notion.so/' + r.id;
+const byName = Object.fromEntries(RECIPES.map(r => [r.name, r]));
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const plain = s => s.replace(/<[^>]+>/g, ' ').replace(/\[\[([^\]|]+)(\|([^\]]+))?\]\]/g, (m, a, b, c) => c || a);
+RECIPES.sort((a, b) => a.name.localeCompare(b.name));
+RECIPES.forEach(r => r._search = (r.name + ' ' + r.cats.join(' ') + ' ' + r.source + ' ' + plain(r.body)).toLowerCase());
+
+/* ---------- home ---------- */
+const state = { q: '', cat: null, dad: false, tested: false };
+const $ = id => document.getElementById(id);
+
+function renderChips() {
+  const chip = (key, label, on, style = '') =>
+    `<button class="chip${on ? ' on' : ''}" data-k="${esc(key)}" style="${style}"><span class="dot"></span>${label}</button>`;
+  let h = chip('*', 'All', !state.cat && !state.dad && !state.tested, '--c:#3B2F2A');
+  h += chip('dad', "🦐 Dad's", state.dad, '--c:#2C6E9B');
+  h += chip('tested', '✓ Tested', state.tested, '--c:#5C9A55');
+  h += '<span class="chip-sep"></span>';
+  for (const c of CHIP_ORDER) {
+    if (!RECIPES.some(r => r.cats.includes(c))) continue;
+    const p = PALETTE[c];
+    h += chip(c, esc(c), state.cat === c, `--c:${p.bg2};--cink:#fff`);
+  }
+  $('chips').innerHTML = h;
+}
+
+function cardHtml(r, i) {
+  const bits = [];
+  if (r.time) bits.push(`<span class="pill">⏱ ${esc(shortTime(r.time))}</span>`);
+  bits.push(`<span class="pill">${esc(mainCat(r))}</span>`);
+  if (r.status === 'Tested') bits.push(`<span class="pill tested">✓ tested</span>`);
+  return `<a class="card" href="#${r.id}" style="${colorVars(r)};animation-delay:${Math.min(i, 20) * 18}ms">
+    ${isDad(r) ? `<span class="stamp">Dad's</span>` : ''}
+    <div class="emoji">${r.emoji || '🍽️'}</div>
+    <h3>${esc(r.name)}</h3>
+    <div class="meta">${bits.join('')}</div>
+  </a>`;
+}
+function shortTime(t) {
+  return t.replace(/\(.*?\)/g, '').replace(/minutes?/i, 'min').replace(/hours?|hrs?/i, 'hr').replace(/\s+/g, ' ').trim()
+          .replace(/\s*\+.*$/, '+');
+}
+
+function renderGrid() {
+  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = RECIPES.filter(r =>
+    (!state.cat || r.cats.includes(state.cat)) &&
+    (!state.dad || isDad(r)) &&
+    (!state.tested || r.status === 'Tested') &&
+    words.every(w => r._search.includes(w)));
+  $('grid').innerHTML = list.map(cardHtml).join('');
+  $('empty').hidden = list.length > 0;
+  $('count').textContent = list.length === RECIPES.length
+    ? `${RECIPES.length} recipes · ${RECIPES.filter(isDad).length} from Dad`
+    : `${list.length} of ${RECIPES.length} recipes`;
+}
+
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k;
+  if (k === '*') { state.cat = null; state.dad = false; state.tested = false; }
+  else if (k === 'dad') state.dad = !state.dad;
+  else if (k === 'tested') state.tested = !state.tested;
+  else state.cat = state.cat === k ? null : k;
+  renderChips(); renderGrid();
+});
+$('q').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
+$('surprise').addEventListener('click', () => {
+  const pool = [...document.querySelectorAll('#grid .card')];
+  const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)].getAttribute('href') : '#' + RECIPES[Math.floor(Math.random() * RECIPES.length)].id;
+  location.hash = pick;
+});
+
+/* ---------- recipe markdown ---------- */
+function inline(s) {
+  return s
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, name, label) => {
+      const t = byName[name];
+      return t ? `<a class="xref" href="#${t.id}">${esc(label || name)}</a>` : esc(label || name);
+    })
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/^\[ \] /, '<span class="box"></span>');
+}
+
+function renderBody(md) {
+  const lines = md.split('\n');
+  let html = '', list = null, para = [];
+  const flushPara = () => { if (para.length) { html += `<p>${inline(para.join(' '))}</p>`; para = []; } };
+  const closeList = () => { if (list) { html += `</${list}>`; list = null; } };
+  const flush = () => { flushPara(); closeList(); };
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i], line = raw.trim();
+    let m;
+    if (!line) { flush(); continue; }
+    if ((m = line.match(/^<toggle[^>]*>$/))) {
+      flush();
+      const inner = [];
+      while (++i < lines.length && lines[i].trim() !== '</toggle>') inner.push(lines[i]);
+      const title = inner.shift() || 'More';
+      html += `<details><summary>${inline(title)}</summary>${renderBody(inner.join('\n'))}</details>`;
+      continue;
+    }
+    if ((m = line.match(/^<callout(?: icon="([^"]*)")?>$/))) {
+      flush();
+      const inner = [];
+      while (++i < lines.length && lines[i].trim() !== '</callout>') inner.push(lines[i]);
+      html += `<div class="callout"><span class="ci">${m[1] || '💡'}</span><div>${inline(inner.join(' '))}</div></div>`;
+      continue;
+    }
+    if ((m = line.match(/^(#{1,3}) (.*)$/))) {
+      flush();
+      const tag = m[1].length === 3 ? 'h3' : 'h2';
+      html += `<${tag}>${inline(m[2])}</${tag}>`;
+      continue;
+    }
+    if ((m = line.match(/^> ?(.*)$/))) { flush(); html += `<blockquote>${inline(m[1])}</blockquote>`; continue; }
+    if ((m = line.match(/^- (?:\[[ x]\] )?(.*)$/)) || (m = line.match(/^\d+\. (.*)$/))) {
+      const kind = /^\d/.test(line) ? 'ol' : 'ul';
+      flushPara();
+      if (list !== kind) { closeList(); html += `<${kind}>`; list = kind; }
+      const box = /^- \[ \] /.test(line) ? '<span class="box"></span>' : '';
+      html += `<li>${box}${inline(m[1])}</li>`;
+      continue;
+    }
+    closeList();
+    para.push(line);
+  }
+  flush();
+  return html;
+}
+
+/* ---------- recipe view ---------- */
+let current = null;
+const doneKey = id => 'recipe-done:' + id;
+function loadDone(id) { try { return new Set(JSON.parse(localStorage.getItem(doneKey(id)) || '[]')); } catch { return new Set(); } }
+function saveDone(id, set) { try { set.size ? localStorage.setItem(doneKey(id), JSON.stringify([...set])) : localStorage.removeItem(doneKey(id)); } catch {} }
+
+function showRecipe(r) {
+  current = r;
+  const cats = r.cats.filter(c => c !== DAD);
+  const meta = [];
+  if (r.time) meta.push(`<span class="pill">⏱ ${esc(r.time)}</span>`);
+  cats.forEach(c => meta.push(`<span class="pill">${esc(c)}</span>`));
+  meta.push(`<span class="pill">📖 ${esc(r.source)}</span>`);
+  if (r.status === 'Tested') meta.push(`<span class="pill tested">✓ Tested</span>`);
+  else if (r.status === 'Planned') meta.push(`<span class="pill">🗓 Test planned</span>`);
+  $('rcard').setAttribute('style', colorVars(r));
+  $('rcard').innerHTML = `
+    <div class="rhead">
+      ${isDad(r) ? `<span class="stamp">Dad's</span>` : ''}
+      <div class="emoji">${r.emoji || '🍽️'}</div>
+      <h1>${esc(r.name)}</h1>
+      <div class="rmeta">${meta.join('')}</div>
+    </div>
+    <div class="rbody">${renderBody(r.body)}</div>
+    <div class="rfoot"><span>${isDad(r) ? 'From Dad’s Mike’s Seafood recipe cards' : 'From my Notion recipe box'}</span><a href="${notionUrl(r)}" target="_blank" rel="noopener">Open in Notion ↗</a></div>`;
+  const items = [...$('rcard').querySelectorAll('.rbody > ul > li, .rbody > ol > li')];
+  const done = loadDone(r.id);
+  items.forEach((li, i) => {
+    if (done.has(i)) li.classList.add('done');
+    li.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      li.classList.toggle('done');
+      li.classList.contains('done') ? done.add(i) : done.delete(i);
+      saveDone(r.id, done);
+    });
+  });
+  document.title = r.name + ' · Recipe Box';
+  document.body.classList.add('reading');
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  const r = id && RECIPES.find(x => x.id === id);
+  if (r) { openedFromList = !!document.body.dataset.wasHome; delete document.body.dataset.wasHome; showRecipe(r); }
+  else {
+    document.body.dataset.wasHome = '1';
+    current = null;
+    document.body.classList.remove('reading');
+    document.title = 'Recipe Box';
+    releaseWake();
+  }
+}
+let openedFromList = false;
+$('back').addEventListener('click', () => { if (openedFromList) history.back(); else location.hash = ''; });
+$('reset').addEventListener('click', () => {
+  if (!current) return;
+  saveDone(current.id, new Set());
+  $('rcard').querySelectorAll('li.done').forEach(li => li.classList.remove('done'));
+});
+
+/* keep the screen awake while cooking */
+let wakeLock = null;
+if ('wakeLock' in navigator) {
+  $('wake').hidden = false;
+  $('wake').addEventListener('click', async () => {
+    if (wakeLock) return releaseWake();
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      $('wake').classList.add('on');
+      wakeLock.addEventListener('release', () => { wakeLock = null; $('wake').classList.remove('on'); });
+    } catch {}
+  });
+}
+function releaseWake() { if (wakeLock) { wakeLock.release(); wakeLock = null; } $('wake').classList.remove('on'); }
+
+window.addEventListener('hashchange', route);
+renderChips(); renderGrid(); route();
+if (!current) document.body.dataset.wasHome = '1';
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
