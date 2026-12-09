@@ -5,7 +5,7 @@ const RECIPES = [];
 function R(r) { RECIPES.push(r); }
 
 R({ id: '404df2ab998881009718ee2b20f32cbc', name: 'Balsamic Vinaigrette', emoji: '🫒',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 1 cup
 
 ## Ingredients
@@ -36,7 +36,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '413df2ab998881ff97e7c8ea39eccb9e', name: 'Baked Ziti with Beef', emoji: '🍝',
-  cats: ['Dinner', 'Lunch', 'Beef'], source: 'AI-generated', time: '55 min', status: '',
+  cats: ['Dinner', 'Lunch', 'Beef'], source: 'AI-generated', time: '55 min',
   body: `## Recipe details
 
 - Prep time: 20 minutes
@@ -68,7 +68,7 @@ R({ id: '413df2ab998881ff97e7c8ea39eccb9e', name: 'Baked Ziti with Beef', emoji:
 This reheats well in the microwave. Add a splash of water before reheating to keep it from drying out.` });
 
 R({ id: '270df2ab99888075881cdddfe906b664', name: 'Basic Homemade Snack Wraps', emoji: '🌯',
-  cats: ['Lunch', 'Chicken'], source: 'AI-generated', time: '5 min', status: '',
+  cats: ['Lunch', 'Chicken'], source: 'AI-generated', time: '5 min',
   body: `## Ingredients
 
 <i>Makes 4–6 wraps</i>
@@ -97,7 +97,7 @@ Optional: tomatoes, pickles, onions, bacon crumbles, or hot sauce for extra flav
 - Veggie wrap: Hummus + cucumbers, peppers, and spinach.` });
 
 R({ id: '404df2ab998881dfa0fae670050d5b20', name: 'Beignets', emoji: '🍩',
-  cats: ["Mike's Seafood Recipe", 'Dessert', 'Breakfast', 'Baking'], source: "Mike's Seafood (Dad)", time: '2½ hours (mostly rising)', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Dessert', 'Breakfast', 'Baking'], source: "Mike's Seafood (Dad)", time: '2½ hours (mostly rising)',
   body: `<b>Makes:</b> about 3 dozen
 
 ## Ingredients
@@ -146,7 +146,7 @@ Mix water, sugar and yeast and let stand for 10 min. In another bowl mix eggs, s
 </toggle>` });
 
 R({ id: '404df2ab998881ceb2d9c0a869aff4b7', name: 'Blackberry Brandy or Raspberry Rum Sauce', emoji: '🫐',
-  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '15 min + overnight', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '15 min + overnight',
   body: `<b>Makes:</b> about 2½ cups
 
 Dad made this two ways: blackberries with brandy, and raspberries with rum. The method is the same.
@@ -183,7 +183,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab998881babb37ce0c3ed7dee7', name: 'Bourbon Caramel Sauce', emoji: '🍮',
-  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '10 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '10 min',
   body: `<b>Makes:</b> about 3 cups
 
 ## Ingredients
@@ -222,7 +222,7 @@ Place brown sugar and butter in a sauté pan and cook on high heat for 1 min sti
 </toggle>` });
 
 R({ id: '902ddda30c704d449051bded19eb6a16', name: 'Bunny Pancakes (ShopRite)', emoji: '🐰',
-  cats: ['Breakfast'], source: 'ShopRite', time: '2 min', status: '',
+  cats: ['Breakfast'], source: 'ShopRite', time: '2 min',
   body: `## Recipe details
 
 - Prep time: 2 minutes
@@ -256,7 +256,7 @@ R({ id: '902ddda30c704d449051bded19eb6a16', name: 'Bunny Pancakes (ShopRite)', e
 [ShopRite: Bunny Pancakes](https://www.shoprite.com/sm/pickup/rsid/367/recipes/Bunny%20Pancakes)` });
 
 R({ id: '404df2ab998881d0aac5d30b9044b475', name: 'Cajun Spice', emoji: '🌶️',
-  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min',
   body: `<b>Makes:</b> about ¾ cup<br /><b>Used in:</b> Colin's Incredible Chili, Gumbo, Kentucky Bourbon BBQ Sauce, Louisiana Whiskey Sauce, Hot Sauce
 
 ## Ingredients
@@ -291,7 +291,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: 'df325a316eea4a6995155ec35d7b950d', name: 'Cashew Chicken Stir-Fry', emoji: '🥜',
-  cats: ['Dinner', 'Chicken'], source: 'AI-generated', time: 'About 25 minutes', status: '',
+  cats: ['Dinner', 'Chicken'], source: 'AI-generated', time: 'About 25 minutes',
   body: `<b>Serves:</b> 3 to 4<br /><b>Time:</b> About 25 minutes
 
 ## Ingredients
@@ -326,7 +326,7 @@ R({ id: 'df325a316eea4a6995155ec35d7b950d', name: 'Cashew Chicken Stir-Fry', emo
 7. Stir in 3/4 cup roasted cashews and 3 sliced green onions. Serve over rice.` });
 
 R({ id: '413df2ab9988813ebfe9c33058d6a3a1', name: 'Chicken Burrito Bowls', emoji: '🌯',
-  cats: ['Dinner', 'Lunch', 'Chicken'], source: 'AI-generated', time: '35 min', status: '',
+  cats: ['Dinner', 'Lunch', 'Chicken'], source: 'AI-generated', time: '35 min',
   body: `## Recipe details
 
 - Prep time: 10 minutes
@@ -361,7 +361,7 @@ R({ id: '413df2ab9988813ebfe9c33058d6a3a1', name: 'Chicken Burrito Bowls', emoji
 Pack the rice, chicken, and beans into containers for lunch. Keep the salsa and sour cream separate, and add them after reheating.` });
 
 R({ id: '3b2df2ab998881d9ad20dcaa60f03126', name: 'Chickpea and Spinach Curry', emoji: '🍛',
-  cats: ['Dinner'], source: 'AI-generated', time: '35 min', status: '',
+  cats: ['Dinner'], source: 'AI-generated', time: '35 min',
   body: `A warming, protein-packed curry with tender chickpeas and wilted spinach in a spiced tomato-coconut sauce. Serves 4.
 
 ## Ingredients
@@ -399,7 +399,7 @@ R({ id: '3b2df2ab998881d9ad20dcaa60f03126', name: 'Chickpea and Spinach Curry', 
 - Leftovers keep well for 3 to 4 days and taste even better the next day.` });
 
 R({ id: '404df2ab998881fb8236c32686bf06f0', name: 'Chili Mayo', emoji: '🌶️',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 1¼ cups
 
 ## Ingredients
@@ -424,7 +424,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab9988815187f5dea265c31c1d', name: 'Chimichurri Steak Bites', emoji: '🥩',
-  cats: ['Appetizer', 'Beef'], source: 'Brian (via Dad)', time: '15 min + overnight', status: '',
+  cats: ['Appetizer', 'Beef'], source: 'Brian (via Dad)', time: '15 min + overnight',
   body: `<callout icon="🚫">
 <b>Not in the cookbook:</b> Dad said the steak bites were Brian's recipe (an appetizer wrapped in puff pastry), so it's left out. Removed the "Mike's Seafood Recipe" tag on Nov 16.
 </callout>
@@ -461,7 +461,7 @@ Original recipe
 </toggle>` });
 
 R({ id: '418df2ab998881f88267c0452cb49cbe', name: 'Cioppino', emoji: '🦐',
-  cats: ["Mike's Seafood Recipe", 'Dinner', 'Seafood', 'Soup'], source: "Mike's Seafood (Dad)", time: '45 min', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Dinner', 'Seafood', 'Soup'], source: "Mike's Seafood (Dad)", time: '45 min',
   body: `<b>Serves:</b> 4 to 6
 
 ## Ingredients
@@ -512,7 +512,7 @@ Place all ingredients in steam kettle, bring to a boil then turn off heat. Let s
 </toggle>` });
 
 R({ id: '404df2ab9988813798e0c3383f5b8ea7', name: 'Cocktail Sauce', emoji: '🍤',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 2¾ cups
 
 ## Ingredients
@@ -545,7 +545,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab998881afb64ad0918898cc3b', name: "Colin's Incredible Chili", emoji: '🌶️',
-  cats: ["Mike's Seafood Recipe", 'Dinner', 'Beef', 'Soup'], source: "Mike's Seafood (Dad)", time: '45 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Dinner', 'Beef', 'Soup'], source: "Mike's Seafood (Dad)", time: '45 min',
   body: `<b>Makes:</b> about 3 quarts (8 servings)
 
 ## Ingredients
@@ -592,7 +592,7 @@ Cook burger until half done. Add onion, green chilies and spices and cook until 
 </toggle>` });
 
 R({ id: '404df2ab99888136ae21fb8aa70a372f', name: 'Compound Butter', emoji: '🧈',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 1¼ cups
 
 ## Ingredients
@@ -621,7 +621,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab9988817fa364f98ade87c9e2', name: 'Crab Cakes', emoji: '🦀',
-  cats: ["Mike's Seafood Recipe", 'Dinner', 'Appetizer', 'Seafood'], source: "Mike's Seafood (Dad)", time: '30 min', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Dinner', 'Appetizer', 'Seafood'], source: "Mike's Seafood (Dad)", time: '30 min',
   body: `<b>Makes:</b> about 14 crab cakes (3 oz each)
 
 ## Ingredients
@@ -674,7 +674,7 @@ Place all ingredients except bread crumbs in large mixing bowl and mix well. Add
 </toggle>` });
 
 R({ id: '2eedf2ab9988808a8f97d7596cf63690', name: 'Dad’s Clam Chowder (Slow Cooker)', emoji: '🐚',
-  cats: ['Soup', 'Seafood', "Mike's Seafood Recipe"], source: "Mike's Seafood (Dad)", time: '7 Hours (LOW)', status: 'Tested',
+  cats: ['Soup', 'Seafood', "Mike's Seafood Recipe"], source: "Mike's Seafood (Dad)", time: '7 Hours (LOW)',
   body: `<b>Makes:</b> about 2½ to 3 quarts
 
 <b>Batch size:</b> Fits a standard 6-quart slow cooker. An Instant Pot on its slow-cook setting works too.
@@ -740,7 +740,7 @@ Cook bacon in kettle until browned. Add thyme and black pepper and stir. Add cel
 </toggle>` });
 
 R({ id: '404df2ab998881339638e5463cdcc109', name: 'Devonshire Cream', emoji: '🍨',
-  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '10 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '10 min',
   body: `<b>Makes:</b> about 2 cups
 
 ## Ingredients
@@ -767,7 +767,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '418df2ab998881ad8552da6c83a4adb0', name: 'Dill Sauce', emoji: '🌿',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 1¾ cups
 
 ## Ingredients
@@ -804,7 +804,7 @@ Method: mix all ingredients well
 </toggle>` });
 
 R({ id: '34fdf2ab99888194bffece8515a51cea', name: 'Easy Shrimp Tacos', emoji: '🌮',
-  cats: ['Dinner', 'Seafood'], source: 'AI-generated', time: '20 min', status: '',
+  cats: ['Dinner', 'Seafood'], source: 'AI-generated', time: '20 min',
   body: `Simple, flavorful shrimp tacos with cabbage slaw and lime crema — ready in 20 minutes.
 
 ## Ingredients
@@ -848,7 +848,7 @@ R({ id: '34fdf2ab99888194bffece8515a51cea', name: 'Easy Shrimp Tacos', emoji: '�
 - Pre-shredded coleslaw mix works perfectly instead of shredding your own cabbage.` });
 
 R({ id: '404df2ab998881b8ab1be7da3a95b367', name: 'Everything Spice', emoji: '🧂',
-  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min',
   body: `<b>Makes:</b> about ¾ cup<br /><b>Used in:</b> [[Cajun Spice]], [[Gumbo]], [[Puttanesca]], and anywhere you'd reach for salt and pepper
 
 > "This one is in parts so you can make as much or as little as you want. Teaspoons, tablespoons, cups or buckets, just not pounds." (Dad)
@@ -879,7 +879,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '2dcdf2ab9988806aa19be87040474ad7', name: 'Fall-Apart Beef Stew (Instant Pot – Slow Cook)', emoji: '🥣',
-  cats: ['Dinner', 'Crockpot', 'Beef'], source: 'AI-generated', time: '8-10 hrs (slow cook)', status: '',
+  cats: ['Dinner', 'Crockpot', 'Beef'], source: 'AI-generated', time: '8-10 hrs (slow cook)',
   body: `## Ingredients
 
 - 2 to 2 ½ lbs <b>beef chuck</b>, cut into large chunks (2–3 inches)
@@ -965,7 +965,7 @@ If potatoes are super soft, next time add them halfway through.
 - Avoid over-stirring (keeps potatoes from breaking apart)` });
 
 R({ id: '404df2ab9988813a969cf231a0d18247', name: 'Fish Batter', emoji: '🐟',
-  cats: ["Mike's Seafood Recipe", 'Seafood'], source: "Mike's Seafood (Dad)", time: '20 min', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Seafood'], source: "Mike's Seafood (Dad)", time: '20 min',
   body: `<b>Makes:</b> enough dry mix for about 2 lb of fish
 
 ## Dry Mix
@@ -1001,7 +1001,7 @@ Mix all ingredients well.
 </toggle>` });
 
 R({ id: '404df2ab998881daafabc9e8bf4729bf', name: 'Focaccia Bread', emoji: '🫓',
-  cats: ["Mike's Seafood Recipe", 'Baking', 'Sides'], source: "Mike's Seafood (Dad)", time: 'About 1½ hours', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Baking', 'Sides'], source: "Mike's Seafood (Dad)", time: 'About 1½ hours',
   body: `<b>Makes:</b> 1 loaf (fits a 9×13 pan)
 
 ## Ingredients
@@ -1058,7 +1058,7 @@ Place first 4 ingredients in mixer bowl. In a separate container mix yeast and s
 </toggle>` });
 
 R({ id: '36cdf2ab998880cbbf1ecb6190dde888', name: 'Fried Baby Dill Pickles', emoji: '🥒',
-  cats: ['Appetizer', 'Sides'], source: 'AI-generated', time: '15 min', status: '',
+  cats: ['Appetizer', 'Sides'], source: 'AI-generated', time: '15 min',
   body: `<b>Bar-Style Fried Baby Dill Pickles</b><br />Light, chewy wet batter, no breading, deep fried. Closer to that Jake's dive bar texture.
 
 ## Ingredients
@@ -1087,7 +1087,7 @@ R({ id: '36cdf2ab998880cbbf1ecb6190dde888', name: 'Fried Baby Dill Pickles', emo
 The cornstarch is key — it's what keeps the batter light instead of bready. Don't skip it. If you want to experiment closer to a beer batter version, swap the buttermilk for a cold lager. The pickle brine splash in the buttermilk option adds a nice tang that reads very bar-style. Serve the second they come out of the oil.` });
 
 R({ id: '9fe7f7d502224167b2e165eb339a69a9', name: 'Garlic Cream Pasta with Broccoli and Peas', emoji: '🍝',
-  cats: ['Dinner'], source: 'AI-generated', time: '25 minutes', status: '',
+  cats: ['Dinner'], source: 'AI-generated', time: '25 minutes',
   body: `<callout icon="🍽️">
 <b>Serves:</b> 4 · <b>Time:</b> 25 minutes<br /><b>Estimated nutrition per serving:</b> 465–480 calories · 19–24 g protein · 47–56 g carbs · 11–12 g fiber · 22–24 g fat<br /><i>Estimates vary depending on the pasta, milk, cream, and optional cream cheese used.</i>
 </callout>
@@ -1122,7 +1122,7 @@ R({ id: '9fe7f7d502224167b2e165eb339a69a9', name: 'Garlic Cream Pasta with Brocc
 - Add grilled chicken or shrimp for extra protein.` });
 
 R({ id: '270df2ab998880639961f33b8c465350', name: 'General Tso’s Chicken (Takeout Copycat)', emoji: '🥡',
-  cats: ['Dinner', 'Chicken'], source: 'AI-generated', time: '30 min', status: '',
+  cats: ['Dinner', 'Chicken'], source: 'AI-generated', time: '30 min',
   body: `## Ingredients
 
 - 1 lb boneless, skinless chicken thighs
@@ -1157,7 +1157,7 @@ R({ id: '270df2ab998880639961f33b8c465350', name: 'General Tso’s Chicken (Take
 - One-pan sauce reduction: After chicken is mostly cooked, remove it, make the sauce in the same pan, then toss chicken back in so fewer dishes.` });
 
 R({ id: '404df2ab998881318ed7ff38567dec5f', name: 'Gumbo', emoji: '🍲',
-  cats: ["Mike's Seafood Recipe", 'Dinner', 'Soup', 'Seafood'], source: "Mike's Seafood (Dad)", time: '1 hour', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Dinner', 'Soup', 'Seafood'], source: "Mike's Seafood (Dad)", time: '1 hour',
   body: `<b>Makes:</b> about 3 quarts (6 servings)
 
 ## Ingredients
@@ -1228,7 +1228,7 @@ Dissolve chicken and beef base in 2.5 cups water in a 1-gallon container. Add cl
 </toggle>` });
 
 R({ id: '39edf2ab998881048f9ce97ef6e18c22', name: 'Healthy Slow Cooker Turkey Chili', emoji: '🦃',
-  cats: ['Dinner', 'Crockpot', 'Soup'], source: 'AI-generated', time: '6-8 hrs (slow cook)', status: '',
+  cats: ['Dinner', 'Crockpot', 'Soup'], source: 'AI-generated', time: '6-8 hrs (slow cook)',
   body: `Hearty, high-protein, and hands-off — the slow cooker does all the work. Makes about 6 servings.
 
 ## Ingredients
@@ -1263,7 +1263,7 @@ R({ id: '39edf2ab998881048f9ce97ef6e18c22', name: 'Healthy Slow Cooker Turkey Ch
 - Even better the next day, and it freezes beautifully.` });
 
 R({ id: '404df2ab9988814bbbd0d6bf8e32dedc', name: 'Honey Mustard Dressing', emoji: '🍯',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 1¼ cups
 
 ## Ingredients
@@ -1294,7 +1294,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab998881e08197c1f87a0f5ea0', name: 'Horseradish Aioli', emoji: '🥄',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> a scant 1 cup
 
 ## Ingredients
@@ -1321,7 +1321,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '38fdf2ab9988814f84afcaaff7819754', name: 'Hot Honey BBQ Chicken Quesadillas', emoji: '🍯',
-  cats: ['Dinner', 'Chicken'], source: 'All Fit Recipes', time: '20 min', status: '',
+  cats: ['Dinner', 'Chicken'], source: 'All Fit Recipes', time: '20 min',
   body: `Crispy flour tortillas filled with sweet and spicy hot honey BBQ chicken and melted cheese.
 
 <b>Prep Time:</b> 10 minutes · <b>Cook Time:</b> 20 minutes · <b>Total Time:</b> 30 minutes<br /><b>Servings:</b> 4 · <b>Calories:</b> 420 kcal
@@ -1359,7 +1359,7 @@ Adjust hot honey to control spice level.
 [All Fit Recipes](https://allfitrecipes.com/hot-honey-bbq-chicken-quesadillas-the-ultimate-sweet-spicy-comfort-food/)` });
 
 R({ id: '404df2ab998881fdbd41d069f5785ce5', name: 'Hot Sauce', emoji: '🌶️',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '35 min + 5 days aging', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '35 min + 5 days aging',
   body: `<b>Makes:</b> about 1 cup
 
 ## Ingredients
@@ -1383,7 +1383,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab9988819aa5b0c63988b0b93b', name: 'Italian Spice', emoji: '🌿',
-  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min',
   body: `<b>Makes:</b> about ¾ cup
 
 ## Ingredients
@@ -1413,7 +1413,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab998881a0adf0c6d59da4873a', name: 'Jamaican Jerk Rub (Dry & Wet)', emoji: '🔥',
-  cats: ["Mike's Seafood Recipe", 'Spice Blends', 'Chicken'], source: "Mike's Seafood (Dad)", time: '10 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Spice Blends', 'Chicken'], source: "Mike's Seafood (Dad)", time: '10 min',
   body: `<b>Makes:</b> about ⅔ cup dry rub, or about 2 cups wet rub
 
 ## Dry Rub
@@ -1467,7 +1467,7 @@ Wet rub: thyme 2 Tbsp, green onion 2 bunches, ginger 1½ Tbsp, 1 green pepper, 1
 </toggle>` });
 
 R({ id: '404df2ab99888138b68de57d3e2c8ed3', name: 'Kentucky Bourbon BBQ Sauce', emoji: '🥃',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '30 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '30 min',
   body: `<b>Makes:</b> about 3 cups
 
 ## Ingredients
@@ -1517,7 +1517,7 @@ Simmer ingredients 1 through 12 in kettle for 40 min, add xanthan gum, mix well 
 </toggle>` });
 
 R({ id: '404df2ab998881a08e66f8f57f6b06f4', name: 'Louisiana Whiskey Sauce', emoji: '🥃',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '15 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '15 min',
   body: `<b>Makes:</b> about 1½ cups
 
 ## Ingredients
@@ -1553,7 +1553,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab99888168bf23d406ed72397d', name: 'Mediterranean Bite Filling', emoji: '🫒',
-  cats: ['Appetizer'], source: "Mike's Seafood (Dad)", time: '10 min', status: '',
+  cats: ['Appetizer'], source: "Mike's Seafood (Dad)", time: '10 min',
   body: `<b>Makes:</b> about 2½ cups
 
 ## Ingredients
@@ -1585,7 +1585,7 @@ Mix well in KitchenAid mixer.
 </toggle>` });
 
 R({ id: '404df2ab998881979a6bfcfd6e808eec', name: 'Mexican Spice', emoji: '🌮',
-  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Spice Blends'], source: "Mike's Seafood (Dad)", time: '2 min',
   body: `<b>Makes:</b> about 1 cup
 
 ## Ingredients
@@ -1632,7 +1632,7 @@ From his separate "Mexican spice" document (the one Dad used):
 </toggle>` });
 
 R({ id: '53239ffd6a584405b01cc2b5c29db0b2', name: 'Mouthwatering Crockpot Chicken Fajitas', emoji: '🫑',
-  cats: ['Dinner', 'Crockpot', 'Chicken'], source: "Molly's Home Guide", time: '6-8 hrs (slow cook)', status: '',
+  cats: ['Dinner', 'Crockpot', 'Chicken'], source: "Molly's Home Guide", time: '6-8 hrs (slow cook)',
   body: `## Ingredients
 
 - 24 oz salsa
@@ -1678,7 +1678,7 @@ R({ id: '53239ffd6a584405b01cc2b5c29db0b2', name: 'Mouthwatering Crockpot Chicke
 [Molly's Home Guide](https://mollyshomeguide.com/mouthwatering-crockpot-chicken-fajitas-142345/)` });
 
 R({ id: '3abdf2ab998881ce8738e619da70b341', name: 'Muffin Tin Mini Meatloaves', emoji: '🧁',
-  cats: ['Dinner', 'Beef'], source: 'AI-generated', time: '25 min', status: '',
+  cats: ['Dinner', 'Beef'], source: 'AI-generated', time: '25 min',
   body: `Individual meatloaves baked in a muffin tin — cook in ~25 minutes instead of an hour, built-in portions, and they freeze and reheat beautifully. Whole-foods leaning with hidden veggies and no sugary glaze. Makes 12 mini loaves (about 4 servings).
 
 ## Ingredients
@@ -1718,7 +1718,7 @@ R({ id: '3abdf2ab998881ce8738e619da70b341', name: 'Muffin Tin Mini Meatloaves', 
 - Grating the onion instead of dicing means the moisture and flavor spread through evenly and no one bites into a raw chunk.` });
 
 R({ id: '404df2ab9988818385a0c0a8a9d88fbf', name: 'Muffuletta Mix', emoji: '🫒',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Appetizer'], source: "Mike's Seafood (Dad)", time: '10 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Appetizer'], source: "Mike's Seafood (Dad)", time: '10 min',
   body: `<b>Makes:</b> about 2 cups
 
 ## Ingredients
@@ -1754,7 +1754,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '2e2f5f2daf2d499ab4357ca9c97e66fa', name: 'Peanut Chili Noodles', emoji: '🍜',
-  cats: ['Dinner'], source: 'Stone', time: '15 min', status: '',
+  cats: ['Dinner'], source: 'Stone', time: '15 min',
   body: `Cook noodles, then set aside.
 
 ## Sauce
@@ -1780,7 +1780,7 @@ Mix in noodles.
 Garnish with crushed peanuts, green onions, and chili oil.` });
 
 R({ id: '404df2ab9988818bbaefd5fb965ec6a4', name: 'Pesto', emoji: '🌿',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '10 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '10 min',
   body: `<b>Makes:</b> about 1½ cups
 
 ## Ingredients
@@ -1811,7 +1811,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '09f39860630e4749ac3ceeb8c99c956f', name: 'Pesto Caprese Sandwich (ShopRite)', emoji: '🥖',
-  cats: ['Lunch'], source: 'ShopRite', time: '5 min', status: '',
+  cats: ['Lunch'], source: 'ShopRite', time: '5 min',
   body: `<b>Prep time:</b> 5 min · <b>Cook time:</b> 5 min · <b>Servings:</b> 8
 
 ## Ingredients
@@ -1836,7 +1836,7 @@ R({ id: '09f39860630e4749ac3ceeb8c99c956f', name: 'Pesto Caprese Sandwich (ShopR
 [ShopRite: Pesto Caprese Sandwich](https://www.shoprite.com/sm/pickup/rsid/367/recipes/pesto-caprese-sandwich)` });
 
 R({ id: '2cedf2ab998880019962e824b6e6bae8', name: 'Pickle Pizza', emoji: '🍕',
-  cats: ['Dinner'], source: 'AI-generated', time: '15 min', status: '',
+  cats: ['Dinner'], source: 'AI-generated', time: '15 min',
   body: `## Ingredients
 
 - Pizza dough (store-bought or homemade)
@@ -1862,7 +1862,7 @@ R({ id: '2cedf2ab998880019962e824b6e6bae8', name: 'Pickle Pizza', emoji: '🍕',
 6. <b>Garnish and Serve:</b> Once out of the oven, sprinkle fresh dill over the pizza, slice, and enjoy!` });
 
 R({ id: '404df2ab998881cf94dfed29539206a3', name: 'Puttanesca', emoji: '🍝',
-  cats: ["Mike's Seafood Recipe", 'Dinner', 'Seafood'], source: "Mike's Seafood (Dad)", time: '20 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Dinner', 'Seafood'], source: "Mike's Seafood (Dad)", time: '20 min',
   body: `<b>Serves:</b> 2
 
 ## Ingredients
@@ -1917,7 +1917,7 @@ Original recipe
 </toggle>` });
 
 R({ id: '404df2ab998881c487c8cca43d4405e3', name: 'Ranch & Bleu Cheese Dressing', emoji: '🥗',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 2½ cups
 
 ## Ranch Dressing
@@ -1949,7 +1949,7 @@ Bleu cheese dressing: ½ lb blue cheese crumbles to 1 gal ranch dressing (the ca
 </toggle>` });
 
 R({ id: '1f9df2ab99888008a066cbdc7475bae0', name: 'Seattle-Style Teriyaki Chicken', emoji: '🍱',
-  cats: ['Dinner', 'Chicken'], source: 'AI-generated', time: '20 min (+ marinate)', status: '',
+  cats: ['Dinner', 'Chicken'], source: 'AI-generated', time: '20 min (+ marinate)',
   body: `## Main Ingredients
 
 - 8 boneless, skinless chicken thighs
@@ -2041,7 +2041,7 @@ This dressing is a staple in many Seattle teriyaki shops and complements the ric
 Because the reserved marinade touched raw chicken, make sure the sauce is <b>boiled and simmered</b> as written before brushing on.` });
 
 R({ id: '413df2ab99888114959cc7c9d22583d2', name: 'Sheet Pan Kielbasa, Potatoes & Broccoli', emoji: '🥔',
-  cats: ['Dinner', 'Lunch'], source: 'AI-generated', time: '45 min', status: '',
+  cats: ['Dinner', 'Lunch'], source: 'AI-generated', time: '45 min',
   body: `## Recipe details
 
 - Prep time: 10 minutes
@@ -2071,7 +2071,7 @@ R({ id: '413df2ab99888114959cc7c9d22583d2', name: 'Sheet Pan Kielbasa, Potatoes 
 Reheat in the microwave, or in an air fryer at 375°F for 5 minutes for crispier potatoes.` });
 
 R({ id: '318df2ab998880d787ced428230d9d9f', name: 'Shepherd’s Pie (ShopRite)', emoji: '🥧',
-  cats: ['Dinner', 'Beef'], source: 'ShopRite', time: '40 min', status: '',
+  cats: ['Dinner', 'Beef'], source: 'ShopRite', time: '40 min',
   body: `<b>Prep:</b> 15 min · <b>Cook:</b> 40 min · <b>Serves:</b> 6 · <b>Calories:</b> 269 per serving
 
 ## Ingredients
@@ -2111,7 +2111,7 @@ R({ id: '318df2ab998880d787ced428230d9d9f', name: 'Shepherd’s Pie (ShopRite)',
 [ShopRite: Shepherd's Pie](https://www.shoprite.com/sm/pickup/rsid/367/recipes/SHEPHERD'S%20PIE)` });
 
 R({ id: '404df2ab998881e89babf0012d12d517', name: 'Smoked Fish Brine', emoji: '🐟',
-  cats: ["Mike's Seafood Recipe", 'Seafood'], source: "Mike's Seafood (Dad)", time: '15 min + 4 hours brining + several hours smoking', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Seafood'], source: "Mike's Seafood (Dad)", time: '15 min + 4 hours brining + several hours smoking',
   body: `<b>Makes:</b> about 1 quart of brine, enough for 1 to 2 lb of fish
 
 ## Ingredients
@@ -2142,7 +2142,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab9988814b8982c805e3e501f3', name: 'Sourdough Bread & Bread Bowls', emoji: '🍞',
-  cats: ["Mike's Seafood Recipe", 'Baking', 'Sides'], source: "Mike's Seafood (Dad)", time: 'About 1½ hours', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Baking', 'Sides'], source: "Mike's Seafood (Dad)", time: 'About 1½ hours',
   body: `<b>Makes:</b> 4 loaves or bread bowls, about 10 oz (283 g) of dough each
 
 This is the dough the restaurant used for both its sourdough loaves and the bread bowls. Fill a bowl with the [[Dad’s Clam Chowder (Slow Cooker)|Clam Chowder]].
@@ -2196,7 +2196,7 @@ Yield: 24 loaves (bread bowls), about 10 oz (283 g) each
 </toggle>` });
 
 R({ id: 'f5ce4e215f4b4114acffab521280bdbd', name: 'Sourdough Dinner Rolls', emoji: '🥐',
-  cats: ["Mike's Seafood Recipe", 'Baking'], source: "Mike's Seafood (Dad)", time: '7–11 hours (mostly hands-off)', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Baking'], source: "Mike's Seafood (Dad)", time: '7–11 hours (mostly hands-off)',
   body: `<b>Makes:</b> 12 rolls<br /><b>Total time:</b> about 7–11 hours, mostly hands-off
 
 ## Part 1: Feed Your Starter
@@ -2248,7 +2248,7 @@ Feed the starter 4–8 hours before making the dough. You need <b>120 g (1/2 cup
 After shaping, cover the pan and refrigerate overnight. Let it sit out 1 hour before baking.` });
 
 R({ id: 'fcfc7396e9de42849cd076676badabda', name: 'Sourdough Discard Blackberry Scones', emoji: '🫐',
-  cats: ['Breakfast'], source: 'AI-generated', time: '22 minutes', status: '',
+  cats: ['Breakfast'], source: 'AI-generated', time: '22 minutes',
   body: `Makes 8 scones. Prep time: 15 minutes. Bake time: about 22 minutes.
 
 ## Ingredients
@@ -2285,7 +2285,7 @@ R({ id: 'fcfc7396e9de42849cd076676badabda', name: 'Sourdough Discard Blackberry 
 - You can freeze the unbaked wedges and bake straight from frozen, adding 3 to 5 minutes.` });
 
 R({ id: '41adf2ab99888188895bc392fb3b9bf2', name: 'Sourdough Discard Cheddar Jalapeño Scones', emoji: '🧀',
-  cats: ['Breakfast', 'Sides'], source: 'AI-generated', time: '22 minutes', status: '',
+  cats: ['Breakfast', 'Sides'], source: 'AI-generated', time: '22 minutes',
   body: `Makes 8 scones. Prep time: 20 minutes. Bake time: about 22 minutes.
 
 ## Ingredients
@@ -2327,7 +2327,7 @@ R({ id: '41adf2ab99888188895bc392fb3b9bf2', name: 'Sourdough Discard Cheddar Jal
 - You can freeze the unbaked wedges and bake straight from frozen, adding 3 to 5 minutes.` });
 
 R({ id: '8f596ccc07cd43bf952ebd9611c7482b', name: 'Spicy Chicken Taquitos (ShopRite)', emoji: '🌯',
-  cats: ['Appetizer', 'Chicken'], source: 'ShopRite', time: '30 min', status: '',
+  cats: ['Appetizer', 'Chicken'], source: 'ShopRite', time: '30 min',
   body: `<b>Prep time:</b> 15 min · <b>Cook time:</b> 30 min · <b>Servings:</b> 12
 
 ## Ingredients
@@ -2365,7 +2365,7 @@ R({ id: '8f596ccc07cd43bf952ebd9611c7482b', name: 'Spicy Chicken Taquitos (ShopR
 [ShopRite: Spicy Chicken Taquitos](https://www.shoprite.com/sm/pickup/rsid/367/recipes/spicy_chicken_taquitos)` });
 
 R({ id: '7d5193ed54ff431eae83d18e24a2d3d6', name: 'Taco Pasta', emoji: '🍝',
-  cats: ['Dinner', 'Beef'], source: 'The Clean Eating Couple', time: '25 minutes', status: '',
+  cats: ['Dinner', 'Beef'], source: 'The Clean Eating Couple', time: '25 minutes',
   body: `<b>Prep time:</b> 5 minutes · <b>Cook time:</b> 25 minutes · <b>Total time:</b> 30 minutes<br /><b>Serves:</b> 4 (2-cup servings)
 
 ## Ingredients
@@ -2406,7 +2406,7 @@ Per 2-cup serving: 586 calories, 36 g protein, 51 g carbohydrates, 22 g fat, and
 [The Clean Eating Couple](https://thecleaneatingcouple.com/taco-pasta/)` });
 
 R({ id: '404df2ab9988819ba6bad0380a5f23c3', name: 'Tartar Sauce', emoji: '🐟',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '5 min', status: 'Tested',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '5 min',
   body: `<b>Makes:</b> about 2½ cups
 
 ## Ingredients
@@ -2437,7 +2437,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab998881e0becfeac73ae0dc95', name: 'Thai Chili Lime Chicken', emoji: '🍋‍🟩',
-  cats: ["Mike's Seafood Recipe", 'Dinner', 'Chicken'], source: "Mike's Seafood (Dad)", time: '25 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Dinner', 'Chicken'], source: "Mike's Seafood (Dad)", time: '25 min',
   body: `<b>Makes:</b> about 3 cups
 
 ## Ingredients
@@ -2478,7 +2478,7 @@ Original recipe
 </toggle>` });
 
 R({ id: '404df2ab9988815b893fc8098dec580b', name: 'Unagi Sauce', emoji: '🍣',
-  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '20 min', status: 'Planned',
+  cats: ["Mike's Seafood Recipe", 'Sauces & Dressings', 'Seafood'], source: "Mike's Seafood (Dad)", time: '20 min',
   body: `<b>Makes:</b> about 1¼ cups
 
 ## Ingredients
@@ -2509,7 +2509,7 @@ Original restaurant recipe
 </toggle>` });
 
 R({ id: '404df2ab99888138a10df3bc2432bef4', name: 'Whiskey Lemon Glaze', emoji: '🍋',
-  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '15 min', status: 'Not testing',
+  cats: ["Mike's Seafood Recipe", 'Dessert'], source: "Mike's Seafood (Dad)", time: '15 min',
   body: `<b>Makes:</b> about 2 cups
 
 ## Ingredients
