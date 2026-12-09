@@ -1932,7 +1932,9 @@ Whisk everything together until smooth. Chill before serving.
 
 ## Bleu Cheese Dressing
 
-Stir about ⅓ cup crumbled blue cheese into the full batch of ranch (2 Tbsp for every cup). Add more if you like it chunkier.
+- <b>Blue cheese crumbles:</b> about ⅓ cup
+
+Stir the blue cheese into the full batch of ranch (2 Tbsp for every cup). Add more if you like it chunkier.
 
 <toggle heading="h3">
 Original restaurant recipe

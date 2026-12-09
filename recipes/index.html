@@ -242,7 +242,64 @@
   .rfoot a { color: var(--soft); }
   .hint { text-align: center; font-family: 'Caveat', cursive; font-size: 1.2rem; color: var(--soft); margin: 14px 0 0; }
 
+  /* ---------- grocery list ---------- */
+  .add {
+    position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 50%;
+    background: #fff; color: var(--deep); font: 600 1.3rem/1 'Fredoka', sans-serif;
+    display: grid; place-items: center; box-shadow: 0 2px 0 var(--edge); transition: transform .15s, background .15s;
+  }
+  .add:active { transform: scale(.9); }
+  .card.picked { outline: 3px solid var(--deep); outline-offset: 2px; }
+  .card.picked .add { background: var(--deep); color: #fff; }
+  .card .meta { padding-right: 40px; }
+  .icon-btn.picked { background: var(--rose); border-color: var(--rose); color: #fff; }
+  .cartbar {
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20;
+    transform: translate(-50%, 140%); transition: transform .3s cubic-bezier(.3,1.4,.5,1);
+    display: flex; align-items: center; gap: 10px; white-space: nowrap;
+    background: var(--ink); color: #fff; border-radius: 999px; padding: 12px 20px 12px 16px;
+    font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 1rem;
+    box-shadow: 0 10px 30px -8px rgba(59,47,42,.6);
+  }
+  .cartbar.show { transform: translate(-50%, 0); }
+  .cartbar .n { background: var(--rose); border-radius: 999px; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: .9rem; padding: 0 7px; }
+  body.listing .cartbar { transform: translate(-50%, 140%); }
+  #home { padding-bottom: 80px; }
+  #list { display: none; }
+  body.listing #home, body.listing #recipe { display: none; }
+  body.listing #list { display: block; }
+  .gl { max-width: 640px; margin: 8px auto 0; background: var(--card); border-radius: 28px; overflow: hidden;
+    box-shadow: 0 4px 0 #F2D9C6, 0 24px 40px -26px rgba(59,47,42,.45); }
+  .gl-head { background: #FFF0BF; padding: 22px 22px 16px; }
+  .gl-head h1 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.9rem; }
+  .gl-head p { font-family: 'Caveat', cursive; font-size: 1.3rem; color: #8A6512; }
+  .gl-picks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .gl-pick { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); color: var(--deep);
+    border-radius: 999px; padding: 5px 6px 5px 11px; font-weight: 800; font-size: .82rem; text-decoration: none; }
+  .gl-pick button { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.8); color: var(--deep); font-weight: 800; line-height: 1; }
+  .gl-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 22px 4px; }
+  .btn { border-radius: 999px; padding: 11px 18px; font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 1rem;
+    background: var(--card); border: 2px solid var(--line); }
+  .btn.primary { background: var(--rose); border-color: var(--rose); color: #fff; box-shadow: 0 3px 0 #A93A61; }
+  .btn.primary.ok { background: #5C9A55; border-color: #5C9A55; box-shadow: 0 3px 0 #3F7A3A; }
+  .btn.ghost { color: var(--soft); margin-left: auto; }
+  .gl-body { padding: 4px 22px 24px; }
+  .gl-body h2 { font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 1.12rem; margin: 20px 0 4px; display: flex; align-items: center; gap: 8px; color: var(--deep); }
+  .gl-body h2::after { content: ""; flex: 1; height: 3px; border-radius: 3px; background: var(--bg); }
+  .gl-body ul { list-style: none; }
+  .gl-body li { position: relative; padding: 7px 8px 7px 38px; border-radius: 12px; cursor: pointer; line-height: 1.45; }
+  .gl-body li:hover { background: #FBF5EE; }
+  .gl-body li::before { content: ""; position: absolute; left: 8px; top: 9px; width: 18px; height: 18px; border-radius: 6px; border: 2.5px solid var(--bg2); background: var(--bg2); }
+  .gl-body li::after { content: ""; position: absolute; left: 14px; top: 12px; width: 6px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .gl-body li.have { opacity: .4; text-decoration: line-through; }
+  .gl-body li.have::before { background: #fff; }
+  .gl-body li.have::after { display: none; }
+  .gl-empty { text-align: center; padding: 40px 10px; color: var(--soft); font-weight: 700; }
+  .gl-empty div { font-size: 2.4rem; }
+
   @media (max-width: 520px) {
+    .add { width: 30px; height: 30px; right: 8px; bottom: 8px; font-size: 1.15rem; }
+    .card .meta { padding-right: 34px; }
     .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
     .card { min-height: 150px; padding: 13px 12px 12px; }
     .card .emoji { width: 44px; height: 44px; font-size: 1.65rem; border-radius: 13px; }
@@ -292,6 +349,7 @@
     <div class="rtop">
       <button class="back" id="back">‹ All recipes</button>
       <div class="rtools">
+        <button class="icon-btn" id="pick" title="Add this recipe to your grocery list">🛒 Add</button>
         <button class="icon-btn" id="wake" title="Keep the screen on while you cook" hidden>☀️ Screen on</button>
         <button class="icon-btn" id="reset" title="Uncheck everything">↺ Reset</button>
       </div>
@@ -300,6 +358,16 @@
     <p class="hint">tap ingredients &amp; steps to check them off as you go</p>
   </div>
 </div>
+
+<div id="list">
+  <div class="wrap">
+    <div class="rtop"><button class="back" id="listBack">‹ Back</button></div>
+    <article class="gl" id="gl"></article>
+    <p class="hint">tap anything you already have to leave it off the list</p>
+  </div>
+</div>
+
+<button class="cartbar" id="cartbar"><span class="n" id="cartN">0</span><span id="cartLabel">Grocery list</span> ›</button>
 
 <script>
 /* ---------- colors ---------- */
@@ -362,11 +430,12 @@ function cardHtml(r, i) {
   if (r.time) bits.push(`<span class="pill">⏱ ${esc(shortTime(r.time))}</span>`);
   bits.push(`<span class="pill">${esc(mainCat(r))}</span>`);
   if (r.status === 'Tested') bits.push(`<span class="pill tested">✓ tested</span>`);
-  return `<a class="card" href="#${r.id}" style="${colorVars(r)};animation-delay:${Math.min(i, 20) * 18}ms">
+  return `<a class="card${picks.has(r.id) ? ' picked' : ''}" href="#${r.id}" style="${colorVars(r)};animation-delay:${Math.min(i, 20) * 18}ms">
     ${isDad(r) ? `<span class="stamp">Dad's</span>` : ''}
     <div class="emoji">${r.emoji || '🍽️'}</div>
     <h3>${esc(r.name)}</h3>
     <div class="meta">${bits.join('')}</div>
+    <button class="add" data-pick="${r.id}" aria-label="Add to grocery list">${picks.has(r.id) ? '✓' : '+'}</button>
   </a>`;
 }
 function shortTime(t) {
@@ -499,6 +568,7 @@ function showRecipe(r) {
     });
   });
   document.title = r.name + ' · Recipe Box';
+  if (typeof updateCart === 'function' && $('cartN')) updateCart();
   document.body.classList.add('reading');
   window.scrollTo(0, 0);
 }
@@ -506,6 +576,8 @@ function showRecipe(r) {
 function route() {
   const id = location.hash.slice(1);
   const r = id && RECIPES.find(x => x.id === id);
+  document.body.classList.toggle('listing', id === 'list');
+  if (id === 'list') { listFrom = document.body.dataset.wasHome ? 'home' : 'recipe'; renderList(); window.scrollTo(0, 0); return; }
   if (r) { openedFromList = !!document.body.dataset.wasHome; delete document.body.dataset.wasHome; showRecipe(r); }
   else {
     document.body.dataset.wasHome = '1';
@@ -538,8 +610,134 @@ if ('wakeLock' in navigator) {
 }
 function releaseWake() { if (wakeLock) { wakeLock.release(); wakeLock = null; } $('wake').classList.remove('on'); }
 
+
+/* ---------- grocery list ---------- */
+const PICKS_KEY = 'recipe-picks', HAVE_KEY = 'recipe-have';
+const loadSet = k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch { return new Set(); } };
+const saveSet = (k, set) => { try { localStorage.setItem(k, JSON.stringify([...set])); } catch {} };
+const picks = loadSet(PICKS_KEY), have = loadSet(HAVE_KEY);
+let listFrom = 'home';
+
+// Pull the shopping items out of a recipe: bullet points in ingredient-ish sections,
+// skipping notes, tips, steps, nutrition and Dad's original restaurant amounts.
+const SKIP = /note|tip|detail|leftover|equipment|nutrition|source|variation|retest|step|method|instruction|direction|procedure|ways?\b|option|pro tip|timing|make ahead|how to|safety|broiler|feed|pressure|finish/i;
+function groceryItems(md) {
+  const out = []; let h2 = '', h3 = '', inToggle = false;
+  for (const raw of md.split('\n')) {
+    const line = raw.trim(); let m;
+    if (/^<toggle/.test(line)) { inToggle = true; continue; }
+    if (line === '</toggle>') { inToggle = false; continue; }
+    if (inToggle) continue;
+    if ((m = line.match(/^(#{1,3}) (.*)$/))) { if (m[1].length === 3) h3 = m[2]; else { h2 = m[2]; h3 = ''; } continue; }
+    if ((m = line.match(/^- (?:\[[ x]\] )?(.*)$/)) && !SKIP.test(h2) && !SKIP.test(h3))
+      out.push(m[1].replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')
+        .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (x, a, b) => b || a)
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim());
+  }
+  return out;
+}
+const pickedRecipes = () => RECIPES.filter(r => picks.has(r.id));
+const haveKey = (r, i) => r.id + ':' + i;
+
+function togglePick(id) {
+  if (picks.has(id)) {
+    picks.delete(id);
+    [...have].forEach(k => k.startsWith(id + ':') && have.delete(k));
+    saveSet(HAVE_KEY, have);
+  } else picks.add(id);
+  saveSet(PICKS_KEY, picks);
+  updateCart();
+}
+function updateCart() {
+  const n = picks.size;
+  $('cartN').textContent = n;
+  $('cartLabel').textContent = n === 1 ? 'recipe · Grocery list' : 'recipes · Grocery list';
+  $('cartbar').classList.toggle('show', n > 0);
+  document.querySelectorAll('#grid .card').forEach(c => {
+    const on = picks.has(c.getAttribute('href').slice(1));
+    c.classList.toggle('picked', on);
+    c.querySelector('.add').textContent = on ? '✓' : '+';
+  });
+  if (current) {
+    const on = picks.has(current.id);
+    $('pick').classList.toggle('picked', on);
+    $('pick').textContent = on ? '✓ On list' : '🛒 Add';
+  }
+}
+
+function listText() {
+  const parts = [];
+  for (const r of pickedRecipes()) {
+    const items = groceryItems(r.body).filter((_, i) => !have.has(haveKey(r, i)));
+    if (items.length) parts.push(r.name + '\n' + items.map(x => '- ' + x).join('\n'));
+  }
+  return parts.length ? 'Grocery list\n\n' + parts.join('\n\n') : '';
+}
+
+function renderList() {
+  const rs = pickedRecipes();
+  if (!rs.length) {
+    $('gl').innerHTML = `<div class="gl-head"><h1>🛒 Grocery list</h1><p>nothing picked yet</p></div>
+      <div class="gl-empty"><div>🧺</div>Tap the <b>+</b> on any recipe card to add it here.</div>`;
+    return;
+  }
+  let body = '';
+  for (const r of rs) {
+    const items = groceryItems(r.body);
+    body += `<section style="${colorVars(r)}"><h2>${r.emoji || ''} ${esc(r.name)}</h2><ul>` +
+      items.map((x, i) => `<li data-k="${haveKey(r, i)}" class="${have.has(haveKey(r, i)) ? 'have' : ''}">${esc(x)}</li>`).join('') +
+      `</ul></section>`;
+  }
+  const total = rs.reduce((n, r) => n + groceryItems(r.body).length, 0);
+  $('gl').innerHTML = `
+    <div class="gl-head">
+      <h1>🛒 Grocery list</h1>
+      <p>${rs.length} recipe${rs.length > 1 ? 's' : ''} · ${total} things</p>
+      <div class="gl-picks">${rs.map(r => `<span class="gl-pick" style="${colorVars(r)}">${r.emoji || ''} ${esc(r.name)}<button data-unpick="${r.id}" aria-label="Remove">×</button></span>`).join('')}</div>
+    </div>
+    <div class="gl-actions">
+      <button class="btn primary" id="copy">📋 Copy list</button>
+      ${navigator.share ? '<button class="btn" id="share">Share…</button>' : ''}
+      <button class="btn ghost" id="clear">Clear</button>
+    </div>
+    <div class="gl-body">${body}</div>`;
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove(); return ok;
+  }
+}
+
+$('gl').addEventListener('click', async e => {
+  const li = e.target.closest('li[data-k]');
+  if (li) { li.classList.toggle('have'); li.classList.contains('have') ? have.add(li.dataset.k) : have.delete(li.dataset.k); saveSet(HAVE_KEY, have); return; }
+  const un = e.target.closest('[data-unpick]');
+  if (un) { e.preventDefault(); togglePick(un.dataset.unpick); renderList(); return; }
+  if (e.target.closest('#copy')) {
+    const b = $('copy'), ok = await copyText(listText());
+    b.textContent = ok ? '✓ Copied!' : 'Couldn’t copy'; b.classList.toggle('ok', ok);
+    setTimeout(() => { b.textContent = '📋 Copy list'; b.classList.remove('ok'); }, 1800);
+  }
+  if (e.target.closest('#share')) { try { await navigator.share({ title: 'Grocery list', text: listText() }); } catch {} }
+  if (e.target.closest('#clear') && confirm('Clear the grocery list?')) {
+    picks.clear(); have.clear(); saveSet(PICKS_KEY, picks); saveSet(HAVE_KEY, have); updateCart(); renderList();
+  }
+});
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); togglePick(b.dataset.pick);
+});
+$('pick').addEventListener('click', () => current && togglePick(current.id));
+$('cartbar').addEventListener('click', () => { location.hash = 'list'; });
+$('listBack').addEventListener('click', () => history.back());
+
 window.addEventListener('hashchange', route);
-renderChips(); renderGrid(); route();
+renderChips(); renderGrid(); route(); updateCart();
 if (!current) document.body.dataset.wasHome = '1';
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

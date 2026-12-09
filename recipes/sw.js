@@ -1,4 +1,4 @@
-const CACHE = "recipes-v1";
+const CACHE = "recipes-v2";
 const FILES = ["./index.html", "./recipes-data.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
