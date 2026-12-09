@@ -264,15 +264,33 @@
   .cartbar .n { border: 1px solid rgba(255,253,246,.6); border-radius: 50%; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: .85rem; padding: 0 6px; }
   body.listing .cartbar { transform: translate(-50%, 150%); }
   #home { padding-bottom: 80px; }
-  .strip { display: flex; align-items: center; gap: 8px; padding: 8px 2px 4px; border-top: 1px dashed var(--line); margin-top: 6px; }
+  /* picked recipes as a little stack of divider tops, each name on its own tab */
+  .strip { padding: 8px 2px 6px; border-top: 1px dashed var(--line); margin-top: 6px; }
   .strip[hidden] { display: none; }
-  .strip .tags { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-  .strip .tags::-webkit-scrollbar { display: none; }
-  .strip .lbl { flex: none; font: 400 .72rem 'Courier Prime', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--pen); margin-right: 2px; }
-  .strip .tag { flex: none; display: inline-flex; align-items: center; gap: 2px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--deep);
-    font-family: 'Caveat', cursive; font-size: 1.15rem; line-height: 1; color: var(--pen); padding: 2px 2px 2px 8px; text-decoration: none; }
-  .strip .tag button { width: 22px; height: 22px; color: var(--soft); font: 400 1rem 'Courier Prime', monospace; }
-  .strip .clear { flex: none; font: 400 .78rem 'Courier Prime', monospace; color: var(--red); text-decoration: underline; text-underline-offset: 3px; padding: 4px 6px; }
+  .strip-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  .strip .lbl { font: 400 .72rem 'Courier Prime', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--pen); }
+  .strip .clear { font: 400 .78rem 'Courier Prime', monospace; color: var(--red); text-decoration: underline; text-underline-offset: 3px; padding: 2px 4px; }
+  .stack { position: relative; --step: 14px; height: calc((var(--n) - 1) * var(--step) + 46px); }
+  .topper { pointer-events: none; position: absolute; left: 0; right: 0; top: calc(var(--i) * var(--step)); height: 46px; text-decoration: none; z-index: var(--i); }
+  .topper .ttab {
+    position: absolute; top: 0; left: calc(var(--c4) * 25%); width: calc(25% - 4px); height: 30px;
+    pointer-events: auto; background: var(--tab); border-radius: 7px 7px 0 0; padding: 4px 5px 0; display: flex;
+  }
+  .topper .ttab span {
+    flex: 1; min-width: 0; height: 21px; background: var(--card); border-radius: 4px; padding: 0 4px 0 8px;
+    display: flex; align-items: center; gap: 2px;
+    font: 600 1.08rem/1 'Caveat', cursive; color: var(--pen);
+  }
+  .topper .tname { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .topper button { flex: none; width: 20px; height: 20px; color: var(--soft); font: 400 .95rem 'Courier Prime', monospace; }
+  .topper .tband { position: absolute; top: 26px; left: 0; right: 0; height: 10px; background: var(--tab); border-radius: 0 5px 0 0; }
+  .topper.front .tband { height: 9px; }
+  .topper.front::after { content: ""; position: absolute; top: 35px; left: 0; right: 0; height: 9px; background: var(--card);
+    border-radius: 0 0 3px 3px; box-shadow: 0 4px 8px -5px rgba(70,50,25,.45); }
+  @media (max-width: 620px) {
+    .stack { --step: 17px; }
+    .topper .ttab { left: calc(var(--c2) * 50%); width: calc(50% - 4px); }
+  }
   #list { display: none; }
   body.listing #home, body.listing #recipe { display: none; }
   body.listing #list { display: block; }
@@ -690,9 +708,11 @@ function updateCart() {
   $('cartbar').classList.toggle('show', n > 0);
   const rs = pickedRecipes();
   $('strip').hidden = !n;
-  $('strip').innerHTML = n ? `<span class="lbl">On your list</span><div class="tags">` +
-    rs.map(r => `<a class="tag" href="#${r.id}" style="${colorVars(r)}">${esc(r.name)}<button data-unpick="${r.id}" aria-label="Remove ${esc(r.name)}">×</button></a>`).join('') +
-    `</div><button class="clear" id="clearPicks">Clear all</button>` : '';
+  $('strip').innerHTML = n ? `<div class="strip-head"><span class="lbl">On your list</span><button class="clear" id="clearPicks">Clear all</button></div>
+    <div class="stack" style="--n:${n}">` +
+    rs.map((r, i) => `<a class="topper${i === n - 1 ? ' front' : ''}" href="#${r.id}" style="${colorVars(r)};--i:${i};--c2:${i % 2};--c4:${i % 4}">
+      <span class="ttab"><span><span class="tname">${esc(r.name)}</span><button data-unpick="${r.id}" aria-label="Remove ${esc(r.name)}">×</button></span></span>
+      <span class="tband"></span></a>`).join('') + `</div>` : '';
   document.querySelectorAll('#grid .card').forEach(c => {
     const on = picks.has(c.getAttribute('href').slice(1));
     c.classList.toggle('picked', on);
