@@ -101,36 +101,38 @@
   .chip-sep { flex: none; width: 1px; background: var(--line); margin: 5px 3px; }
 
   /* ---------- index cards ---------- */
-  .grid { display: grid; gap: 18px; margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .grid { display: grid; gap: 34px 18px; margin-top: 30px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
   .card {
     position: relative; display: flex; flex-direction: column; min-height: 168px;
-    padding: 14px 16px 12px; text-decoration: none; border-radius: 2px;
+    padding: 30px 16px 12px; text-decoration: none; border-radius: 0 6px 4px 4px;
     background-color: var(--card);
     background-image:
-      linear-gradient(to bottom, transparent 0 51px, var(--red-rule) 51px 52px, transparent 52px),
-      repeating-linear-gradient(to bottom, transparent 0 75px, var(--blue-rule) 75px 76px, transparent 76px 100px);
-    background-image:
-      linear-gradient(to bottom, transparent 51px, var(--red-rule) 51px, var(--red-rule) 52px, transparent 52px),
-      linear-gradient(to bottom, transparent 52px, transparent 52px),
+      linear-gradient(to bottom, var(--tab) 0, var(--tab) 14px, transparent 14px),
       repeating-linear-gradient(to bottom, transparent 0, transparent 23px, var(--blue-rule) 23px, var(--blue-rule) 24px);
-    background-position: 0 0, 0 0, 0 52px;
-    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: 0 0, 0 30px; background-repeat: no-repeat, repeat;
     box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 8px 16px -10px rgba(70,50,25,.45);
     transform: rotate(var(--tilt, 0)); transition: transform .2s ease, box-shadow .2s ease;
   }
-  .card::after { /* category tab colour along the top edge */
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--deep); opacity: .55;
+  /* the divider tab, staggered left / middle / right like a real recipe box */
+  .card .tab {
+    position: absolute; top: -17px; left: var(--tx, 10px); max-width: 62%; height: 31px;
+    background: var(--tab); border-radius: 7px 7px 0 0; padding: 5px 6px 0;
   }
+  .card .tab span {
+    display: block; background: var(--card); border-radius: 4px; padding: 3px 9px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font: 400 .66rem 'Courier Prime', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--deep);
+  }
+  .card:nth-child(3n+2) { --tx: 32%; }
+  .card:nth-child(3n) .tab { left: auto; right: 10px; }
   .card:nth-child(4n+1) { --tilt: -0.4deg; }
   .card:nth-child(4n+2) { --tilt: 0.3deg; }
   .card:nth-child(4n+3) { --tilt: -0.2deg; }
   .card:nth-child(4n)   { --tilt: 0.45deg; }
   .card:hover, .card:focus-visible { transform: rotate(0) translateY(-3px); outline: none;
     box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 14px 22px -12px rgba(70,50,25,.5); }
-  .card .kind { font: 400 .7rem 'Courier Prime', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--deep); height: 30px; padding-top: 4px; }
   .card h3 {
     font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.6rem; line-height: 24px;
-    color: var(--pen); margin-top: 10px; padding-right: 4px;
+    color: var(--pen); margin-top: 6px; padding-right: 4px;
   }
   .card .meta {
     margin-top: auto; padding-top: 12px; padding-right: 40px;
@@ -150,14 +152,38 @@
   .rtools { display: flex; gap: 6px; flex-wrap: wrap; }
   .icon-btn { color: var(--soft); }
   .icon-btn.on { border-color: #B8912F; color: #7A5C12; background: #FBF3DC; }
-  .rcard {
-    max-width: 760px; margin: 10px auto 0; background: var(--card); border-radius: 2px;
-    box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 20px 40px -24px rgba(70,50,25,.55);
-    border-top: 5px solid color-mix(in srgb, var(--deep) 55%, transparent);
+  .pile { position: relative; max-width: 760px; margin: 0 auto; padding-top: 74px; }
+  .under {
+    position: absolute; left: 0; right: 0; top: 74px; height: 260px; border-radius: 0 6px 4px 4px;
+    background: linear-gradient(to bottom, var(--u) 0, var(--u) 22px, var(--card) 22px);
+    box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 8px 18px -10px rgba(70,50,25,.4);
+    transform-origin: 20% 100%;
   }
-  .rhead { padding: 26px 28px 18px; position: relative; border-bottom: 1px solid var(--red-rule); }
+  .under::before { content: ""; position: absolute; bottom: 100%; left: var(--ux); width: 26%; height: 20px; background: var(--u); border-radius: 7px 7px 0 0; }
+  .under::after { content: ""; position: absolute; bottom: calc(100% + 3px); left: calc(var(--ux) + 6px); width: calc(26% - 12px); height: 12px; background: var(--card); border-radius: 3px; }
+  .under.u1 { --u: var(--u1); --ux: 46%; transform: translateY(-20px) rotate(1.6deg); }
+  .under.u2 { --u: var(--u2); --ux: 72%; transform: translateY(-38px) rotate(-1.2deg); }
+  .pile.drop .under { animation: fan .6s cubic-bezier(.2,1.25,.4,1) both; }
+  .pile.drop .under.u2 { animation-delay: .06s; }
+  .pile.drop .rcard { animation: land .45s ease-out both; }
+  @keyframes fan { from { transform: none; } }
+  @keyframes land { from { transform: translateY(30px) rotate(.6deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pile.drop .under, .pile.drop .rcard { animation: none; } }
+  .rcard {
+    position: relative; background: var(--card); border-radius: 0 6px 4px 4px;
+    box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 20px 40px -24px rgba(70,50,25,.55);
+    border-top: 22px solid var(--tab);
+  }
+  .rtab {
+    position: absolute; bottom: 100%; left: 0; max-width: 86%; margin-bottom: 22px;
+    background: var(--tab); border-radius: 9px 9px 0 0; padding: 8px 8px 0;
+  }
+  .rtab h1 {
+    background: var(--card); border-radius: 6px; padding: 5px 16px 3px;
+    font-family: 'Caveat', cursive; font-weight: 600; color: var(--pen); font-size: clamp(1.7rem, 6.5vw, 2.3rem); line-height: 1.05;
+  }
+  .rhead { padding: 20px 28px 18px; position: relative; border-bottom: 1px solid var(--line); }
   .rhead .kind { font: 400 .75rem 'Courier Prime', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--deep); }
-  .rhead h1 { font-family: 'Caveat', cursive; font-weight: 600; color: var(--pen); font-size: clamp(2.3rem, 8vw, 3rem); line-height: 1; margin-top: 8px; }
   .rmeta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 400 .85rem 'Courier Prime', monospace; color: var(--soft); }
   .rbody { padding: 10px 28px 30px; font-size: 1.04rem; line-height: 1.65; }
   .rbody > p, .rbody details > p { margin: 10px 0; }
@@ -281,8 +307,12 @@
 
   @media (max-width: 520px) {
     .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .card { min-height: 150px; padding: 12px 11px 10px; }
-    .card .kind { font-size: .6rem; letter-spacing: .1em; }
+    .card { min-height: 150px; padding: 28px 11px 10px; }
+    .card .tab span { font-size: .56rem; letter-spacing: .08em; padding: 3px 6px 2px; }
+    .card .tab { max-width: 70%; }
+    .card:nth-child(3n+2) { --tx: 10px; }
+    .card:nth-child(3n) .tab { left: 10px; right: auto; }
+    .card:nth-child(2n) .tab { left: auto; right: 10px; }
     .card h3 { font-size: 1.35rem; line-height: 24px; }
     .card .meta { font-size: .68rem; padding-right: 30px; }
     .add { width: 26px; height: 26px; right: 7px; bottom: 7px; font-size: 1.05rem; }
@@ -335,7 +365,7 @@
         <button class="icon-btn" id="reset" title="Uncheck everything">Reset</button>
       </div>
     </div>
-    <article class="rcard" id="rcard"></article>
+    <div class="pile" id="pile"><div class="under u2"></div><div class="under u1"></div><article class="rcard" id="rcard"></article></div>
     <p class="hint">tap ingredients &amp; steps to check them off as you go</p>
   </div>
 </div>
@@ -352,22 +382,22 @@
 
 <script>
 /* ---------- colors ---------- */
-// Each card is tinted by its main category. bg = card, bg2 = checkbox/accents, deep = text accent, edge = card shadow, rule = ruled lines.
+// Divider-card colors. tab = the coloured tab/band, txt = a shade dark enough for text on cream.
 const PALETTE = {
-  'Dessert':            { bg: '#FFDCE7', bg2: '#F48FB1', deep: '#9E4B5E', edge: '#F3B6CA', rule: '#F7C3D3' },
-  'Breakfast':          { bg: '#FFF0BF', bg2: '#F2C94C', deep: '#9A7420', edge: '#F1D88A', rule: '#F5DE96' },
-  'Spice Blends':       { bg: '#FFD9C7', bg2: '#E9845A', deep: '#A0562F', edge: '#F2B79B', rule: '#F6C2AA' },
-  'Sauces & Dressings': { bg: '#DDF2E0', bg2: '#77BE84', deep: '#4F7353', edge: '#B4DDBB', rule: '#BFE3C5' },
-  'Baking':             { bg: '#F6E4CF', bg2: '#D2A26B', deep: '#86613D', edge: '#E3C49F', rule: '#EBCDA9' },
-  'Seafood':            { bg: '#D8ECFA', bg2: '#6FAED9', deep: '#3D6587', edge: '#ADD2EE', rule: '#BCDAF0' },
-  'Soup':               { bg: '#FFD6D1', bg2: '#EC7A6E', deep: '#9C4638', edge: '#F2AEA6', rule: '#F6BDB6' },
-  'Crockpot':           { bg: '#FFE3C2', bg2: '#F2A65A', deep: '#99622A', edge: '#F3C690', rule: '#F6CF9F' },
-  'Appetizer':          { bg: '#FBDDF4', bg2: '#D98BC8', deep: '#80506F', edge: '#EDB6E0', rule: '#F1C4E6' },
-  'Lunch':              { bg: '#E7F4CF', bg2: '#A3C760', deep: '#5F7232', edge: '#CBE2A1', rule: '#D4E8AE' },
-  'Dinner':             { bg: '#E6E0FA', bg2: '#9C8BDB', deep: '#56508A', edge: '#C7BCEF', rule: '#D2C9F2' },
-  'Sides':              { bg: '#F1EBD8', bg2: '#C2AE73', deep: '#776838', edge: '#DED2AE', rule: '#E5DBBB' },
-  'Chicken':            { bg: '#FFF3D6', bg2: '#E8B44A', deep: '#8A6A22', edge: '#F0DBA6', rule: '#F3E0B2' },
-  'Beef':               { bg: '#F3DCD6', bg2: '#C27B6A', deep: '#7A4235', edge: '#E3BBB1', rule: '#E8C6BE' },
+  'Breakfast':          { tab: '#E3A532', txt: '#8A5F0E' },
+  'Lunch':              { tab: '#86A487', txt: '#476A4A' },
+  'Dinner':             { tab: '#1E4A63', txt: '#1E4A63' },
+  'Appetizer':          { tab: '#E67766', txt: '#A8443A' },
+  'Sides':              { tab: '#7D7A6B', txt: '#5E5B4D' },
+  'Soup':               { tab: '#8F4527', txt: '#8F4527' },
+  'Dessert':            { tab: '#7A2537', txt: '#7A2537' },
+  'Sauces & Dressings': { tab: '#2C6650', txt: '#2C6650' },
+  'Spice Blends':       { tab: '#E5923A', txt: '#9A561A' },
+  'Baking':             { tab: '#EBBE4A', txt: '#85640F' },
+  'Seafood':            { tab: '#2483A5', txt: '#1D6684' },
+  'Crockpot':           { tab: '#45484A', txt: '#45484A' },
+  'Chicken':            { tab: '#D9A13C', txt: '#85621A' },
+  'Beef':               { tab: '#6B3328', txt: '#6B3328' },
 };
 // Which category "wins" the color when a recipe has several.
 const COLOR_ORDER = ['Dessert','Breakfast','Spice Blends','Sauces & Dressings','Baking','Seafood','Soup','Crockpot','Appetizer','Lunch','Dinner','Sides','Chicken','Beef'];
@@ -376,7 +406,7 @@ const DAD = "Mike's Seafood Recipe";
 function mainCat(r) { return COLOR_ORDER.find(c => r.cats.includes(c)) || 'Dinner'; }
 function colorVars(r) {
   const p = PALETTE[mainCat(r)];
-  return `--bg:${p.bg};--bg2:${p.bg2};--deep:${p.deep};--edge:${p.edge};--rule:${p.rule}`;
+  return `--tab:${p.tab};--deep:${p.txt}`;
 }
 const sourceName = s => s.replace(/\s*\((via )?Dad\)/, '');
 const notionUrl = r => 'https://www.notion.so/' + r.id;
@@ -399,7 +429,7 @@ const MEALS = [
   { k: 'Sauces & Spices', cats: ['Sauces & Dressings', 'Spice Blends'], color: 'Sauces & Dressings' },
 ];
 const EXTRAS = [
-  { k: 'Slow cooker', test: r => r.cats.includes('Crockpot') || /slow cooker|crock/i.test(r.name), color: PALETTE.Crockpot.deep },
+  { k: 'Slow cooker', test: r => r.cats.includes('Crockpot') || /slow cooker|crock/i.test(r.name), color: PALETTE.Crockpot.txt },
   { k: 'Chicken', test: r => r.cats.includes('Chicken') },
   { k: 'Beef', test: r => r.cats.includes('Beef') },
   { k: 'Seafood', test: r => r.cats.includes('Seafood') },
@@ -416,13 +446,13 @@ function renderChips() {
   const chip = (key, label, on, color, n) =>
     `<button class="chip${on ? ' on' : ''}" data-k="${esc(key)}" style="--c:${color}"><span class="dot"></span>${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
   let h = chip('*', 'All', !state.meal, '#33302B');
-  for (const m of MEALS) h += chip(m.k, esc(m.k), state.meal === m.k, PALETTE[m.color || m.cats[0]].deep);
+  for (const m of MEALS) h += chip(m.k, esc(m.k), state.meal === m.k, PALETTE[m.color || m.cats[0]].txt);
   $('chips').innerHTML = h;
   let x = '<span class="also">also</span>';
   for (const e of EXTRAS) {
     const on = state.extras.has(e.k);
     const n = RECIPES.filter(r => passes(r, state.meal, new Set([...state.extras, e.k]))).length;
-    x += `<button class="tick${on ? ' on' : ''}${!n && !on ? ' none' : ''}" data-x="${esc(e.k)}" style="--c:${e.color || PALETTE[e.k].deep}">${esc(e.k)} <span class="n">${n}</span></button>`;
+    x += `<button class="tick${on ? ' on' : ''}${!n && !on ? ' none' : ''}" data-x="${esc(e.k)}" style="--c:${e.color || PALETTE[e.k].txt}">${esc(e.k)} <span class="n">${n}</span></button>`;
   }
   $('extras').innerHTML = x;
 }
@@ -431,7 +461,7 @@ function cardHtml(r, i) {
   const bits = [];
   if (r.time) bits.push(`<span>${esc(shortTime(r.time))}</span>`);
   return `<a class="card${picks.has(r.id) ? ' picked' : ''}" href="#${r.id}" style="${colorVars(r)}">
-    <div class="kind">${esc(mainCat(r))}</div>
+    <div class="tab"><span>${esc(mainCat(r))}</span></div>
     <h3>${esc(r.name)}</h3>
     <div class="meta">${bits.join('')}</div>
     <button class="add" data-pick="${r.id}" aria-label="Add to grocery list">${picks.has(r.id) ? '✓' : '+'}</button>
@@ -535,17 +565,28 @@ const doneKey = id => 'recipe-done:' + id;
 function loadDone(id) { try { return new Set(JSON.parse(localStorage.getItem(doneKey(id)) || '[]')); } catch { return new Set(); } }
 function saveDone(id, set) { try { set.size ? localStorage.setItem(doneKey(id), JSON.stringify([...set])) : localStorage.removeItem(doneKey(id)); } catch {} }
 
+// Two other divider colours peek out behind the recipe, picked from its id so they stay the same each visit.
+function pileColors(r) {
+  const own = PALETTE[mainCat(r)].tab, all = Object.values(PALETTE).map(p => p.tab).filter(c => c !== own);
+  const h = [...r.id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  return `--u1:${all[h % all.length]};--u2:${all[(h >>> 4) % all.length === h % all.length ? (h + 3) % all.length : (h >>> 4) % all.length]}`;
+}
+function dropOnPile() {
+  const pile = $('pile');
+  pile.classList.remove('drop'); void pile.offsetWidth; pile.classList.add('drop');
+}
 function showRecipe(r) {
   current = r;
+  dropOnPile();
   const cats = r.cats.filter(c => c !== DAD);
   const meta = [];
   if (r.time) meta.push(`<span>Time: ${esc(r.time)}</span>`);
   if (r.source) meta.push(`<span>From: ${esc(sourceName(r.source))}</span>`);
-  $('rcard').setAttribute('style', colorVars(r));
+  $('pile').setAttribute('style', colorVars(r) + ';' + pileColors(r));
   $('rcard').innerHTML = `
+    <div class="rtab"><h1>${esc(r.name)}</h1></div>
     <div class="rhead">
       <div class="kind">${cats.map(esc).join(' · ')}</div>
-      <h1>${esc(r.name)}</h1>
       <div class="rmeta">${meta.join('')}</div>
     </div>
     <div class="rbody">${renderBody(r.body)}</div>
