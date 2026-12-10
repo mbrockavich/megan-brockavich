@@ -1279,6 +1279,8 @@ function seriesStartYear(s){
   return years.length ? Math.min(...years) : 99999;
 }
 
+const STATUS_ORDER = {progress: 0, caughtup: 1, complete: 2, dnf: 3};
+
 function renderSeriesGrid(){
   const term = searchTerm;
   const matching = SERIES.filter(s => seriesMatchesFormat(s) &&
@@ -1286,7 +1288,9 @@ function renderSeriesGrid(){
     s.name.toLowerCase().includes(term) ||
     s.author.toLowerCase().includes(term))
   ).sort((a, b) =>
+    // in progress, then caught up, then complete (DNF last); within each,
     // author A to Z, then the series that came out first (same author, oldest series first)
+    STATUS_ORDER[seriesStatus(a).cls] - STATUS_ORDER[seriesStatus(b).cls] ||
     a.author.localeCompare(b.author) ||
     seriesStartYear(a) - seriesStartYear(b) ||
     a.name.localeCompare(b.name));
