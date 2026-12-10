@@ -97,6 +97,11 @@
   .pace-box.tmr .n { color: var(--sage-deep); }
   .pace-box .t { font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
   .pace-box .s { font-size: 0.76rem; color: var(--ink-soft); margin-top: 4px; line-height: 1.35; }
+  .proj-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .proj-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--cream); border-radius: 14px; padding: 9px 12px; }
+  .proj-row b { font-family: 'Fredoka'; font-weight: 500; font-size: 0.92rem; display: block; line-height: 1.2; }
+  .proj-row small { font-size: 0.74rem; color: var(--ink-soft); font-weight: 700; }
+  .proj-big { font-family: 'Fredoka'; font-size: 1.5rem; font-weight: 600; color: var(--rose-deep); margin-top: 8px; line-height: 1.15; }
   .pace-note { font-size: 0.82rem; color: var(--ink-soft); margin-top: 12px; line-height: 1.45; }
 
   /* books */
@@ -555,7 +560,7 @@
         '<div class="pace-box tmr"><div class="n">' + nTmr + '</div><div class="t">' + tTmr + '</div><div class="s">' + esc(sTmr) + "</div></div>" +
         '</div><div class="pace-note">' + esc(note) + "</div></section>";
     }
-    $("paceCards").innerHTML = card(weekPace);
+    $("paceCards").innerHTML = card(weekPace) + projection(now, read, goal);
 
     // books
     var reading = state.books.filter(function (b) { return !isDone(b); });
@@ -588,6 +593,54 @@
     $("finished").innerHTML = doneThisWeek.map(function (b) {
       return '<div class="mini" data-id="' + b.id + '">' + coverHTML(b) + "<small>" + esc(b.title) + "</small></div>";
     }).join("");
+  }
+
+  /* ---------- "at my daily goal" projection ---------- */
+  // Reads the assigned (deadline) books one after another at the daily goal, Sunday books first,
+  // using whatever is left of today's goal, and shows the day each one would be finished.
+  function projection(now, read, goal) {
+    var order = { week: 0, month: 1 };
+    var rows = state.books.filter(function (b) { return b.deadline && !isDone(b); })
+      .sort(function (a, b) { return order[a.deadline] - order[b.deadline]; });
+    var body;
+    if (!rows.length) {
+      body = '<div class="pace-note">No assigned books right now. Give a book a "Finish by" date to see when you\'d be done.</div>';
+    } else {
+      var day = 0, cap = Math.max(0, goal - read), list = "", lastDay = 0, late = 0;
+      if (!cap) { day = 1; cap = goal; }
+      rows.forEach(function (b) {
+        var left = b.total - b.current;
+        while (left > 0) {
+          var take = Math.min(left, cap);
+          left -= take; cap -= take;
+          if (left > 0) { day++; cap = goal; }
+        }
+        lastDay = day;
+        var when = addDays(now, day);
+        var due = b.deadline === "month" ? new Date(now.getFullYear(), now.getMonth() + 1, 0) : addDays(weekStart(now), 6);
+        var ok = keyOf(when) <= keyOf(due);
+        if (!ok) late++;
+        if (!cap) { day++; cap = goal; }
+        list += '<div class="proj-row"><div><b>' + esc(b.title) + '</b><small>' + plural(b.total - b.current, "page") + ' left · due ' + endLabel(b.deadline) + '</small></div>' +
+          '<span class="chip ' + (ok ? "sage" : "butter") + '">' + (ok ? "✓ " : "late · ") + dayName(when, now) + '</span></div>';
+      });
+      var endDate = addDays(now, lastDay);
+      var total = rows.reduce(function (t, b) { return t + b.total - b.current; }, 0);
+      var head = lastDay === 0 ? "Done today!" : "Done " + dayName(endDate, now);
+      var sub = plural(total, "page") + " left across " + plural(rows.length, "book") + ", about " +
+        plural(lastDay + 1, "reading day") + " counting today.";
+      if (late) sub += " " + (late === 1 ? "One book lands" : late + " books land") + " after its due date at this pace.";
+      else sub += " Everything lands on time. 💗";
+      body = '<div class="proj-big">' + head + '</div><div class="pace-note" style="margin-top:4px">' + esc(sub) + '</div><div class="proj-list">' + list + "</div>";
+    }
+    return '<section class="card pace-card"><div class="pace-head"><div class="label">At ' + goal + ' pages a day</div>' +
+      '<span class="pill">assigned books</span></div>' + body + "</section>";
+  }
+  function dayName(d, now) {
+    var diff = Math.round((parseKey(keyOf(d)) - parseKey(keyOf(now))) / 864e5);
+    if (diff === 0) return "today";
+    if (diff === 1) return "tomorrow";
+    return d.toLocaleDateString(undefined, diff < 7 ? { weekday: "short" } : { weekday: "short", month: "short", day: "numeric" });
   }
 
   /* ---------- sheets ---------- */
