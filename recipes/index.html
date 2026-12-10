@@ -101,24 +101,27 @@
   .chip-sep { flex: none; width: 1px; background: var(--line); margin: 5px 3px; }
 
   /* ---------- index cards ---------- */
-  .grid { display: grid; gap: 26px 18px; margin-top: 22px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .grid { display: grid; gap: 28px 18px; margin-top: 6px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .card {
-    position: relative; display: flex; flex-direction: column; min-height: 168px;
-    padding: 30px 16px 12px; text-decoration: none; border-radius: 0 6px 4px 4px;
-    background-color: var(--card);
-    background-image:
-      linear-gradient(to bottom, var(--tab) 0, var(--tab) 14px, transparent 14px),
-      repeating-linear-gradient(to bottom, transparent 0, transparent 23px, var(--blue-rule) 23px, var(--blue-rule) 24px);
-    background-position: 0 0, 0 30px; background-repeat: no-repeat, repeat;
+    position: relative; display: flex; flex-direction: column; min-height: 132px;
+    padding: 12px 16px 10px; text-decoration: none; border-radius: 0 6px 4px 4px;
+    background-color: var(--card); border-top: 12px solid var(--tab);
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 23px, var(--blue-rule) 23px, var(--blue-rule) 24px);
     box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 8px 16px -10px rgba(70,50,25,.45);
     transform: rotate(var(--tilt, 0)); transition: transform .2s ease, box-shadow .2s ease;
   }
-  /* the divider tab, staggered left / middle / right like a real recipe box */
+  /* section dividers, like the coloured tab cards in a recipe box */
+  .divider { grid-column: 1 / -1; position: relative; height: 50px; margin-top: 22px; border-bottom: 9px solid var(--tab); border-radius: 0 6px 0 0; }
+  .divider:first-child { margin-top: 4px; }
+  .dtab { position: absolute; bottom: 0; left: calc(var(--d) * 26%); background: var(--tab); border-radius: 9px 9px 0 0; padding: 6px 7px 1px; }
+  .dtab span { display: block; background: var(--card); border-radius: 5px; padding: 2px 18px 0; font: 600 1.55rem/1.15 'Caveat', cursive; color: var(--pen); white-space: nowrap; }
+  .dcount { position: absolute; right: 2px; bottom: 6px; font: 400 .75rem 'Courier Prime', monospace; color: var(--soft); letter-spacing: .06em; }
+  .dcount::after { content: " recipes"; }
   .card .tab { transform: translateY(17px); opacity: 0; visibility: hidden; transition: transform .25s ease, opacity .2s ease, visibility .25s; }
   .card.picked .tab { transform: none; opacity: 1; visibility: visible; }
   .card .tab {
-    position: absolute; top: -17px; left: var(--tx, 10px); max-width: 62%; height: 31px;
-    background: var(--tab); border-radius: 7px 7px 0 0; padding: 5px 6px 0;
+    position: absolute; top: -25px; left: var(--tx, 10px); max-width: 62%; height: 25px;
+    background: var(--tab); border-radius: 7px 7px 0 0; padding: 4px 6px 0;
   }
   .card .tab span {
     display: block; background: var(--card); border-radius: 4px; padding: 3px 9px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -134,7 +137,7 @@
     box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 14px 22px -12px rgba(70,50,25,.5); }
   .card h3 {
     font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.6rem; line-height: 24px;
-    color: var(--pen); margin-top: 6px; padding-right: 4px;
+    color: var(--pen); margin-top: 0; padding-right: 4px;
   }
   .card .meta {
     margin-top: auto; padding-top: 12px; padding-right: 40px;
@@ -336,8 +339,12 @@
   .gl-empty { padding: 30px 24px 40px 62px; color: var(--soft); font-family: 'Caveat', cursive; font-size: 1.45rem; }
 
   @media (max-width: 520px) {
-    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .card { min-height: 150px; padding: 28px 11px 10px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .card { min-height: 116px; padding: 10px 11px 8px; }
+    .grid { gap: 26px 12px; }
+    .dtab { left: calc(var(--d) * 18%); }
+    .dtab span { font-size: 1.35rem; padding: 2px 14px 0; }
+    header.hero { padding: 12px 0 4px; }
     .card .tab span { font-size: .56rem; letter-spacing: .08em; padding: 3px 6px 2px; }
     .card .tab { max-width: 70%; }
     .card:nth-child(3n+2) { --tx: 10px; }
@@ -428,12 +435,13 @@ const PALETTE = {
   'Crockpot':           { tab: '#45484A', txt: '#45484A' },
   'Chicken':            { tab: '#D9A13C', txt: '#85621A' },
   'Beef':               { tab: '#6B3328', txt: '#6B3328' },
+  'Basics':             { tab: '#45484A', txt: '#45484A' },
 };
 // Which category "wins" the color when a recipe has several.
 const COLOR_ORDER = ['Dessert','Breakfast','Spice Blends','Sauces & Dressings','Baking','Seafood','Soup','Crockpot','Appetizer','Lunch','Dinner','Sides','Chicken','Beef'];
 const DAD = "Mike's Seafood Recipe";
 
-function mainCat(r) { return COLOR_ORDER.find(c => r.cats.includes(c)) || 'Dinner'; }
+function mainCat(r) { const s = sectionOf(r); return s.color || s.cats[0]; }
 function colorVars(r) {
   const p = PALETTE[mainCat(r)];
   return `--tab:${p.tab};--deep:${p.txt}`;
@@ -458,6 +466,17 @@ const MEALS = [
   { k: 'Dessert', cats: ['Dessert'] },
   { k: 'Sauces & Spices', cats: ['Sauces & Dressings', 'Spice Blends'], color: 'Sauces & Dressings' },
 ];
+// Every recipe lives in one section of the box: the first meal it's tagged with in Notion.
+// Things that aren't a meal on their own (batter, brine, rolls) go to the back under Basics.
+const BASICS = { k: 'Basics', cats: [], color: 'Basics' };
+const SECTIONS = [...MEALS, BASICS];
+function sectionOf(r) {
+  if (!r._sec) {
+    const c = r.cats.find(c => MEALS.some(m => m.cats.includes(c)));
+    r._sec = c ? MEALS.find(m => m.cats.includes(c)) : BASICS;
+  }
+  return r._sec;
+}
 const EXTRAS = [
   { k: "Dad's", test: r => r.cats.includes(DAD) || /\(Dad\)|via Dad/.test(r.source || ''), color: '#7A2537' },
   { k: 'Slow cooker', test: r => r.cats.includes('Crockpot') || /slow cooker|crock/i.test(r.name), color: PALETTE.Crockpot.txt },
@@ -492,7 +511,7 @@ function cardHtml(r, i) {
   const bits = [];
   if (r.time) bits.push(`<span>${esc(shortTime(r.time))}</span>`);
   return `<a class="card${picks.has(r.id) ? ' picked' : ''}" href="#${r.id}" style="${colorVars(r)}">
-    <div class="tab"><span>${esc(mainCat(r))}</span></div>
+    <div class="tab"><span>${esc(sectionOf(r).k)}</span></div>
     <h3>${esc(r.name)}</h3>
     <div class="meta">${bits.join('')}</div>
     <button class="add" data-pick="${r.id}" aria-label="Add to grocery list">${picks.has(r.id) ? '✓' : '+'}</button>
@@ -506,7 +525,18 @@ function shortTime(t) {
 function renderGrid() {
   const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
   const list = RECIPES.filter(r => passes(r) && words.every(w => r._search.includes(w)));
-  $('grid').innerHTML = list.map(cardHtml).join('');
+  // Group into dividers like a recipe box; with a meal picked, everything sits under that one divider.
+  const groups = state.meal
+    ? [{ sec: mealOf(state.meal), items: list }]
+    : SECTIONS.map(sec => ({ sec, items: list.filter(r => sectionOf(r) === sec) }));
+  let h = '', d = 0;
+  for (const { sec, items } of groups) {
+    if (!items.length) continue;
+    const p = PALETTE[sec.color || sec.cats[0]];
+    h += `<div class="divider" style="--tab:${p.tab};--deep:${p.txt};--d:${d++ % 3}"><span class="dtab"><span>${esc(sec.k)}</span></span><span class="dcount">${items.length}</span></div>`;
+    h += items.map(cardHtml).join('');
+  }
+  $('grid').innerHTML = h;
   $('empty').hidden = list.length > 0;
   $('count').textContent = list.length === RECIPES.length
     ? `${RECIPES.length} recipes`
