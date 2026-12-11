@@ -804,6 +804,7 @@ const seriesByName = new Map(SERIES.map(s => [s.name, s]));
    sorted by date-read for the stats strip's "oldest/newest". */
 const SORT_OPTIONS = {
   author:   { label: "Author",       orders: [["asc","A → Z"], ["desc","Z → A"]], dflt: "asc" },
+  genre:    { label: "Genre",        orders: [["asc","A → Z"], ["desc","Z → A"]], dflt: "asc" },
   title:    { label: "Title",        orders: [["asc","A → Z"], ["desc","Z → A"]], dflt: "asc" },
   rating:   { label: "Rating",       orders: [["desc","Highest first"], ["asc","Lowest first"]], dflt: "desc" },
   dateRead: { label: "Date read",    orders: [["desc","Newest first"], ["asc","Oldest first"]], dflt: "desc" },
@@ -813,10 +814,15 @@ const SORT_OPTIONS = {
    either direction. */
 const missingLast = (x, y, dir, fn) =>
   x == null || y == null ? (x == null) - (y == null) : dir * fn(x, y);
+/* A book's main genre: its first real genre (YA / Middle Grade / Short
+   Stories are tags, not genres). null when there's none, e.g. an owned book
+   not read yet, so those sink to the bottom. */
+const primaryGenre = b => (b.genres || []).find(g => !AGE_TAGS.includes(g) && g !== "Uncategorized") || null;
 /* Pure single-key comparators (0 on a tie) so they can be chained. */
 const MASTER_SORTERS = {
   author: (a, b, d) => d * a.author.localeCompare(b.author),
   title: (a, b, d) => d * a.title.localeCompare(b.title),
+  genre: (a, b, d) => missingLast(primaryGenre(a), primaryGenre(b), d, (x, y) => x.localeCompare(y)),
   rating: (a, b, d) => missingLast(a.rating, b.rating, d, (x, y) => x - y),
   dateRead: (a, b, d) => missingLast(a.sortTime, b.sortTime, d, (x, y) => x - y),
   pubYear: (a, b, d) => missingLast(a.pubYear, b.pubYear, d, (x, y) => x - y),
@@ -1457,6 +1463,22 @@ function renderShelf(){
         shelfGrid.appendChild(heading);
         group.forEach(item => shelfGrid.appendChild(buildMasterCard(item)));
       });
+  } else if(sorts[0].key === "genre"){
+    // sorted by genre first: a heading for each genre, in the sorted order
+    let current, i = 0;
+    items.forEach(item => {
+      const g = primaryGenre(item.kind === "book" ? item.book : item.books[0]) || "Other";
+      if(g !== current){
+        current = g;
+        const n = items.filter(it => (primaryGenre(it.kind === "book" ? it.book : it.books[0]) || "Other") === g).length;
+        const heading = document.createElement("div");
+        heading.className = "shelf-subgroup-heading";
+        heading.style.setProperty("--banner-color", SUBGROUP_COLORS[i++ % SUBGROUP_COLORS.length]);
+        heading.innerHTML = `<span class="sub-emoji">${GENRE_EMOJI[g] || "📚"}</span><span>${g}</span><span class="sub-count">· ${n}</span>`;
+        shelfGrid.appendChild(heading);
+      }
+      shelfGrid.appendChild(buildMasterCard(item));
+    });
   } else {
     items.forEach(item => shelfGrid.appendChild(buildMasterCard(item)));
   }
