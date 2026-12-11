@@ -651,7 +651,8 @@ function showRecipe(r) {
     </div>
     ${r.photo ? `<figure class="snap"><img src="${r.photo}" alt="Our ${esc(r.name)}" loading="lazy"><figcaption>ours!</figcaption></figure>` : ''}
     <div class="rbody">${renderBody(r.body)}</div>
-    <div class="rfoot"><span>From our Notion recipe box</span><a href="${notionUrl(r)}" target="_blank" rel="noopener">Open in Notion ↗</a></div>`;
+    ${r.url ? `<div class="rfoot"><span>From ${esc(r.source)}</span><a href="${r.url}" target="_blank" rel="noopener">Original recipe ↗</a></div>`
+      : `<div class="rfoot"><span>From our Notion recipe box</span><a href="${notionUrl(r)}" target="_blank" rel="noopener">Open in Notion ↗</a></div>`}`;
   const items = [...$('rcard').querySelectorAll('.rbody > ul > li, .rbody > ol > li')];
   const done = loadDone(r.id);
   items.forEach((li, i) => {
