@@ -501,6 +501,16 @@ const RATING_LEGEND = [
    unread books no longer count toward "Books To Go". Remove it to undo. */
 const SERIES = [
   {
+    name: "Spirits of Christmas",
+    author: "Cass Geller",
+    status: "ongoing",
+    books: [
+      {title:"Mary & Brite"},
+      {title:"Noel & Joy", pubDate:"November 2026"},
+      {title:"Spirits of Christmas Book 3", comingSoon:true}
+    ]
+  },
+  {
     name: "The Atlas",
     author: "Olivie Blake",
     status: "complete",
