@@ -64,6 +64,10 @@ const OWNED_BOOKS = {
     {title:"Poems & Prayers", author:"Matthew McConaughey", narrator:"", cover:"https://covers.openlibrary.org/b/isbn/9781984862105-L.jpg"},
   ],
   physical: [
+    {title:"Harry Potter and the Sorcerer's Stone", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1474154022i/3.jpg"},
+    {title:"Harry Potter and the Chamber of Secrets", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1474169725i/15881.jpg"},
+    {title:"Harry Potter and the Prisoner of Azkaban", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg"},
+    {title:"Harry Potter and the Goblet of Fire", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1627044952i/58613424.jpg"},
     {title:"Control Unleashed: Creating a Focused and Confident Dog", spineTitle:"Control Unleashed", author:"Leslie McDevitt", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1349894884i/2101812.jpg"},
     {title:"Onyx Storm", author:"Rebecca Yarros", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1720446381i/209668781.jpg"},
     {title:"Actually, Nevermind", author:"Taylor Tomlinson", cover:"actually-nevermind/actually-nevermind-cover.jpg"},
