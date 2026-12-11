@@ -64,6 +64,11 @@ const OWNED_BOOKS = {
     {title:"Poems & Prayers", author:"Matthew McConaughey", narrator:"", cover:"https://covers.openlibrary.org/b/isbn/9781984862105-L.jpg"},
   ],
   physical: [
+    {title:"Cryptid Club", author:"Sarah Andersen", cover:"https://covers.openlibrary.org/b/isbn/9781524875541-L.jpg"},
+    {title:"Eragon", author:"Christopher Paolini", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1366212852i/113436.jpg"},
+    {title:"Jane Eyre", author:"Charlotte Brontë", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1405864943i/20898092.jpg"},
+    {title:"Save the Cat! Writes a Novel", author:"Jessica Brody", cover:"https://covers.openlibrary.org/b/isbn/9780399579745-L.jpg"},
+    {title:"The Invisible Life of Addie LaRue", author:"V.E. Schwab", cover:"https://covers.openlibrary.org/b/id/10092261-L.jpg"},
     {title:"Twilight", author:"Stephenie Meyer", cover:"https://covers.openlibrary.org/b/id/12641977-L.jpg"},
     {title:"Harry Potter and the Sorcerer's Stone", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1474154022i/3.jpg"},
     {title:"Harry Potter and the Chamber of Secrets", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1474169725i/15881.jpg"},
