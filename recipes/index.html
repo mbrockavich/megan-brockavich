@@ -285,7 +285,7 @@
   .strip-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
   .strip .lbl { font: 400 .72rem 'Courier Prime', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--pen); }
   .strip .clear { font: 400 .78rem 'Courier Prime', monospace; color: var(--red); text-decoration: underline; text-underline-offset: 3px; padding: 2px 4px; }
-  .stack { position: relative; --step: 14px; height: calc((var(--n) - 1) * var(--step) + 46px); }
+  .stack { position: relative; --step: 38px; height: calc((var(--n) - 1) * var(--step) + 46px); }
   .topper { pointer-events: none; position: absolute; left: 0; right: 0; top: calc(var(--i) * var(--step)); height: 46px; text-decoration: none; z-index: var(--i); }
   .topper .ttab {
     position: absolute; top: 0; left: calc(var(--c3) * 30%); width: 40%; height: 30px;
@@ -298,12 +298,12 @@
   }
   .topper .tname { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .topper button { flex: none; width: 20px; height: 20px; color: var(--soft); font: 400 .95rem 'Courier Prime', monospace; }
-  .topper .tband { position: absolute; top: 26px; left: 0; right: 0; height: 10px; background: var(--tab); border-radius: 0 5px 0 0; }
+  .topper .tband { position: absolute; top: 26px; left: 0; right: 0; height: calc(var(--step) + 4px); background: var(--tab); border-radius: 0 5px 0 0; }
   .topper.front .tband { height: 9px; }
   .topper.front::after { content: ""; position: absolute; top: 35px; left: 0; right: 0; height: 9px; background: var(--card);
     border-radius: 0 0 3px 3px; box-shadow: 0 4px 8px -5px rgba(70,50,25,.45); }
   @media (max-width: 620px) {
-    .stack { --step: 17px; }
+    .stack { --step: 38px; }
     .topper .ttab { left: calc(var(--c2) * 28%); width: 72%; }
   }
   #list { display: none; }
