@@ -219,6 +219,7 @@ const OWNED_BOOKS = {
     {title:"On the Cursed Day of Christmas", author:"Caroline Peckham & Susanne Valenti"},
   ],
   kindleUnlimited: [
+    {title:"Mary & Brite", author:"Cass Geller", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1758211739i/239739893.jpg"},
     {title:"The Atlas Six", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250854513-L.jpg"},
     {title:"The Atlas Paradox", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250855107-L.jpg"},
     {title:"The Atlas Complex", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250855138-L.jpg"},
