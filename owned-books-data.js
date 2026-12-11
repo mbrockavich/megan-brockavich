@@ -211,6 +211,7 @@ const OWNED_BOOKS = {
     {title:"Beyond the Veil", author:"Caroline Peckham & Susanne Valenti", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1686777106i/177899172.jpg"},
     {title:"Live and Let Lionel", author:"Caroline Peckham & Susanne Valenti", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1707177040i/207603149.jpg"},
     {title:"Restless Stars", author:"Caroline Peckham & Susanne Valenti", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1711995687i/198954263.jpg"},
+    {title:"On the Cursed Day of Christmas", author:"Caroline Peckham & Susanne Valenti"},
   ],
   kindleUnlimited: [
     {title:"The Atlas Six", author:"Olivie Blake", cover:"https://covers.openlibrary.org/b/isbn/9781250854513-L.jpg"},
