@@ -85,6 +85,12 @@
   body.fav-view .filter-bar, body.fav-view #statsStrip, body.fav-view #catalogSection,
   body.fav-view .top-gap{ display:none; }
   body.fav-view header{ margin-bottom: 12px; }
+  /* To Buy tab: same lists as Favorites */
+  .shop-need{ font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
+  .shop-need b{ color: var(--accent); font-weight: 600; }
+  .shop-has{ font-size: 11px; color: var(--ink-faint); margin-top: 1px; }
+  #shopSection .fav-list-head{ margin-top: 22px; }
+  #shopSection .fav-list-head:first-child{ margin-top: 0; }
   @media (max-width: 560px){
     header{ margin-bottom: 18px; }
     header .eyebrow{ font-size: 12px; margin-bottom: 6px; }
@@ -641,6 +647,9 @@
     <div id="favoritesContainer"></div>
   </section>
 
+  <!-- SHOPPING LIST (To Buy tab only) -->
+  <section class="block" id="shopSection" style="display:none;"></section>
+
   <!-- MASTER CATALOG -->
   <section class="block" id="catalogSection">
     <div class="catalog-count" id="shelfCount"></div>
@@ -989,6 +998,15 @@ if(FAV_VIEW){
   document.getElementById("heroTitle").textContent = "Favorites";
   document.getElementById("heroSub").textContent = "My top-rated reads, ranked by genre.";
   document.body.classList.add("fav-view");
+}
+/* The To Buy tab is all-books.html?view=shop: every book or series rated over
+   4 stars that I don't own a physical copy of yet. Shares the Favorites look. */
+const SHOP_VIEW = new URLSearchParams(location.search).get("view") === "shop";
+if(SHOP_VIEW){
+  document.title = "To Buy · Megan's Library";
+  document.getElementById("heroTitle").textContent = "To Buy";
+  document.getElementById("heroSub").textContent = "Everything I rated over 4 stars that isn't on my physical shelf yet.";
+  document.body.classList.add("fav-view", "shop-view");
 }
 if(SERIES_VIEW){
   document.title = "Series Tracker · Megan's Library";
@@ -1727,6 +1745,105 @@ function renderFavorites(){
 try{ activeFavShelf = localStorage.getItem("favShelf") || activeFavShelf; }catch(e){}
 renderFavorites();
 
+/* ---------------- To Buy tab: the physical-copy shopping list ----------------
+   A series is on it when its average rating (across every book of it I've
+   read) is over SHOP_MIN_RATING; it then lists each released book of the
+   series I don't own physically, read or not. A book is on it when its own
+   rating is over SHOP_MIN_RATING (and its series isn't already listed).
+   Owning it in physical (owned-books-data.js) takes it off. */
+const SHOP_MIN_RATING = 4;
+const ownsPhysical = title => hasOwnedLookup && findOwnedFormats(title).includes("physical");
+const shortFmt = {kindle: "Kindle", audible: "Audible", kindleUnlimited: "Kindle+"};
+function otherFormatsText(title){
+  if(!hasOwnedLookup) return "";
+  const f = findOwnedFormats(title).filter(x => x !== "physical").map(x => shortFmt[x]);
+  return f.length ? `Have it on ${f.join(" & ")}` : "";
+}
+function computeShoppingList(){
+  const seriesEntries = [];
+  const listedSeries = new Set();
+  SERIES.forEach(s => {
+    const released = s.books.filter(sb => !isComingSoon(sb));
+    if(released.length < 2 || s.dnf) return;   // a lone book so far is listed as a book
+    const avg = seriesAvgRating(s);
+    if(!(avg > SHOP_MIN_RATING)) return;
+    listedSeries.add(s.name);
+    const need = released.filter(sb => !ownsPhysical(sb.title));
+    if(!need.length) return;
+    seriesEntries.push({
+      kind: "series", name: s.name, author: s.author, avg,
+      books: s.books.map(sb => ALL_BOOKS_BY_TITLE.get(sb.title)).filter(Boolean),
+      need: need.map(sb => ({title: sb.title, num: s.books.indexOf(sb) + 1})),
+      released: released.length,
+    });
+  });
+  const bookEntries = ALL_BOOKS
+    .filter(b => b.rating != null && b.rating > SHOP_MIN_RATING && !ownsPhysical(b.title))
+    .filter(b => { const s = seriesByBookTitle.get(b.title); return !(s && listedSeries.has(s.name)); })
+    .map(b => ({kind: "book", book: b, avg: b.rating}));
+  const byRating = (a, b) => b.avg - a.avg || (a.name || a.book.title).localeCompare(b.name || b.book.title);
+  return {series: seriesEntries.sort(byRating), books: bookEntries.sort(byRating)};
+}
+function renderShoppingList(){
+  const section = document.getElementById("shopSection");
+  if(!SHOP_VIEW) return;
+  favoritesSection.style.display = "none";
+  section.style.display = "";
+  const {series, books: bookList} = computeShoppingList();
+  const total = series.reduce((n, e) => n + e.need.length, 0) + bookList.length;
+  document.getElementById("heroSub").textContent =
+    `${total} book${total === 1 ? "" : "s"} I rated over ${SHOP_MIN_RATING} stars and don't own a physical copy of yet.`;
+  const head = (title, n, one, many) => `<div class="fav-list-head"><h2>${title}</h2><span>${n} ${n === 1 ? one : many}</span></div>`;
+  section.innerHTML =
+    head("📚 Series", series.length, "series", "series") + `<div class="card"><ul class="fav-list" id="shopSeriesList"></ul></div>` +
+    head("📖 Books", bookList.length, "book", "books") + `<div class="card"><ul class="fav-list" id="shopBookList"></ul></div>`;
+  const fill = (listId, rows, html, open) => {
+    const list = document.getElementById(listId);
+    if(!rows.length){ list.innerHTML = `<li class="fav-empty">Nothing to buy here. Every one is on the shelf! 🎉</li>`; return; }
+    rows.forEach(entry => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "fav-row";
+      btn.innerHTML = html(entry);
+      btn.addEventListener("click", () => open(entry));
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  };
+  fill("shopSeriesList", series, entry => {
+    const lead = ALL_BOOKS_BY_TITLE.get(seriesByName.get(entry.name).books[0].title) || {title: entry.name};
+    let behind = "";
+    for(let L = 2; L >= 1; L--) behind += `<div class="fav-stack-behind" style="transform: translate(${L*3}px, ${L*3}px);"></div>`;
+    const owned = entry.released - entry.need.length;
+    const needText = entry.need.length === entry.released
+      ? `<b>all ${entry.released}</b>`
+      : `<b>${entry.need.length} of ${entry.released}</b> · ${entry.need.map(n => "#" + n.num).join(", ")}`;
+    return `
+      <span class="fav-thumb"><span class="fav-stack-wrap" style="display:block;margin:0;">${behind}${coverSlotHTML(lead)}</span></span>
+      <span class="fav-text">
+        <span class="fav-name">${entry.name}</span>
+        <span class="fav-by">${entry.author}</span>
+        <span class="fav-meta"><span class="stars">${starRatingHTML(entry.avg)}</span><span>· avg</span></span>
+        <span class="shop-need">Need ${needText}${owned ? ` <span class="shop-has">(have ${owned})</span>` : ""}</span>
+      </span>`;
+  }, entry => openSeriesModal(entry));
+  fill("shopBookList", bookList, entry => {
+    const b = entry.book;
+    const other = otherFormatsText(b.title);
+    return `
+      <span class="fav-thumb"><span class="fav-stack-wrap" style="display:block;margin:0;">${coverSlotHTML(b)}</span></span>
+      <span class="fav-text">
+        <span class="fav-name">${shortFavTitle(b.title)}</span>
+        <span class="fav-by">${b.author}</span>
+        <span class="fav-meta"><span class="stars">${starRatingHTML(b.rating)}</span>${favReadDate(entry) ? `<span class="fav-date">· Read ${favReadDate(entry)}</span>` : ""}</span>
+        ${other ? `<span class="shop-has">${other}</span>` : ""}
+      </span>`;
+  }, entry => openBookModal(entry.book, "To Buy"));
+  document.getElementById("pageFoot").textContent =
+    "🛒 Buy a physical copy, add it to the physical list in owned-books-data.js, and it drops off here.";
+}
+
 /* ---------------- book detail modal ---------------- */
 const modalOverlay = document.getElementById("bookModalOverlay");
 const modalCover = document.getElementById("modalCover");
@@ -1885,6 +2002,7 @@ function closeSeriesModal(){ seriesModalOverlay.classList.remove("open"); syncMo
 seriesModalClose.addEventListener("click", closeSeriesModal);
 seriesModalOverlay.addEventListener("click", (e) => { if(e.target === seriesModalOverlay) closeSeriesModal(); });
 document.addEventListener("keydown", (e) => { if(e.key === "Escape" && seriesModalOverlay.classList.contains("open") && !e.defaultPrevented) closeSeriesModal(); });
+renderShoppingList();
 </script>
 
 </body>
