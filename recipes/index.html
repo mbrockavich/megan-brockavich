@@ -110,12 +110,12 @@
     box-shadow: 0 1px 1px rgba(70,50,25,.15), 0 8px 16px -10px rgba(70,50,25,.45);
     transform: rotate(var(--tilt, 0)); transition: transform .2s ease, box-shadow .2s ease;
   }
-  /* section dividers, like the coloured tab cards in a recipe box */
-  .divider { grid-column: 1 / -1; position: relative; height: 50px; margin-top: 22px; border-bottom: 9px solid var(--tab); border-radius: 0 6px 0 0; }
+  /* section titles */
+  .divider { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin-top: 26px; padding-bottom: 4px; border-bottom: 2px solid var(--tab); }
   .divider:first-child { margin-top: 4px; }
-  .dtab { position: absolute; bottom: 0; left: calc(var(--d) * 26%); background: var(--tab); border-radius: 9px 9px 0 0; padding: 6px 7px 1px; }
-  .dtab span { display: block; background: var(--card); border-radius: 5px; padding: 2px 18px 0; font: 600 1.55rem/1.15 'Caveat', cursive; color: var(--pen); white-space: nowrap; }
-  .dcount { position: absolute; right: 2px; bottom: 6px; font: 400 .75rem 'Courier Prime', monospace; color: var(--soft); letter-spacing: .06em; }
+  .dtab { font: 600 2.1rem/1.1 'Caveat', cursive; color: var(--deep); white-space: nowrap; }
+  .dcount { flex: none; font: 400 .75rem 'Courier Prime', monospace; color: var(--soft); letter-spacing: .06em; }
   .dcount::after { content: " recipes"; }
   .card .tab { transform: translateY(17px); opacity: 0; visibility: hidden; transition: transform .25s ease, opacity .2s ease, visibility .25s; }
   .card.picked .tab { transform: none; opacity: 1; visibility: visible; }
@@ -288,7 +288,7 @@
   .stack { position: relative; --step: 14px; height: calc((var(--n) - 1) * var(--step) + 46px); }
   .topper { pointer-events: none; position: absolute; left: 0; right: 0; top: calc(var(--i) * var(--step)); height: 46px; text-decoration: none; z-index: var(--i); }
   .topper .ttab {
-    position: absolute; top: 0; left: calc(var(--c4) * 25%); width: calc(25% - 4px); height: 30px;
+    position: absolute; top: 0; left: calc(var(--c3) * 30%); width: 40%; height: 30px;
     pointer-events: auto; background: var(--tab); border-radius: 7px 7px 0 0; padding: 4px 5px 0; display: flex;
   }
   .topper .ttab span {
@@ -304,7 +304,7 @@
     border-radius: 0 0 3px 3px; box-shadow: 0 4px 8px -5px rgba(70,50,25,.45); }
   @media (max-width: 620px) {
     .stack { --step: 17px; }
-    .topper .ttab { left: calc(var(--c2) * 50%); width: calc(50% - 4px); }
+    .topper .ttab { left: calc(var(--c2) * 28%); width: 72%; }
   }
   #list { display: none; }
   body.listing #home, body.listing #recipe { display: none; }
@@ -342,8 +342,7 @@
     .grid { grid-template-columns: 1fr 1fr; }
     .card { min-height: 116px; padding: 10px 11px 8px; }
     .grid { gap: 26px 12px; }
-    .dtab { left: calc(var(--d) * 18%); }
-    .dtab span { font-size: 1.35rem; padding: 2px 14px 0; }
+    .dtab { font-size: 1.8rem; }
     header.hero { padding: 12px 0 4px; }
     .card .tab span { font-size: .56rem; letter-spacing: .08em; padding: 3px 6px 2px; }
     .card .tab { max-width: 70%; }
@@ -533,7 +532,7 @@ function renderGrid() {
   for (const { sec, items } of groups) {
     if (!items.length) continue;
     const p = PALETTE[sec.color || sec.cats[0]];
-    h += `<div class="divider" style="--tab:${p.tab};--deep:${p.txt};--d:${d++ % 3}"><span class="dtab"><span>${esc(sec.k)}</span></span><span class="dcount">${items.length}</span></div>`;
+    h += `<div class="divider" style="--tab:${p.tab};--deep:${p.txt};--d:${d++ % 3}"><h2 class="dtab">${esc(sec.k)}</h2><span class="dcount">${items.length}</span></div>`;
     h += items.map(cardHtml).join('');
   }
   $('grid').innerHTML = h;
@@ -754,7 +753,7 @@ function updateCart() {
   $('strip').hidden = !n;
   $('strip').innerHTML = n ? `<div class="strip-head"><span class="lbl">On your list</span><button class="clear" id="clearPicks">Clear all</button></div>
     <div class="stack" style="--n:${n}">` +
-    rs.map((r, i) => `<a class="topper${i === n - 1 ? ' front' : ''}" href="#${r.id}" style="${colorVars(r)};--i:${i};--c2:${i % 2};--c4:${i % 4}">
+    rs.map((r, i) => `<a class="topper${i === n - 1 ? ' front' : ''}" href="#${r.id}" style="${colorVars(r)};--i:${i};--c2:${i % 2};--c3:${i % 3}">
       <span class="ttab"><span><span class="tname">${esc(r.name)}</span><button data-unpick="${r.id}" aria-label="Remove ${esc(r.name)}">×</button></span></span>
       <span class="tband"></span></a>`).join('') + `</div>` : '';
   document.querySelectorAll('#grid .card').forEach(c => {
