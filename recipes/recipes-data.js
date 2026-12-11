@@ -1948,7 +1948,7 @@ Original restaurant recipe
 Bleu cheese dressing: ½ lb blue cheese crumbles to 1 gal ranch dressing (the card was cut off; Dad filled it in)
 </toggle>` });
 
-R({ id: '1f9df2ab99888008a066cbdc7475bae0', name: 'Seattle-Style Teriyaki Chicken', emoji: '🍱',
+R({ id: '1f9df2ab99888008a066cbdc7475bae0', name: 'Seattle-Style Teriyaki Chicken', emoji: '🍱', photo: 'photos/teriyaki-chicken.jpg',
   cats: ['Dinner', 'Chicken'], source: 'AI-generated', time: '20 min (+ marinate)',
   body: `## Main Ingredients
 
