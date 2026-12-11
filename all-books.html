@@ -85,7 +85,15 @@
   body.fav-view .filter-bar, body.fav-view #statsStrip, body.fav-view #catalogSection,
   body.fav-view .top-gap{ display:none; }
   body.fav-view header{ margin-bottom: 12px; }
-  /* To Buy tab: same lists as Favorites */
+  /* Owned tab: My Shelves / To Buy switch */
+  .owned-switch{ display:inline-flex; gap: 3px; margin-top: 14px; padding: 3px; border-radius: 22px;
+    background: var(--surface); border: 1px solid var(--border-strong); }
+  .owned-switch[hidden]{ display:none; }
+  .owned-switch a{ font: 500 13px 'Inter', sans-serif; padding: 7px 15px; border-radius: 18px; color: var(--ink-soft);
+    text-decoration:none; white-space:nowrap; -webkit-tap-highlight-color: transparent; }
+  .owned-switch a[aria-current="page"]{ background: var(--accent); color:#fff; font-weight:600; }
+  .owned-switch a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  /* To Buy (inside Owned): same lists as Favorites */
   .shop-need{ font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
   .shop-need b{ color: var(--accent); font-weight: 600; }
   .shop-has{ font-size: 11px; color: var(--ink-faint); margin-top: 1px; }
@@ -594,6 +602,10 @@
   <header>
     <h1 id="heroTitle">Everything I've Read</h1>
     <p id="heroSub">Loading the shelves...</p>
+    <nav class="owned-switch" id="ownedSwitch" aria-label="Owned" hidden>
+      <a href="all-books.html?view=owned" id="switchOwned">📚 My Shelves</a>
+      <a href="all-books.html?view=shop" id="switchShop">🛒 To Buy</a>
+    </nav>
   </header>
 
   <div class="card stats-strip" id="statsStrip"></div>
@@ -999,14 +1011,18 @@ if(FAV_VIEW){
   document.getElementById("heroSub").textContent = "My top-rated reads, ranked by genre.";
   document.body.classList.add("fav-view");
 }
-/* The To Buy tab is all-books.html?view=shop: every book or series rated over
+/* To Buy is all-books.html?view=shop, reached from the switch on the Owned tab: every book or series rated over
    4 stars that I don't own a physical copy of yet. Shares the Favorites look. */
 const SHOP_VIEW = new URLSearchParams(location.search).get("view") === "shop";
 if(SHOP_VIEW){
   document.title = "To Buy · Megan's Library";
   document.getElementById("heroTitle").textContent = "To Buy";
-  document.getElementById("heroSub").textContent = "Everything I rated over 4 stars that isn't on my physical shelf yet.";
+  document.getElementById("heroSub").textContent = "Everything I rated 4.1 stars or higher that isn't on my physical shelf yet.";
   document.body.classList.add("fav-view", "shop-view");
+}
+if(OWNED_VIEW || SHOP_VIEW){
+  document.getElementById("ownedSwitch").hidden = false;
+  document.getElementById(SHOP_VIEW ? "switchShop" : "switchOwned").setAttribute("aria-current", "page");
 }
 if(SERIES_VIEW){
   document.title = "Series Tracker · Megan's Library";
@@ -1747,11 +1763,13 @@ renderFavorites();
 
 /* ---------------- To Buy tab: the physical-copy shopping list ----------------
    A series is on it when its average rating (across every book of it I've
-   read) is over SHOP_MIN_RATING; it then lists each released book of the
+   read) is SHOP_MIN_RATING or higher, rounded like it's shown (so 4.1+);
+   it then lists each released book of the
    series I don't own physically, read or not. A book is on it when its own
-   rating is over SHOP_MIN_RATING (and its series isn't already listed).
+   rating is SHOP_MIN_RATING or higher (and its series isn't already listed).
    Owning it in physical (owned-books-data.js) takes it off. */
-const SHOP_MIN_RATING = 4;
+const SHOP_MIN_RATING = 4.1;
+const shopWorthy = r => r != null && Math.round(r * 10) / 10 >= SHOP_MIN_RATING;
 const ownsPhysical = title => hasOwnedLookup && findOwnedFormats(title).includes("physical");
 const shortFmt = {kindle: "Kindle", audible: "Audible", kindleUnlimited: "Kindle+"};
 function otherFormatsText(title){
@@ -1766,7 +1784,7 @@ function computeShoppingList(){
     const released = s.books.filter(sb => !isComingSoon(sb));
     if(released.length < 2 || s.dnf) return;   // a lone book so far is listed as a book
     const avg = seriesAvgRating(s);
-    if(!(avg > SHOP_MIN_RATING)) return;
+    if(!shopWorthy(avg)) return;
     listedSeries.add(s.name);
     const need = released.filter(sb => !ownsPhysical(sb.title));
     if(!need.length) return;
@@ -1778,7 +1796,7 @@ function computeShoppingList(){
     });
   });
   const bookEntries = ALL_BOOKS
-    .filter(b => b.rating != null && b.rating > SHOP_MIN_RATING && !ownsPhysical(b.title))
+    .filter(b => shopWorthy(b.rating) && !ownsPhysical(b.title))
     .filter(b => { const s = seriesByBookTitle.get(b.title); return !(s && listedSeries.has(s.name)); })
     .map(b => ({kind: "book", book: b, avg: b.rating}));
   const byRating = (a, b) => b.avg - a.avg || (a.name || a.book.title).localeCompare(b.name || b.book.title);
@@ -1792,7 +1810,7 @@ function renderShoppingList(){
   const {series, books: bookList} = computeShoppingList();
   const total = series.reduce((n, e) => n + e.need.length, 0) + bookList.length;
   document.getElementById("heroSub").textContent =
-    `${total} book${total === 1 ? "" : "s"} I rated over ${SHOP_MIN_RATING} stars and don't own a physical copy of yet.`;
+    `${total} book${total === 1 ? "" : "s"} I rated ${SHOP_MIN_RATING} stars or higher and don't own a physical copy of yet.`;
   const head = (title, n, one, many) => `<div class="fav-list-head"><h2>${title}</h2><span>${n} ${n === 1 ? one : many}</span></div>`;
   section.innerHTML =
     head("📚 Series", series.length, "series", "series") + `<div class="card"><ul class="fav-list" id="shopSeriesList"></ul></div>` +

@@ -20,10 +20,8 @@
       icon: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>' },
     { href: '2026-reading-stats.html', label: 'Stats',
       icon: '<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>' },
-    { href: 'all-books.html?view=owned', label: 'Owned',
+    { href: 'all-books.html?view=owned', label: 'Owned', also: ['shop'],   // To Buy lives inside Owned
       icon: '<rect x="4" y="4" width="4" height="15" rx="1"/><rect x="9.5" y="6" width="4" height="13" rx="1"/><path d="M15.2 7.3l3.3-.9 2.9 11.8-3.3.9z"/><path d="M3 21h18"/>' },
-    { href: 'all-books.html?view=shop', label: 'To Buy',
-      icon: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>' },
   ];
 
   const THEMES = {
@@ -117,7 +115,8 @@
       const [tabPage, tabQuery] = tab.href.split('?');
       const samePage = location.href.split(/[?#]/)[0] === new URL(tabPage, base).href ||
         (here === tabPage && location.href.startsWith(base.href));
-      const current = samePage && (new URLSearchParams(tabQuery || '').get('view') || '') === view;
+      const tabView = new URLSearchParams(tabQuery || '').get('view') || '';
+      const current = samePage && (tabView === view || (tab.also || []).includes(view));
       return `<a class="lib-tab" href="${url}"${current ? ' aria-current="page"' : ''}>` +
         `<svg viewBox="0 0 24 24" aria-hidden="true">${tab.icon}</svg><span>${tab.label}</span></a>`;
     }).join('') + '</div>';
