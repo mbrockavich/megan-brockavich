@@ -2543,3 +2543,40 @@ Original restaurant recipe
 - Cornstarch: 2½ oz
 - Water: 6 oz
 </toggle>` });
+
+R({ id: 'b7c1e4a29d3f4e6a8c2b5d7e9f1a3c50', name: 'One Chocolate Chip Cookie for Two', emoji: '🍪',
+  cats: ['Dessert', 'Baking'], source: 'Baking Mischief', url: 'https://bakingmischief.com/one-chocolate-chip-cookie/', time: '22 min',
+  body: `## Recipe details
+
+- Prep time: 5 minutes
+- Cook time: 12 minutes
+- Servings: 2 (one big cookie)
+
+## Ingredients
+
+- 2 Tbsp (1 oz) butter, melted and slightly cooled
+- 2 Tbsp (25 g) brown sugar
+- 1 heaping Tbsp (18 g) granulated sugar
+- ¼ tsp vanilla extract
+- 1 large egg yolk (or 1 Tbsp whisked whole egg)
+- ⅓ cup (40 g) all-purpose flour*
+- ⅛ tsp baking soda
+- ⅛ tsp salt (half that if using salted butter)
+
+## Mix-ins (pick one)
+
+- <b>Classic:</b> ¼ cup (1.5 oz) semi-sweet chocolate chips
+- <b>Sea salt & caramel:</b> ¼ cup (1.5 oz) semi-sweet chocolate chips, 2 Tbsp chopped baking caramels, and a pinch of sea salt for the top
+- <b>Triple chocolate:</b> 1 Tbsp (5 g) cocoa powder, 2 Tbsp (0.75 oz) semi-sweet chocolate chips, and 2 Tbsp (0.75 oz) white chocolate chips
+
+## Directions
+
+1. Preheat the oven to 350°F and line a baking sheet with parchment paper or a silicone baking mat.
+2. In a small bowl, whisk the melted butter, brown sugar and granulated sugar. Add the vanilla and egg yolk and mix well.
+3. Add the flour (and the cocoa powder, for triple chocolate), baking soda and salt, and stir until combined.
+4. Stir in your mix-ins and scoop the dough onto the baking sheet. For sea salt & caramel, sprinkle the sea salt on top.
+5. Bake 11 to 14 minutes, until the top looks mostly set and the edges are starting to brown. Let it cool on the baking sheet for 5 minutes.
+
+## Notes
+
+- *Measuring the flour right matters a lot here. Weigh it, or fluff the flour, spoon it into the cup and sweep off the extra with a knife.` });
