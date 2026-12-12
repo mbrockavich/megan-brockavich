@@ -379,7 +379,6 @@ yearTabs.addEventListener("click", e => {
 /* ---------- render one year ---------- */
 function stat(v, l, small){ return `<div class="stat"><div class="v${small ? " small" : ""}">${esc(v)}</div><div class="l">${esc(l)}</div></div>`; }
 function fun(label, big, desc){ return `<div class="card fun"><div class="fl">${label}</div><div class="fb">${esc(big)}</div>${desc ? `<div class="fd">${esc(desc)}</div>` : ""}</div>`; }
-const perMonth = x => { const r = Math.round(x * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
 function topOf(counts){ return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]; }
 
 function render(){
@@ -405,14 +404,25 @@ function render(){
   if(year === GOAL_YEAR && typeof GOAL === "number"){
     const pct = Math.min(100, Math.round(n / GOAL * 100));
     const left = GOAL - n;
-    const monthsLeft = Math.max(11 - TODAY.getMonth(), 1);
+    const sLeft = STRETCH_GOAL - n;
     const badge = left <= 0
       ? `<span class="goal-badge">Goal met${n > GOAL ? ` · ${n - GOAL} past` : ""}</span>`
       : `<span class="goal-badge behind">${left} to go</span>`;
-    const caption = left <= 0
-      ? `You hit ${GOAL} for ${year}.`
-      : `About ${perMonth(left / monthsLeft)} books a month to get there.`;
-    const sLeft = STRETCH_GOAL - n;
+    // weekly pace for whichever goal is active (main until it's met, then stretch)
+    const pace = remaining => {
+      const today = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+      if(today.getFullYear() !== year) return `${remaining} to go.`;
+      const daysLeft = Math.round((new Date(year, 11, 31) - today) / 86400000) + 1; // today through Dec 31
+      const perWeek = Math.ceil(remaining / (daysLeft / 7));
+      const monday = new Date(today); monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
+      const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+      const thisWeek = ALL.filter(b => b.exact && b.date >= monday && b.date < tomorrow).length;
+      return `${remaining} to go · ${perWeek} a week · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left · ${thisWeek} read this week`;
+    };
+    const caption = left <= 0 ? `You hit ${GOAL} for ${year}.` : pace(left);
+    const stretchCaption = sLeft <= 0 ? "Stretch goal met too."
+      : left <= 0 ? pace(sLeft)
+      : `${sLeft} to go.`;
     goalBlock.innerHTML = `
       <div class="section-label">Goal</div>
       <div class="card goal-card">
@@ -422,7 +432,7 @@ function render(){
         <div class="stretch">
           <div class="stretch-row"><span>🚀 Stretch goal: <b>${STRETCH_GOAL}</b></span><span><b>${n}</b> / ${STRETCH_GOAL}</span></div>
           <div class="bar"><div style="width:${Math.min(100, Math.round(n / STRETCH_GOAL * 100))}%"></div></div>
-          <div class="goal-caption">${sLeft <= 0 ? "Stretch goal met too." : `${sLeft} to go, about ${perMonth(sLeft / monthsLeft)} a month.`}</div>
+          <div class="goal-caption">${stretchCaption}</div>
         </div>
       </div>`;
     goalBlock.style.display = "";
