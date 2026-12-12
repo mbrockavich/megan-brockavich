@@ -122,7 +122,7 @@ const OWNED_BOOKS = {
     {title:"Lore Olympus: Volume Seven", author:"Rachel Smythe", cover:"https://covers.openlibrary.org/b/isbn/9780593871966-L.jpg"},
     {title:"Lore Olympus: Volume Eight", author:"Rachel Smythe", cover:"https://covers.openlibrary.org/b/isbn/9780593871980-L.jpg"},
     {title:"Lore Olympus: Volume Nine", author:"Rachel Smythe", cover:"https://covers.openlibrary.org/b/isbn/9780593872000-L.jpg"},
-    {title:"Lore Olympus: Volume Ten", author:"Rachel Smythe"},
+    {title:"Lore Olympus: Volume Ten", author:"Rachel Smythe", cover:"https://covers.openlibrary.org/b/isbn/9780593872024-L.jpg"},
     {title:"Lore Olympus: Volume Eleven", author:"Rachel Smythe"},
     {title:"Red Rising", author:"Pierce Brown", cover:"https://covers.openlibrary.org/b/isbn/9780345539786-L.jpg"},
     {title:"Golden Son", author:"Pierce Brown", cover:"https://covers.openlibrary.org/b/id/8454351-L.jpg"},
