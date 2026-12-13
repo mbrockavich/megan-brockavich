@@ -536,7 +536,7 @@ const SERIES = [
   {
     name: "Lore Olympus",
     author: "Rachel Smythe",
-    status: "ongoing",
+    status: "complete",
     note: "Great for young adults. It handles consent and other hard topics with real care, and it opens the door to some important conversations.",
     books: [
       {title:"Lore Olympus: Volume One"},
