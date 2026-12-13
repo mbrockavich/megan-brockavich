@@ -1080,7 +1080,8 @@ const SERIES = [
     status: "ongoing",
     books: [
       {title:"The Crypt of Lost Souls"},
-      {title:"Revenge of The Reaper"}
+      {title:"Revenge of The Reaper"},
+      {title:"The Crypt Series Book 3", comingSoon:true}
     ]
   },
   {
@@ -1144,7 +1145,7 @@ const SERIES = [
   {
     name: "The Hunger Games",
     author: "Suzanne Collins",
-    status: "ongoing",
+    status: "complete",
     books: [
       {title:"The Ballad of Songbirds and Snakes"},
       {title:"Sunrise on the Reaping"},
@@ -1289,16 +1290,6 @@ const SERIES = [
       {title:"A Christmas Carol Murder"},
       {title:"The Pickwick Murders", pubDate:"October 2021"},
       {title:"A Twist of Murder", pubDate:"November 2022"}
-    ]
-  },
-  {
-    name: "The Host",
-    author: "Stephenie Meyer",
-    status: "ongoing",
-    books: [
-      {title:"The Host"},
-      {title:"The Seeker", comingSoon:true},
-      {title:"The Soul", comingSoon:true}
     ]
   }
 ];
