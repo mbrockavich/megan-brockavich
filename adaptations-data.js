@@ -18,6 +18,7 @@
      books:   titles from reading-data.js it's based on. Only books found in the
               library are shown, so the page never lists a book she hasn't read.
      note:    one short line (optional)
+     watched: true once Megan has watched it (shows a Watched badge and the Watched filter)
      src:     where the status was checked (optional, for keeping it current)
      checked: "YYYY-MM-DD" when the status was last checked
 
@@ -128,16 +129,16 @@ const ADAPTATIONS = [
     books:["Scythe"], note:"Writers were hired in 2017. No news since." },
 
   /* ---------- out now: new ---------- */
-  { screen:"The Hunger Games: Sunrise on the Reaping", kind:"Movie", where:"Lionsgate, in theaters", status:"out", year:2026,
+  { screen:"The Hunger Games: Sunrise on the Reaping", watched:true, kind:"Movie", where:"Lionsgate, in theaters", status:"out", year:2026,
     when:"Nov 2026", books:["Sunrise on the Reaping"], note:"Opened at number one with $120 million.",
     src:"https://www.screendaily.com/news/sunrise-on-the-reaping-fires-up-hunger-games-franchise-on-120m-at-us-box-office/5222667.article", checked:"2026-12-14" },
-  { screen:"Verity", kind:"Movie", where:"Amazon MGM", status:"out", year:2026,
+  { screen:"Verity", watched:true, kind:"Movie", where:"Amazon MGM", status:"out", year:2026,
     when:"Oct 2026", books:["Verity"], note:"Anne Hathaway and Dakota Johnson.",
     src:"https://www.the-numbers.com/movie/Verity-%282026%29", checked:"2026-12-14" },
-  { screen:"The Odyssey", kind:"Movie", where:"Universal", status:"out", year:2026,
+  { screen:"The Odyssey", watched:true, kind:"Movie", where:"Universal", status:"out", year:2026,
     when:"Jul 2026", books:["The Odyssey"], note:"Christopher Nolan, with Matt Damon.",
     src:"https://www.boxofficepro.com/weekend-box-office-the-odyssey-shines-with-124m-domestic-264m-global-debut/", checked:"2026-12-14" },
-  { screen:"Remarkably Bright Creatures", kind:"Movie", where:"Netflix", status:"out", year:2026,
+  { screen:"Remarkably Bright Creatures", watched:true, kind:"Movie", where:"Netflix", status:"out", year:2026,
     when:"May 2026", books:["Remarkably Bright Creatures"], note:"Sally Field and Lewis Pullman.",
     src:"https://www.whats-on-netflix.com/news/remarkably-bright-creatures-netflix-adaptation-sets-may-2026-premiere-sets-pg-13-rating/", checked:"2026-12-14" },
   { screen:"Lord of the Flies", kind:"Miniseries", where:"Netflix in the US, BBC in the UK", status:"out", year:2026,
@@ -146,7 +147,7 @@ const ADAPTATIONS = [
   { screen:"The Testaments", kind:"Series", where:"Hulu", status:"out", year:2026,
     when:"Apr 2026", books:["The Testaments"], note:"The sequel series to The Handmaid's Tale.",
     src:"https://hulu.com/guides/the-testaments", checked:"2026-12-14" },
-  { screen:"Project Hail Mary", kind:"Movie", where:"Amazon MGM", status:"out", year:2026,
+  { screen:"Project Hail Mary", watched:true, kind:"Movie", where:"Amazon MGM", status:"out", year:2026,
     when:"Mar 2026", books:["Project Hail Mary"], note:"Ryan Gosling." },
   { screen:"Wuthering Heights", kind:"Movie", where:"Warner Bros.", status:"out", year:2026,
     when:"Feb 2026", books:["Wuthering Heights"], note:"Emerald Fennell, with Margot Robbie and Jacob Elordi." },
