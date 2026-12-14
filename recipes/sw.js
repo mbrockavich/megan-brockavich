@@ -1,6 +1,6 @@
 // Bump this on every change so the installed app picks up the new version.
-const CACHE = "recipes-v17";
-const FILES = ["./index.html", "./recipes-data.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE = "recipes-v18";
+const FILES = ["./index.html", "./recipes-data.js", "./meal-plan-data.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
