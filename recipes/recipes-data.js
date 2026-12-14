@@ -2110,7 +2110,7 @@ R({ id: '318df2ab998880d787ced428230d9d9f', name: 'Shepherd’s Pie (ShopRite)',
 
 [ShopRite: Shepherd's Pie](https://www.shoprite.com/sm/pickup/rsid/367/recipes/SHEPHERD'S%20PIE)` });
 
-R({ id: '404df2ab998881e89babf0012d12d517', name: 'Smoked Fish Brine', emoji: '🐟',
+R({ id: '404df2ab998881e89babf0012d12d517', name: 'Smoked Fish Brine', emoji: '🐟', photo: 'photos/smoked-salmon.jpg',
   cats: ["Mike's Seafood Recipe", 'Seafood'], source: "Mike's Seafood (Dad)", time: '15 min + 4 hours brining + several hours smoking',
   body: `<b>Makes:</b> about 1 quart of brine, enough for 1 to 2 lb of fish
 
