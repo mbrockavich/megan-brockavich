@@ -673,7 +673,7 @@ Original restaurant recipe
 Place all ingredients except bread crumbs in large mixing bowl and mix well. Add bread crumbs and mix well by hand (knead) for 2 min. Remove from bowl into prep tub.
 </toggle>` });
 
-R({ id: '2eedf2ab9988808a8f97d7596cf63690', name: 'Dad’s Clam Chowder (Slow Cooker)', emoji: '🐚',
+R({ id: '2eedf2ab9988808a8f97d7596cf63690', name: 'Dad’s Clam Chowder (Slow Cooker)', emoji: '🐚', photo: 'photos/clam-chowder.jpg',
   cats: ['Soup', 'Seafood', "Mike's Seafood Recipe"], source: "Mike's Seafood (Dad)", time: '7 Hours (LOW)',
   body: `<b>Makes:</b> about 2½ to 3 quarts
 
@@ -964,7 +964,7 @@ If potatoes are super soft, next time add them halfway through.
 - Salt lightly at first — finish at the end
 - Avoid over-stirring (keeps potatoes from breaking apart)` });
 
-R({ id: '404df2ab9988813a969cf231a0d18247', name: 'Fish Batter', emoji: '🐟',
+R({ id: '404df2ab9988813a969cf231a0d18247', name: 'Fish Batter', emoji: '🐟', photo: 'photos/fish-batter.jpg',
   cats: ["Mike's Seafood Recipe", 'Seafood'], source: "Mike's Seafood (Dad)", time: '20 min',
   body: `<b>Makes:</b> enough dry mix for about 2 lb of fish
 
