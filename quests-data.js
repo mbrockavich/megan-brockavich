@@ -535,5 +535,115 @@ const QUESTS = [
         {title:"The Adventures of Tom Bombadil", extra:true}
       ]}
     ]
+  },
+  {
+    id: "caraval-world",
+    kind: "series",
+    name: "The Caraval World",
+    by: "Stephanie Garber",
+    emoji: "🎪",
+    color: "#a33a5c",
+    note: "Caraval first, then Once Upon a Broken Heart, which brings back Jacks and Legendary.",
+    parts: [
+      { name: "Caraval", books: [
+        {title:"Caraval"},
+        {title:"Legendary"},
+        {title:"Finale"},
+        {title:"Spectacular", tag:"novella"}
+      ]},
+      { name: "Once Upon a Broken Heart", books: [
+        {title:"Once Upon a Broken Heart"},
+        {title:"The Ballad of Never After"},
+        {title:"A Curse for True Love"},
+        {title:"The Mirror of Infinite Endings"}
+      ]}
+    ]
+  },
+  {
+    id: "solaria",
+    kind: "series",
+    name: "Solaria",
+    by: "Caroline Peckham & Susanne Valenti",
+    emoji: "♈",
+    color: "#7a3d8f",
+    note: "Every series set in Solaria. Sins of the Zodiac is the newest, with a new cast.",
+    parts: [
+      { name: "Zodiac Academy", books: [
+        {title:"Origins of an Academy Bully", tag:"novella"},
+        {title:"The Awakening"},
+        {title:"Ruthless Fae"},
+        {title:"The Reckoning"},
+        {title:"Shadow Princess"},
+        {title:"Cursed Fates"},
+        {title:"The Big A.S.S. Party", tag:"novella"},
+        {title:"Fated Throne"},
+        {title:"The Awakening as Told by the Boys"},
+        {title:"Heartless Sky"},
+        {title:"Sorrow and Starlight"},
+        {title:"Beyond the Veil"},
+        {title:"Live and Let Lionel", tag:"bonus stories"},
+        {title:"Restless Stars"},
+        {title:"On the Cursed Day of Christmas"}
+      ]},
+      { name: "Ruthless Boys of the Zodiac", books: [
+        {title:"Dark Fae"},
+        {title:"Savage Fae"},
+        {title:"Vicious Fae"},
+        {title:"Broken Fae"},
+        {title:"Warrior Fae"}
+      ]},
+      { name: "Darkmore Penitentiary", books: [
+        {title:"Caged Wolf"},
+        {title:"Alpha Wolf"},
+        {title:"Feral Wolf"},
+        {title:"Wild Wolf"}
+      ]},
+      { name: "Sins of the Zodiac", books: [
+        {title:"Never Keep"},
+        {title:"Echo Fort"},
+        {title:"Cinder Vale"},
+        {title:"Oracle Bay", comingSoon:"2027"}
+      ]}
+    ]
+  },
+  {
+    id: "gregory-maguire",
+    kind: "author",
+    name: "Every Gregory Maguire",
+    by: "Gregory Maguire",
+    emoji: "🧹",
+    color: "#3f6b3a",
+    note: "The Oz books in story order first, then his other fairy tale retellings. His books for younger readers are optional extras.",
+    parts: [
+      { name: "The Wicked Years", books: [
+        {title:"Wicked", also:["Wicked: The Life and Times of the Wicked Witch of the West"]},
+        {title:"Son of a Witch"},
+        {title:"A Lion Among Men"},
+        {title:"Out of Oz"}
+      ]},
+      { name: "Another Day", books: [
+        {title:"The Brides of Maracoor"},
+        {title:"The Oracle of Maracoor"},
+        {title:"The Witch of Maracoor"}
+      ]},
+      { name: "Wicked prequels", books: [
+        {title:"Elphie: A Wicked Childhood"},
+        {title:"Galinda: A Charmed Childhood"}
+      ]},
+      { name: "Other novels", books: [
+        {title:"Confessions of an Ugly Stepsister"},
+        {title:"Lost"},
+        {title:"Mirror, Mirror"},
+        {title:"The Next Queen of Heaven"},
+        {title:"After Alice"},
+        {title:"Hiddensee"},
+        {title:"A Wild Winter Swan"}
+      ]},
+      { name: "For younger readers", books: [
+        {title:"What-the-Dickens", extra:true},
+        {title:"Egg and Spoon", extra:true},
+        {title:"Cress Watercress", extra:true}
+      ]}
+    ]
   }
 ];
