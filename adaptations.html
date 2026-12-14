@@ -51,7 +51,7 @@
 
   .section-title{ font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--ink-faint); margin: 30px 2px 12px; display:flex; align-items:center; justify-content:space-between; gap: 10px;
-    scroll-margin-top: calc(14px + env(safe-area-inset-top)); }
+    scroll-margin-top: calc(118px + env(safe-area-inset-top)); }
   .section-title small{ font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 
   /* ---------- cards ---------- */
@@ -106,12 +106,20 @@
 
   .tag.s-watched{ background: color-mix(in srgb, var(--sage) 16%, transparent); color: #4e6b44; }
   .card.watched .cover{ opacity: .75; }
-  .seg{ display:flex; gap: 6px; flex-wrap: wrap; margin: -2px 2px 12px; }
-  .seg button{ font: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 16px; cursor: pointer;
-    background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft); min-height: 34px; }
-  .seg button[aria-pressed="true"]{ background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .seg button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
-  .seg.type{ justify-content: center; margin: 10px 0 0; }
+  /* sticky filter bar: stays at the top while scrolling */
+  .filters{ position: sticky; top: env(safe-area-inset-top); z-index: 50; margin: 0 -20px 4px; padding: 8px 20px 8px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border); }
+  @media (max-width: 560px){ .filters{ margin: 0 -14px 4px; padding: 8px 10px; } }
+  .f-row{ display:flex; gap: 6px; justify-content:center; flex-wrap: wrap; }
+  .segc{ display:inline-flex; background: var(--surface-alt); border-radius: 11px; padding: 3px; }
+  .segc button{ font: inherit; font-size: 12.5px; font-weight: 600; border: 0; background: none; color: var(--ink-soft);
+    padding: 6px 8px; border-radius: 9px; min-height: 34px; cursor: pointer; white-space: nowrap; }
+  .segc button[aria-pressed="true"]{ background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  .segc button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
+  .jump{ margin: 7px 0 0; gap: 6px; }
+  .jump a{ padding: 4px 10px; font-size: 12px; }
   .empty{ font-size: 13px; color: var(--ink-faint); padding: 4px 2px 8px; }
   .foot{ text-align:center; font-size: 12px; color: var(--ink-faint); margin: 22px 0 10px; line-height: 1.5; }
 </style>
@@ -126,8 +134,13 @@
     <p>Movies and shows made from books I've read.</p>
   </header>
 
-  <nav class="jump" id="jump" aria-label="Sections"></nav>
-  <div class="seg type" id="typeSeg" role="group" aria-label="Type"></div>
+  <div class="filters">
+    <div class="f-row">
+      <div class="segc" id="typeSeg" role="group" aria-label="Movies or shows"></div>
+      <div class="segc" id="outSeg" role="group" aria-label="Watched or not"></div>
+    </div>
+    <nav class="jump" id="jump" aria-label="Sections"></nav>
+  </div>
 
   <div class="section-title" id="coming"><span>Coming up</span><small id="comingN"></small></div>
   <div id="comingList"></div>
@@ -136,7 +149,6 @@
   <div id="worksList"></div>
 
   <div class="section-title" id="out"><span>Out now</span><small id="outN"></small></div>
-  <div class="seg" id="outSeg" role="group" aria-label="Show"></div>
   <div id="outList"></div>
 
   <div id="stalledWrap"></div>
@@ -215,21 +227,29 @@
   let typeFilter = "all", outFilter = "all";
   try { typeFilter = localStorage.getItem("onscreen-type-filter") || "all"; outFilter = localStorage.getItem("onscreen-out-filter") || "all"; } catch(e) {}
   const isMovie = a => a.kind === "Movie";
-  let out = [];
+  let out = [], outPick = [], nComing = 0, nWorks = 0;
+  function renderJump(){
+    document.getElementById("jump").innerHTML = [
+      ["coming", nComing, "coming up", "var(--accent)"],
+      ["works", nWorks, "in the works", "var(--plum)"],
+      ["out", outPick.length, outFilter === "watched" ? "watched" : outFilter === "unwatched" ? "to watch" : "out now", "var(--sage)"],
+    ].map(([id, n, label, c]) => `<a href="#${id}" style="--c:${c}"><b>${n}</b>${label}</a>`).join("");
+  }
 
   function renderOut(){
-    const pick = out.filter(a => outFilter === "all" || (outFilter === "watched" ? a.watched : !a.watched));
+    const pick = outPick = out.filter(a => outFilter === "all" || (outFilter === "watched" ? a.watched : !a.watched));
     document.getElementById("outList").innerHTML = pick.map(a => card(a)).join("") +
       (pick.length ? "" : `<div class="empty">${outFilter === "watched" ? "Nothing marked watched yet." : "You've watched everything here."}</div>`);
-    const nW = out.filter(a => a.watched).length;
-    document.getElementById("outSeg").innerHTML = [["all", "All", out.length], ["unwatched", "To watch", out.length - nW], ["watched", "Watched", nW]]
-      .map(([k, label, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === outFilter}">${label} ${n}</button>`).join("");
+    document.getElementById("outSeg").innerHTML = [["all", "Any"], ["unwatched", "To watch"], ["watched", "Watched"]]
+      .map(([k, label]) => `<button type="button" data-f="${k}" aria-pressed="${k === outFilter}">${label}</button>`).join("");
+    document.getElementById("outN").textContent = outPick.length || "";
+    renderJump();
   }
 
   function renderAll(){
   const items = allItems.filter(a => typeFilter === "all" || (typeFilter === "movie" ? isMovie(a) : !isMovie(a)));
-  document.getElementById("typeSeg").innerHTML = [["all", "All", allItems.length], ["movie", "Movies", allItems.filter(isMovie).length], ["show", "Shows", allItems.filter(a => !isMovie(a)).length]]
-    .map(([k, label, n]) => `<button type="button" data-t="${k}" aria-pressed="${k === typeFilter}">${label} ${n}</button>`).join("");
+  document.getElementById("typeSeg").innerHTML = [["all", "All"], ["movie", "Movies"], ["show", "Shows"]]
+    .map(([k, label]) => `<button type="button" data-t="${k}" aria-pressed="${k === typeFilter}">${label}</button>`).join("");
 
   /* coming up, soonest first (month-only and year-only dates sort to the end of their period) */
   const sortKey = a => {
@@ -268,7 +288,7 @@
   };
   out = items.filter(a => a.status === "out").sort((a, b) => relKey(b) - relKey(a));
   renderOut();
-  document.getElementById("outN").textContent = out.length || "";
+
 
   /* stalled */
   const stalled = items.filter(a => a.status === "stalled");
@@ -281,26 +301,30 @@
         <div class="r-meta">${esc(a.kind)} · ${esc(a.where || "")}${a.note ? "<br>" + esc(a.note) : ""}</div></div></div>`).join("")}</div></details>`;
   }
 
-  /* jump chips */
-  document.getElementById("jump").innerHTML = [
-    ["coming", coming.length, "coming up", "var(--accent)"],
-    ["works", works.length, "in the works", "var(--plum)"],
-    ["out", out.length, "out now", "var(--sage)"],
-  ].map(([id, n, label, c]) => `<a href="#${id}" style="--c:${c}"><b>${n}</b>${label}</a>`).join("");
+  nComing = coming.length; nWorks = works.length; renderJump();
 
   }
 
+  // after a filter change, show the start of the list it changed (only if it's off screen)
+  function bringIntoView(id){
+    const t = document.getElementById(id);
+    if(!t || !t.scrollIntoView) return;
+    const top = t.getBoundingClientRect().top;
+    if(top < 0 || top > innerHeight * 0.6) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   document.getElementById("outSeg").addEventListener("click", e => {
     const b = e.target.closest("button[data-f]"); if(!b) return;
     outFilter = b.dataset.f;
     try { localStorage.setItem("onscreen-out-filter", outFilter); } catch(e) {}
     renderOut();
+    bringIntoView("out");
   });
   document.getElementById("typeSeg").addEventListener("click", e => {
     const b = e.target.closest("button[data-t]"); if(!b) return;
     typeFilter = b.dataset.t;
     try { localStorage.setItem("onscreen-type-filter", typeFilter); } catch(e) {}
     renderAll();
+    bringIntoView("coming");
   });
   renderAll();
 
