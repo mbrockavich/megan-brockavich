@@ -347,5 +347,193 @@ const QUESTS = [
         {title:"The Dinner Party", also:["The Dinner Party: A Pick Your Poison Adventure"], tag:"short story"}
       ]}
     ]
+  },
+  {
+    id: "grishaverse",
+    kind: "series",
+    name: "The Grishaverse",
+    by: "Leigh Bardugo",
+    emoji: "☀️",
+    color: "#8a6a2f",
+    note: "Release order, which is the usual way in. Each duology builds on the trilogy before it.",
+    parts: [
+      { name: "Shadow and Bone", books: [
+        {title:"Shadow and Bone"},
+        {title:"Siege and Storm"},
+        {title:"Ruin and Rising"}
+      ]},
+      { name: "Six of Crows", books: [
+        {title:"Six of Crows"},
+        {title:"Crooked Kingdom"}
+      ]},
+      { name: "King of Scars", books: [
+        {title:"King of Scars"},
+        {title:"Rule of Wolves"}
+      ]},
+      { name: "Anytime after", books: [
+        {title:"The Language of Thorns", tag:"fairy tales", extra:true},
+        {title:"The Lives of Saints", tag:"companion", extra:true}
+      ]}
+    ]
+  },
+  {
+    id: "elfhame",
+    kind: "series",
+    name: "Elfhame",
+    by: "Holly Black",
+    emoji: "🍄",
+    color: "#4e6b3a",
+    note: "Every book set in the world of Faerie, in release order. The Cruel Prince is the usual way in, and the earlier books add backstory.",
+    parts: [
+      { name: "Modern Faerie Tales", books: [
+        {title:"Tithe"},
+        {title:"Valiant"},
+        {title:"Ironside"}
+      ]},
+      { name: "Standalone", books: [
+        {title:"The Darkest Part of the Forest"}
+      ]},
+      { name: "The Folk of the Air", books: [
+        {title:"The Cruel Prince"},
+        {title:"The Lost Sisters", tag:"novella", extra:true},
+        {title:"The Wicked King"},
+        {title:"The Queen of Nothing"},
+        {title:"How the King of Elfhame Learned to Hate Stories", tag:"companion", extra:true}
+      ]},
+      { name: "The Stolen Heir", books: [
+        {title:"The Stolen Heir"},
+        {title:"The Prisoner's Throne"}
+      ]}
+    ]
+  },
+  {
+    id: "camp-half-blood",
+    kind: "series",
+    name: "Camp Half-Blood",
+    by: "Rick Riordan",
+    emoji: "⚡",
+    color: "#2f6f8f",
+    note: "The Greek and Roman demigod books in release order. Written for younger readers.",
+    parts: [
+      { name: "Percy Jackson and the Olympians", books: [
+        {title:"The Lightning Thief"},
+        {title:"The Sea of Monsters"},
+        {title:"The Titan's Curse"},
+        {title:"The Battle of the Labyrinth"},
+        {title:"The Last Olympian"}
+      ]},
+      { name: "The Heroes of Olympus", books: [
+        {title:"The Lost Hero"},
+        {title:"The Son of Neptune"},
+        {title:"The Mark of Athena"},
+        {title:"The House of Hades"},
+        {title:"The Blood of Olympus"}
+      ]},
+      { name: "The Trials of Apollo", books: [
+        {title:"The Hidden Oracle"},
+        {title:"The Dark Prophecy"},
+        {title:"The Burning Maze"},
+        {title:"The Tyrant's Tomb"},
+        {title:"The Tower of Nero"}
+      ]},
+      { name: "Percy's senior year", books: [
+        {title:"The Chalice of the Gods"},
+        {title:"Wrath of the Triple Goddess"}
+      ]},
+      { name: "Nico di Angelo", books: [
+        {title:"The Sun and the Star"},
+        {title:"The Court of the Dead"}
+      ]},
+      { name: "Camp Half-Blood", books: [
+        {title:"The Wild Zone"}
+      ]}
+    ]
+  },
+  {
+    id: "shades-of-magic",
+    kind: "series",
+    name: "Shades of Magic",
+    by: "V.E. Schwab",
+    emoji: "🪄",
+    color: "#9b3434",
+    note: "Red, Grey and White London. The Threads of Power picks up seven years later.",
+    parts: [
+      { name: "Shades of Magic", books: [
+        {title:"A Darker Shade of Magic"},
+        {title:"A Gathering of Shadows"},
+        {title:"A Conjuring of Light"}
+      ]},
+      { name: "Threads of Power", books: [
+        {title:"The Fragile Threads of Power"},
+        {title:"Threads of Power book 2", comingSoon:true}
+      ]}
+    ]
+  },
+  {
+    id: "elderlings",
+    kind: "series",
+    name: "Realm of the Elderlings",
+    by: "Robin Hobb",
+    emoji: "🐉",
+    color: "#5a4a7a",
+    note: "Read in this order. Fitz narrates the Farseer books, and the Liveship and Rain Wild books fill in the wider world.",
+    parts: [
+      { name: "The Farseer Trilogy", books: [
+        {title:"Assassin's Apprentice"},
+        {title:"Royal Assassin"},
+        {title:"Assassin's Quest"}
+      ]},
+      { name: "The Liveship Traders", books: [
+        {title:"Ship of Magic"},
+        {title:"The Mad Ship"},
+        {title:"Ship of Destiny"}
+      ]},
+      { name: "The Tawny Man", books: [
+        {title:"Fool's Errand"},
+        {title:"The Golden Fool"},
+        {title:"Fool's Fate"}
+      ]},
+      { name: "The Rain Wild Chronicles", books: [
+        {title:"Dragon Keeper"},
+        {title:"Dragon Haven"},
+        {title:"City of Dragons"},
+        {title:"Blood of Dragons"}
+      ]},
+      { name: "Fitz and the Fool", books: [
+        {title:"Fool's Assassin"},
+        {title:"Fool's Quest"},
+        {title:"Assassin's Fate"}
+      ]}
+    ]
+  },
+  {
+    id: "middle-earth",
+    kind: "series",
+    name: "Middle-earth",
+    by: "J.R.R. Tolkien",
+    emoji: "💍",
+    color: "#6b5a2f",
+    note: "The Hobbit and The Lord of the Rings first, then the older ages of Middle-earth.",
+    parts: [
+      { name: "The Hobbit", books: [
+        {title:"The Hobbit"}
+      ]},
+      { name: "The Lord of the Rings", books: [
+        {title:"The Fellowship of the Ring"},
+        {title:"The Two Towers"},
+        {title:"The Return of the King"}
+      ]},
+      { name: "The Elder Days", books: [
+        {title:"The Silmarillion"},
+        {title:"Unfinished Tales"},
+        {title:"The Children of Húrin", also:["The Children of Hurin"]},
+        {title:"Beren and Lúthien", also:["Beren and Luthien"]},
+        {title:"The Fall of Gondolin"}
+      ]},
+      { name: "Anytime after", books: [
+        {title:"The Fall of Númenor", also:["The Fall of Numenor"], extra:true},
+        {title:"The Adventures of Tom Bombadil", extra:true}
+      ]}
+    ]
   }
 ];
