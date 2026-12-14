@@ -29,10 +29,6 @@
       icon: '<rect x="3.5" y="5.5" width="17" height="11.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="M10.5 9v5l4-2.5z"/>' },
     { href: '2026-reading-stats.html', label: 'Stats',
       icon: '<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>' },
-    { href: 'all-books.html?show=club', label: 'Book Club',
-      icon: '<path d="M6 9h10v5a5 5 0 0 1-10 0z"/><path d="M16 10.5h1.5a2 2 0 0 1 0 4H16"/><path d="M8.5 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/><path d="M5 21h12"/>' },
-    { href: 'library.html', label: 'Bookshelf',
-      icon: '<path d="M3.5 20.5h17"/><rect x="5" y="6" width="3.5" height="14.5" rx="0.8"/><rect x="9.5" y="4" width="3.5" height="16.5" rx="0.8"/><path d="M14.5 8.2l3-0.8 3.2 12.4-3 .8z"/>' },
   ];
   const MORE_ICON = '<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>';
 
@@ -155,7 +151,7 @@
         (here === tabPage && location.href.startsWith(base.href));
       const tq = new URLSearchParams(tabQuery || '');
       if (tq.get('show')) return samePage && params.get('show') === tq.get('show');
-      if (params.get('show') && tabPage === 'all-books.html') return false;   // Book Club owns ?show=club
+      if (params.get('show') && tabPage === 'all-books.html') return false;   // ?show=club is Book Club, not Books
       const tabView = tq.get('view') || '';
       return samePage && (tabView === view || (tab.also || []).includes(view));
     };
