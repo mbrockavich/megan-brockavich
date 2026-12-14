@@ -45,37 +45,21 @@
   .section-title{ font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--ink-faint); margin: 30px 2px 12px; display:flex; align-items:center; justify-content:space-between; gap: 10px; }
 
-  /* ---------- year log ---------- */
-  .year-card{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
-  .year-top{ display:flex; align-items:flex-end; justify-content:space-between; gap: 12px; flex-wrap: wrap; }
-  .year-big{ font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .year-big small{ font-size: 14px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0; margin-left: 6px; }
-  .year-sub{ font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
-  .year-pills{ display:flex; gap: 4px; padding: 3px; border-radius: 20px; background: var(--surface-alt); }
-  .year-pills button{ font: 500 12.5px 'Inter', sans-serif; border: 0; background: transparent; color: var(--ink-soft);
-    padding: 6px 12px; border-radius: 16px; cursor: pointer; }
-  .year-pills button[aria-pressed="true"]{ background: var(--ink); color: #fff; font-weight: 600; }
-  .months{ display:grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 18px; align-items: end; }
-  .month{ display:flex; flex-direction: column; align-items:center; gap: 3px; min-height: 64px; justify-content: flex-end; }
-  .month .dots{ display:flex; flex-direction: column-reverse; gap: 3px; align-items:center; }
-  .month .dot{ width: 12px; height: 12px; border-radius: 50%; }
-  .month .lbl{ font-size: 10.5px; color: var(--ink-faint); font-weight: 600; margin-top: 3px; }
-  .month.now .lbl{ color: var(--ink); }
-  .month.future .lbl{ opacity: 0.5; }
-  .legend{ display:flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 12px; color: var(--ink-soft); }
-  .legend span{ display:inline-flex; align-items:center; gap: 6px; }
-  .legend i{ width: 9px; height: 9px; border-radius: 50%; display:inline-block; }
-
-  /* ---------- up next ---------- */
-  .next-row{ display:flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; }
-  .next-row::-webkit-scrollbar{ display:none; }
-  .upnext{ flex: 0 0 200px; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 14px; border-top: 4px solid var(--c); cursor: pointer; text-align: left;
-    font: inherit; color: inherit; }
-  .upnext:focus-visible{ outline: 2px solid var(--c); outline-offset: 2px; }
-  .upnext .q{ font-size: 11px; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: 0.05em; }
-  .upnext .t{ font-size: 15px; font-weight: 700; margin-top: 6px; line-height: 1.25; }
-  .upnext .m{ font-size: 12px; color: var(--ink-soft); margin-top: 5px; }
+  /* ---------- main quest ---------- */
+  .main{ display:block; width:100%; text-align:left; font:inherit; color:#fff; cursor:pointer; border:0;
+    background: var(--c); border-radius: 16px; padding: 20px; position: relative; overflow: hidden; }
+  .main:focus-visible{ outline: 3px solid var(--ink); outline-offset: 3px; }
+  .main::after{ content: attr(data-emoji); position:absolute; right: -6px; bottom: -22px; font-size: 110px; opacity: 0.18; }
+  .main .lbl{ font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+  .main .nm{ font-size: 24px; font-weight: 700; line-height: 1.15; margin-top: 6px; }
+  .main .by{ font-size: 13px; opacity: 0.85; margin-top: 2px; }
+  .main .now{ margin-top: 16px; font-size: 12px; opacity: 0.85; }
+  .main .bk{ font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .main .mbar{ height: 8px; background: rgba(255,255,255,0.25); border-radius: 4px; margin-top: 16px; overflow:hidden; }
+  .main .mbar b{ display:block; height:100%; background:#fff; border-radius: 4px; }
+  .main .cnt{ font-size: 12.5px; margin-top: 7px; opacity: 0.9; }
+  .main-tag{ font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px;
+    border-radius: 10px; background: var(--c); color: #fff; }
 
   /* ---------- quest cards ---------- */
   .quest{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; }
@@ -144,20 +128,7 @@
     <p>Series and authors I'm reading in order, one checkpoint at a time.</p>
   </header>
 
-  <div class="section-title"><span id="yearTitle">Quest log</span><div class="year-pills" id="yearPills"></div></div>
-  <div class="year-card">
-    <div class="year-top">
-      <div>
-        <div class="year-big" id="yearBig">0</div>
-        <div class="year-sub" id="yearSub"></div>
-      </div>
-    </div>
-    <div class="months" id="months"></div>
-    <div class="legend" id="legend"></div>
-  </div>
-
-  <div class="section-title"><span>Up next</span></div>
-  <div class="next-row" id="nextRow"></div>
+  <div id="mainQuest"></div>
 
   <div class="section-title"><span>My quests</span></div>
   <div id="quests"></div>
@@ -224,60 +195,36 @@
     return { ...q, parts, total, done, next };
   });
 
-  /* ---------- year log ---------- */
   const thisYear = new Date().getFullYear();
-  const years = new Set([thisYear]);
-  quests.forEach(q => q.parts.forEach(p => p.books.forEach(b => { if(b.when && b.when.year) years.add(b.when.year); })));
-  const yearList = [...years].sort((a, b) => b - a).slice(0, 4);
-  let year = thisYear;
 
-  function renderYear(){
-    document.getElementById("yearPills").innerHTML = yearList.length < 2 ? "" : yearList.map(y =>
-      `<button type="button" aria-pressed="${y === year}" data-y="${y}">${y}</button>`).join("");
-    const byMonth = Array.from({length: 12}, () => []);
-    let count = 0, noMonth = 0;
-    quests.forEach(q => q.parts.forEach(p => p.books.forEach(b => {
-      if(!b.when || b.when.year !== year) return;
-      count++;
-      if(b.when.month != null && b.when.month >= 0) byMonth[b.when.month].push({c: q.color, t: b.title, q: q.name});
-      else noMonth++;
-    })));
-    document.getElementById("yearTitle").textContent = `${year} quest log`;
-    document.getElementById("yearBig").innerHTML = `${count}<small>quest book${count === 1 ? "" : "s"} read</small>`;
-    const now = new Date();
-    document.getElementById("yearSub").textContent = count
-      ? (year === thisYear ? "Every dot is a checkpoint cleared this year." : `Checkpoints cleared in ${year}.`) + (noMonth ? ` ${noMonth} more with no month logged.` : "")
-      : (year === thisYear ? "Nothing cleared yet this year. Your first dot is one book away." : `No quest books logged in ${year}.`);
-    document.getElementById("months").innerHTML = byMonth.map((list, i) => {
-      const cls = year === now.getFullYear() ? (i === now.getMonth() ? "now" : i > now.getMonth() ? "future" : "") : (year > now.getFullYear() ? "future" : "");
-      return `<div class="month ${cls}"><div class="dots">${list.map(d =>
-        `<span class="dot" style="background:${d.c}" title="${esc(d.t)} (${esc(d.q)})"></span>`).join("")}</div>
-        <div class="lbl">${MONTHS[i][0]}</div></div>`;
-    }).join("");
-    document.getElementById("legend").innerHTML = quests.map(q =>
-      `<span><i style="background:${q.color}"></i>${esc(q.name)}</span>`).join("");
+  /* ---------- main quest ----------
+     The one marked main:true in quests-data.js. If none is marked, the
+     unfinished quest with the most recent read. */
+  const lastRead = q => Math.max(0, ...q.parts.flatMap(p => p.books).filter(b => b.when)
+    .map(b => b.when.year * 12 + (b.when.month != null && b.when.month >= 0 ? b.when.month : 0)));
+  const main = quests.find(q => q.main) ||
+    quests.filter(q => q.done && q.done < q.total).sort((a, b) => lastRead(b) - lastRead(a))[0] || quests[0];
+  if(main){
+    const pct = main.total ? Math.round(100 * main.done / main.total) : 0;
+    const nowLine = main.next
+      ? `<div class="now">${main.done ? "Up next" : "Start with"} · book ${main.next.num}</div><div class="bk">${esc(main.next.title)}</div>`
+      : `<div class="bk">${main.total && main.done === main.total ? "Quest complete 👑" : "Waiting on the next release"}</div>`;
+    document.getElementById("mainQuest").innerHTML =
+      `<div class="section-title"><span>Main quest</span></div>
+      <button type="button" class="main" style="--c:${main.color}" data-emoji="${main.emoji}">
+        <div class="lbl">${main.emoji} ${main.kind === "author" ? "Author quest" : "Series quest"}</div>
+        <div class="nm">${esc(main.name)}</div><div class="by">${esc(main.by)}</div>
+        ${nowLine}
+        <div class="mbar"><b style="width:${pct}%"></b></div>
+        <div class="cnt">${main.done} of ${main.total} read</div>
+      </button>`;
+    document.querySelector("#mainQuest .main").addEventListener("click", () => {
+      const d = document.getElementById("q-" + main.id);
+      d.open = true;
+      const step = d.querySelector(".step.next") || d;
+      step.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
+    });
   }
-  document.getElementById("yearPills").addEventListener("click", e => {
-    const b = e.target.closest("button[data-y]");
-    if(b){ year = +b.dataset.y; renderYear(); }
-  });
-
-  /* ---------- up next ---------- */
-  document.getElementById("nextRow").innerHTML = quests.map(q => {
-    const left = q.total - q.done;
-    const body = q.next
-      ? `<div class="t">${esc(q.next.title)}</div><div class="m">Book ${q.next.num} · ${left} to go</div>`
-      : `<div class="t">${q.total && q.done === q.total ? "Quest complete 👑" : "Waiting on the next release"}</div><div class="m">${q.done} of ${q.total} read</div>`;
-    return `<button type="button" class="upnext" style="--c:${q.color}" data-open="${q.id}"><div class="q">${q.emoji} ${esc(q.name)}</div>${body}</button>`;
-  }).join("");
-  document.getElementById("nextRow").addEventListener("click", e => {
-    const b = e.target.closest("[data-open]");
-    if(!b) return;
-    const d = document.getElementById("q-" + b.dataset.open);
-    d.open = true;
-    const step = d.querySelector(".step.next") || d;
-    step.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
-  });
 
   /* ---------- quest cards ---------- */
   const C = 2 * Math.PI * 27;
@@ -322,7 +269,7 @@
           <div class="q-kind">${q.kind === "author" ? "Author quest" : "Series quest"} · ${milestone(q)}</div>
           <div class="q-name">${esc(q.name)}</div>
           <div class="q-by">${esc(q.by)}</div>
-          <div class="q-stats"><span class="pill c">${q.done} of ${q.total} read</span>${yearCount ? `<span class="pill">${yearCount} this year</span>` : ""}</div>
+          <div class="q-stats">${q === main ? `<span class="main-tag">Main quest</span>` : ""}<span class="pill c">${q.done} of ${q.total} read</span>${yearCount ? `<span class="pill">${yearCount} this year</span>` : ""}</div>
         </div>
         <div class="chev" aria-hidden="true">▶</div>
       </summary>
@@ -330,7 +277,6 @@
     </details>`;
   }).join("");
 
-  renderYear();
 })();
 </script>
 </body>

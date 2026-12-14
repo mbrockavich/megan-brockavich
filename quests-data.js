@@ -18,6 +18,8 @@
      color:  the card's accent color
      note:   optional, one or two lines shown under the name
      parts:  the reading order, in groups. Each group has a `name` and `books`.
+     main:   true on the one quest to feature at the top as the main quest.
+             If none is marked, the page features the quest read most recently.
 
    Each book:
      {title:"..."}                 a book in the path
@@ -30,6 +32,61 @@
    To add a quest, add an entry to QUESTS. Order of QUESTS = order on the page.
    ========================================================================= */
 const QUESTS = [
+  {
+    id: "finish-what-i-started",
+    kind: "series",
+    main: true,
+    name: "Finish What I Started",
+    by: "12 series already in progress",
+    emoji: "🏁",
+    color: "#2f6b5a",
+    note: "Every series I've started and still have books out for, shortest to finish first. Wrap these up before starting anything new. Series marked DNF are left out.",
+    parts: [
+      { name: "Caraval", books: [
+        {title:"Spectacular"}
+      ]},
+      { name: "Crowns of Nyaxia", books: [
+        {title:"The Lion & the Deathless Dark"}
+      ]},
+      { name: "Dungeon Crawler Carl", books: [
+        {title:"A Parade of Horribles"}
+      ]},
+      { name: "Ninth House", books: [
+        {title:"Dead Beat"}
+      ]},
+      { name: "Once Upon a Broken Heart", books: [
+        {title:"The Mirror of Infinite Endings"}
+      ]},
+      { name: "Spirits of Christmas", books: [
+        {title:"Noel & Joy"}
+      ]},
+      { name: "The Powerless Trilogy", books: [
+        {title:"Fearful"}
+      ]},
+      { name: "Zodiac Academy", books: [
+        {title:"On the Cursed Day of Christmas"}
+      ]},
+      { name: "The Ruinous Love Trilogy", books: [
+        {title:"Leather & Lark"},
+        {title:"Scythe & Sparrow"}
+      ]},
+      { name: "Arc of a Scythe", books: [
+        {title:"Thunderhead"},
+        {title:"The Toll"},
+        {title:"Gleanings"}
+      ]},
+      { name: "Assistant to the Villain", books: [
+        {title:"Apprentice to the Villain"},
+        {title:"Accomplice to the Villain"},
+        {title:"Adversary to the Villain"}
+      ]},
+      { name: "The Wicked Years", books: [
+        {title:"Elphie: A Wicked Childhood"},
+        {title:"Galinda: A Charmed Childhood"},
+        {title:"Out of Oz"}
+      ]}
+    ]
+  },
   {
     id: "blood-and-ash",
     kind: "series",
