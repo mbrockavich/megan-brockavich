@@ -111,6 +111,7 @@
     background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft); min-height: 34px; }
   .seg button[aria-pressed="true"]{ background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .seg button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg.type{ justify-content: center; margin: 10px 0 0; }
   .empty{ font-size: 13px; color: var(--ink-faint); padding: 4px 2px 8px; }
   .foot{ text-align:center; font-size: 12px; color: var(--ink-faint); margin: 22px 0 10px; line-height: 1.5; }
 </style>
@@ -126,6 +127,7 @@
   </header>
 
   <nav class="jump" id="jump" aria-label="Sections"></nav>
+  <div class="seg type" id="typeSeg" role="group" aria-label="Type"></div>
 
   <div class="section-title" id="coming"><span>Coming up</span><small id="comingN"></small></div>
   <div id="comingList"></div>
@@ -166,7 +168,7 @@
   const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
 
   /* ---------- build ---------- */
-  const items = ADAPTATIONS.map(a => {
+  const allItems = ADAPTATIONS.map(a => {
     const read = (a.books || []).map(t => lookup(t)).filter(Boolean);
     const it = { ...a, read };
     // a dated release flips to "out" by itself once its day arrives
@@ -209,6 +211,26 @@
     </div>`;
   }
 
+  /* type filter (All / Movies / Shows) for the whole page, and the watched filter for Out now */
+  let typeFilter = "all", outFilter = "all";
+  try { typeFilter = localStorage.getItem("onscreen-type-filter") || "all"; outFilter = localStorage.getItem("onscreen-out-filter") || "all"; } catch(e) {}
+  const isMovie = a => a.kind === "Movie";
+  let out = [];
+
+  function renderOut(){
+    const pick = out.filter(a => outFilter === "all" || (outFilter === "watched" ? a.watched : !a.watched));
+    document.getElementById("outList").innerHTML = pick.map(a => card(a)).join("") +
+      (pick.length ? "" : `<div class="empty">${outFilter === "watched" ? "Nothing marked watched yet." : "You've watched everything here."}</div>`);
+    const nW = out.filter(a => a.watched).length;
+    document.getElementById("outSeg").innerHTML = [["all", "All", out.length], ["unwatched", "To watch", out.length - nW], ["watched", "Watched", nW]]
+      .map(([k, label, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === outFilter}">${label} ${n}</button>`).join("");
+  }
+
+  function renderAll(){
+  const items = allItems.filter(a => typeFilter === "all" || (typeFilter === "movie" ? isMovie(a) : !isMovie(a)));
+  document.getElementById("typeSeg").innerHTML = [["all", "All", allItems.length], ["movie", "Movies", allItems.filter(isMovie).length], ["show", "Shows", allItems.filter(a => !isMovie(a)).length]]
+    .map(([k, label, n]) => `<button type="button" data-t="${k}" aria-pressed="${k === typeFilter}">${label} ${n}</button>`).join("");
+
   /* coming up, soonest first (month-only and year-only dates sort to the end of their period) */
   const sortKey = a => {
     const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(a.date || "");
@@ -244,28 +266,13 @@
     else { const mm = /^([A-Z][a-z]{2}) /.exec(a.when || ""); if(mm) m = MON.indexOf(mm[1]) + 1; }
     return (a.year || 0) * 100 + m;
   };
-  const out = items.filter(a => a.status === "out").sort((a, b) => relKey(b) - relKey(a));
-  let outFilter = "all";
-  try { outFilter = localStorage.getItem("onscreen-out-filter") || "all"; } catch(e) {}
-  function renderOut(){
-    const pick = out.filter(a => outFilter === "all" || (outFilter === "watched" ? a.watched : !a.watched));
-    document.getElementById("outList").innerHTML = pick.map(a => card(a)).join("") +
-      (pick.length ? "" : `<div class="empty">${outFilter === "watched" ? "Nothing marked watched yet." : "You've watched everything here."}</div>`);
-    const nW = out.filter(a => a.watched).length;
-    document.getElementById("outSeg").innerHTML = [["all", "All", out.length], ["unwatched", "To watch", out.length - nW], ["watched", "Watched", nW]]
-      .map(([k, label, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === outFilter}">${label} ${n}</button>`).join("");
-  }
-  document.getElementById("outSeg").addEventListener("click", e => {
-    const b = e.target.closest("button[data-f]"); if(!b) return;
-    outFilter = b.dataset.f;
-    try { localStorage.setItem("onscreen-out-filter", outFilter); } catch(e) {}
-    renderOut();
-  });
+  out = items.filter(a => a.status === "out").sort((a, b) => relKey(b) - relKey(a));
   renderOut();
   document.getElementById("outN").textContent = out.length || "";
 
   /* stalled */
   const stalled = items.filter(a => a.status === "stalled");
+  document.getElementById("stalledWrap").innerHTML = "";
   if(stalled.length){
     document.getElementById("stalledWrap").innerHTML = `<div class="section-title"><span>No news lately</span><small>${stalled.length}</small></div>
       <details class="more"><summary>Announced, then went quiet <span>${stalled.length}<span class="chev">▶</span></span></summary>
@@ -280,6 +287,22 @@
     ["works", works.length, "in the works", "var(--plum)"],
     ["out", out.length, "out now", "var(--sage)"],
   ].map(([id, n, label, c]) => `<a href="#${id}" style="--c:${c}"><b>${n}</b>${label}</a>`).join("");
+
+  }
+
+  document.getElementById("outSeg").addEventListener("click", e => {
+    const b = e.target.closest("button[data-f]"); if(!b) return;
+    outFilter = b.dataset.f;
+    try { localStorage.setItem("onscreen-out-filter", outFilter); } catch(e) {}
+    renderOut();
+  });
+  document.getElementById("typeSeg").addEventListener("click", e => {
+    const b = e.target.closest("button[data-t]"); if(!b) return;
+    typeFilter = b.dataset.t;
+    try { localStorage.setItem("onscreen-type-filter", typeFilter); } catch(e) {}
+    renderAll();
+  });
+  renderAll();
 
   /* footer: newest check date */
   const checked = ADAPTATIONS.map(a => a.checked).filter(Boolean).sort().pop();
