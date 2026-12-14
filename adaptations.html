@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>On Screen · Megan's Library</title>
+<link rel="manifest" href="app-icons/library.webmanifest">
+<link rel="apple-touch-icon" href="app-icons/library-180.png">
+<meta name="apple-mobile-web-app-title" content="Library">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ef">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --surface-alt: #f0eae0;
+    --border: #e4ddd2;
+    --border-strong: #d9d2c4;
+    --ink: #242018;
+    --ink-soft: #6b6455;
+    --ink-faint: #a39a89;
+    --accent: #b5502f;
+    --star: #c8963f;
+    --sage: #6f8f63;
+    --plum: #7a4b6e;
+    --slate: #5b6b7d;
+  }
+  *{ box-sizing:border-box; }
+  html{ overflow-x:clip; }
+  body{
+    margin:0; background: var(--bg); font-family:'Inter', sans-serif; color: var(--ink);
+    -webkit-tap-highlight-color: transparent; overflow-x: clip;
+  }
+  .page{ max-width: 860px; margin:0 auto; padding: calc(36px + env(safe-area-inset-top)) 20px 0; }
+  @media (max-width: 560px){ .page{ padding: calc(24px + env(safe-area-inset-top)) 14px 0; } }
+
+  header{ text-align:center; margin-bottom: 18px; }
+  header h1{ font-weight:700; letter-spacing:-0.01em; font-size: clamp(27px, 4.4vw, 40px); margin: 0 0 6px; }
+  header p{ font-size: 14px; color: var(--ink-soft); margin:0; }
+
+  .jump{ display:flex; gap: 8px; justify-content:center; flex-wrap: wrap; margin: 0 0 6px; }
+  .jump a{ text-decoration:none; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft); }
+  .jump a b{ color: var(--c, var(--accent)); margin-right: 3px; }
+
+  .section-title{ font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 30px 2px 12px; display:flex; align-items:center; justify-content:space-between; gap: 10px;
+    scroll-margin-top: calc(14px + env(safe-area-inset-top)); }
+  .section-title small{ font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+  /* ---------- cards ---------- */
+  .card{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    display:flex; gap: 14px; margin-bottom: 12px; position: relative; }
+  .cover{ flex: 0 0 58px; height: 88px; border-radius: 6px; background: var(--surface-alt); overflow: hidden;
+    display:flex; align-items:center; justify-content:center; font-size: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  .cover img{ width: 100%; height: 100%; object-fit: cover; }
+  .c-main{ flex: 1; min-width: 0; }
+  .c-top{ display:flex; align-items:center; flex-wrap: wrap; gap: 6px; }
+  .tag{ font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 7px;
+    background: var(--surface-alt); color: var(--ink-soft); }
+  .tag.s-coming{ background: var(--accent); color:#fff; }
+  .tag.s-filming{ background: var(--plum); color:#fff; }
+  .tag.s-developing{ background: color-mix(in srgb, var(--plum) 14%, transparent); color: var(--plum); }
+  .tag.s-out{ background: color-mix(in srgb, var(--sage) 16%, transparent); color: #4e6b44; }
+  .tag.s-new{ background: var(--sage); color: #fff; }
+  .tag.s-stalled{ background: var(--surface-alt); color: var(--ink-faint); }
+  .c-title{ font-size: 16.5px; font-weight: 700; line-height: 1.25; margin-top: 5px; }
+  .c-where{ font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+  .c-from{ font-size: 12px; color: var(--ink-faint); margin-top: 6px; line-height: 1.4; }
+  .c-from .stars{ color: var(--star); font-weight: 600; margin-left: 2px; }
+  .c-note{ font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; line-height: 1.45; }
+  .c-src{ font-size: 11px; margin-top: 6px; }
+  .c-src a{ color: var(--ink-faint); }
+
+  /* coming: date block on the right */
+  .date{ flex: 0 0 auto; text-align: center; min-width: 54px; align-self: flex-start;
+    border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); padding: 7px 6px 6px; }
+  .date .m{ font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .date .d{ font-size: 22px; font-weight: 700; line-height: 1.05; }
+  .date .y{ font-size: 10.5px; font-weight: 600; opacity: 0.8; }
+  .count{ font-size: 11.5px; font-weight: 700; color: var(--accent); margin-top: 6px; }
+
+  /* compact rows for older adaptations */
+  details.more{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow:hidden; }
+  details.more summary{ list-style:none; cursor:pointer; padding: 14px 16px; display:flex; justify-content: space-between; align-items:center;
+    font-size: 14px; font-weight: 600; }
+  details.more summary::-webkit-details-marker{ display:none; }
+  details.more summary span{ color: var(--ink-faint); font-size: 12.5px; font-weight: 500; }
+  details.more summary .chev{ transition: transform .2s; color: var(--ink-faint); margin-left: 8px; }
+  details.more[open] summary .chev{ transform: rotate(90deg); }
+  .rows{ border-top: 1px solid var(--border); }
+  .row{ display:flex; gap: 12px; align-items:center; padding: 10px 16px; border-top: 1px solid var(--border); }
+  .row:first-child{ border-top: 0; }
+  .row .mini{ flex: 0 0 34px; height: 51px; border-radius: 4px; background: var(--surface-alt); overflow:hidden; }
+  .row .mini img{ width:100%; height:100%; object-fit: cover; }
+  .row .r-main{ flex:1; min-width:0; }
+  .row .r-title{ font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .row .r-meta{ font-size: 11.5px; color: var(--ink-faint); margin-top: 1px; line-height: 1.4; }
+  .row .r-meta .stars{ color: var(--star); font-weight: 600; }
+
+  .empty{ font-size: 13px; color: var(--ink-faint); padding: 4px 2px 8px; }
+  .foot{ text-align:center; font-size: 12px; color: var(--ink-faint); margin: 22px 0 10px; line-height: 1.5; }
+</style>
+<script src="reading-data.js"></script>
+<script src="adaptations-data.js"></script>
+<script src="library-tabbar.js" data-theme="paper"></script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>On Screen</h1>
+    <p>Movies and shows made from books I've read.</p>
+  </header>
+
+  <nav class="jump" id="jump" aria-label="Sections"></nav>
+
+  <div class="section-title" id="coming"><span>Coming up</span><small id="comingN"></small></div>
+  <div id="comingList"></div>
+
+  <div class="section-title" id="works"><span>In the works</span><small id="worksN"></small></div>
+  <div id="worksList"></div>
+
+  <div class="section-title" id="out"><span>Out now</span><small id="outN"></small></div>
+  <div id="outList"></div>
+
+  <div id="stalledWrap"></div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+(function(){
+  /* ---------- match books to the library ---------- */
+  const norm = s => String(s || "").toLowerCase()
+    .replace(/[‘’']/g, "").replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/^the /, "");
+  const readIndex = new Map();
+  [...pastReads, ...books].forEach(b => {
+    const t = String(b.title || "");
+    readIndex.set(norm(t), b);
+    const i = t.indexOf(":");
+    if(i > 0 && !readIndex.has(norm(t.slice(0, i)))) readIndex.set(norm(t.slice(0, i)), b);
+  });
+  const lookup = title => readIndex.get(norm(title)) || null;
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const stars = r => r == null ? "" : `<span class="stars">${typeof formatRating === "function" ? formatRating(r) : r + " ★"}</span>`;
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const thisYear = today.getFullYear();
+  const parseDay = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+
+  /* ---------- build ---------- */
+  const items = ADAPTATIONS.map(a => {
+    const read = (a.books || []).map(t => lookup(t)).filter(Boolean);
+    const it = { ...a, read };
+    // a dated release flips to "out" by itself once its day arrives
+    const day = parseDay(a.date);
+    if(a.status === "coming" && day && day <= today){ it.status = "out"; it.year = day.getFullYear(); it.justOut = true; }
+    it.day = day;
+    return it;
+  }).filter(a => a.read.length);   // only books she has actually read
+
+  const fromLine = a => {
+    const names = a.read.slice(0, 3).map(b => esc(b.title.replace(/:.*$/, "")));
+    const more = a.read.length > 3 ? ` and ${a.read.length - 3} more` : "";
+    const r = a.read.length === 1 ? stars(a.read[0].rating) : "";
+    return `From ${names.join(", ")}${more} ${r}`;
+  };
+  const coverOf = a => {
+    const b = a.read.find(x => x.cover);
+    return b ? `<img src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">` : "📖";
+  };
+  const srcLink = a => a.src ? `<div class="c-src"><a href="${esc(a.src)}" target="_blank" rel="noopener">Source</a></div>` : "";
+  const TAGS = { coming:"Coming", filming:"Filming", developing:"In development", out:"Out now", stalled:"No news" };
+
+  function card(a, extraRight){
+    const isNew = a.status === "out" && (a.year || 0) >= thisYear - 1;
+    const tag = isNew ? `<span class="tag s-new">New</span>` : `<span class="tag s-${a.status}">${TAGS[a.status]}</span>`;
+    const when = a.status === "out" && a.when ? ` · ${esc(a.when)}` : (a.status !== "coming" && a.when ? ` · ${esc(a.when)}` : "");
+    return `<div class="card">
+      <div class="cover">${coverOf(a)}</div>
+      <div class="c-main">
+        <div class="c-top">${tag}<span class="tag">${esc(a.kind)}</span></div>
+        <div class="c-title">${esc(a.screen)}</div>
+        <div class="c-where">${esc(a.where || "")}${when}</div>
+        <div class="c-from">${fromLine(a)}</div>
+        ${a.note ? `<div class="c-note">${esc(a.note)}</div>` : ""}
+        ${extraRight && extraRight.count ? `<div class="count">${extraRight.count}</div>` : ""}
+        ${srcLink(a)}
+      </div>
+      ${extraRight && extraRight.date ? extraRight.date : ""}
+    </div>`;
+  }
+
+  /* coming up, soonest first (month-only and year-only dates sort to the end of their period) */
+  const sortKey = a => {
+    const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(a.date || "");
+    if(!m) return 9e15;
+    return new Date(+m[1], m[2] ? +m[2] - 1 : 11, m[3] ? +m[3] : 28).getTime();
+  };
+  const coming = items.filter(a => a.status === "coming").sort((a, b) => sortKey(a) - sortKey(b));
+  document.getElementById("comingList").innerHTML = coming.length ? coming.map(a => {
+    let date = "", count = "";
+    const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(a.date || "");
+    if(m){
+      date = `<div class="date">${m[2] ? `<div class="m">${MON[+m[2] - 1]}</div>` : ""}${m[3] ? `<div class="d">${+m[3]}</div>` : ""}<div class="${m[2] ? "y" : "d"}">${m[1]}</div></div>`;
+      if(a.day){
+        const days = Math.round((a.day - today) / 864e5);
+        count = days === 1 ? "Tomorrow" : days <= 60 ? `In ${days} days` : "";
+      }
+    }
+    return card(a, { date, count });
+  }).join("") : `<div class="empty">Nothing with a date right now.</div>`;
+  document.getElementById("comingN").textContent = coming.length || "";
+
+  /* in the works: filming first, then in development */
+  const works = items.filter(a => a.status === "filming" || a.status === "developing")
+    .sort((a, b) => (a.status === "filming" ? 0 : 1) - (b.status === "filming" ? 0 : 1));
+  document.getElementById("worksList").innerHTML = works.map(a => card(a)).join("") || `<div class="empty">Nothing in the works right now.</div>`;
+  document.getElementById("worksN").textContent = works.length || "";
+
+  /* out now: the last two years as cards, everything older in a fold-out list */
+  const out = items.filter(a => a.status === "out").sort((a, b) => (b.year || 0) - (a.year || 0) || (b.day || 0) - (a.day || 0));
+  const recent = out.filter(a => (a.year || 0) >= thisYear - 1);
+  const older = out.filter(a => (a.year || 0) < thisYear - 1);
+  const row = a => `<div class="row"><div class="mini">${a.read.find(x => x.cover) ? `<img src="${esc(a.read.find(x => x.cover).cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+    <div class="r-main"><div class="r-title">${esc(a.screen)}</div>
+    <div class="r-meta">${esc(a.kind)} · ${esc(a.when || a.year || "")}${a.where ? " · " + esc(a.where) : ""}<br>${fromLine(a)}</div></div></div>`;
+  document.getElementById("outList").innerHTML =
+    recent.map(a => card(a)).join("") +
+    (older.length ? `<details class="more"><summary>Already on screen <span>${older.length} older movies and shows<span class="chev">▶</span></span></summary>
+      <div class="rows">${older.map(row).join("")}</div></details>` : "");
+  document.getElementById("outN").textContent = out.length || "";
+
+  /* stalled */
+  const stalled = items.filter(a => a.status === "stalled");
+  if(stalled.length){
+    document.getElementById("stalledWrap").innerHTML = `<div class="section-title"><span>No news lately</span><small>${stalled.length}</small></div>
+      <details class="more"><summary>Announced, then went quiet <span>${stalled.length}<span class="chev">▶</span></span></summary>
+      <div class="rows">${stalled.map(a => `<div class="row"><div class="mini">${a.read.find(x => x.cover) ? `<img src="${esc(a.read.find(x => x.cover).cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+        <div class="r-main"><div class="r-title">${esc(a.screen)}</div>
+        <div class="r-meta">${esc(a.kind)} · ${esc(a.where || "")}${a.note ? "<br>" + esc(a.note) : ""}</div></div></div>`).join("")}</div></details>`;
+  }
+
+  /* jump chips */
+  document.getElementById("jump").innerHTML = [
+    ["coming", coming.length, "coming up", "var(--accent)"],
+    ["works", works.length, "in the works", "var(--plum)"],
+    ["out", out.length, "out now", "var(--sage)"],
+  ].map(([id, n, label, c]) => `<a href="#${id}" style="--c:${c}"><b>${n}</b>${label}</a>`).join("");
+
+  /* footer: newest check date */
+  const checked = ADAPTATIONS.map(a => a.checked).filter(Boolean).sort().pop();
+  if(checked){
+    const d = parseDay(checked);
+    document.getElementById("foot").innerHTML = `News last checked ${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}.<br>Books show up here only once they're logged as read.`;
+  }
+})();
+</script>
+</body>
+</html>

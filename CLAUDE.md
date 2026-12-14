@@ -18,3 +18,10 @@
   (a connected universe, an author's whole catalog, or a mix). A single series goes on the
   Series tab when she starts it, not here.
 - Bump `CACHE` in library-sw.js whenever a Library page or data file changes.
+
+## On Screen (adaptations.html)
+- Movies and TV shows made from books Megan has read. Data lives in `adaptations-data.js` (`ADAPTATIONS`); the field guide is at the top of that file.
+- Only entries whose `books` match a read book in `reading-data.js` show (loose title match, same as quests.html), so a book appears once it's logged as read.
+- A `coming` entry with a full date (YYYY-MM-DD) moves to "Out now" by itself once the date passes. Month-only or year-only dates do not.
+- When checking for news, update `status`, `date`/`when`, `checked`, and the "Last full check" line. Bump CACHE in library-sw.js after any change.
+- The bottom bar (library-tabbar.js) shows four tabs (Books, Series, Favorites, Owned) plus More, which opens a menu of every Library page. Add a new page to TABS there (bar: true only for the bottom bar) and to PAGES in library-sw.js.
