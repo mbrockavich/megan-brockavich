@@ -86,7 +86,7 @@
   .date .y{ font-size: 10.5px; font-weight: 600; opacity: 0.8; }
   .count{ font-size: 11.5px; font-weight: 700; color: var(--accent); margin-top: 6px; }
 
-  /* compact rows for older adaptations */
+  /* compact rows (the No news list) */
   details.more{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow:hidden; }
   details.more summary{ list-style:none; cursor:pointer; padding: 14px 16px; display:flex; justify-content: space-between; align-items:center;
     font-size: 14px; font-weight: 600; }
@@ -236,22 +236,20 @@
   document.getElementById("worksList").innerHTML = works.map(a => card(a)).join("") || `<div class="empty">Nothing in the works right now.</div>`;
   document.getElementById("worksN").textContent = works.length || "";
 
-  /* out now: the last two years as cards, everything older in a fold-out list */
-  const out = items.filter(a => a.status === "out").sort((a, b) => (b.year || 0) - (a.year || 0) || (b.day || 0) - (a.day || 0));
+  /* out now: every title as a card, newest release first, with an All / To watch / Watched filter */
+  // newest release first: year, then the month in `when` ("Nov 2026") or the date it came out
+  const relKey = a => {
+    let m = 0;
+    if(a.day) m = a.day.getMonth() + 1;
+    else { const mm = /^([A-Z][a-z]{2}) /.exec(a.when || ""); if(mm) m = MON.indexOf(mm[1]) + 1; }
+    return (a.year || 0) * 100 + m;
+  };
+  const out = items.filter(a => a.status === "out").sort((a, b) => relKey(b) - relKey(a));
   let outFilter = "all";
   try { outFilter = localStorage.getItem("onscreen-out-filter") || "all"; } catch(e) {}
-  const row = a => `<div class="row"><div class="mini">${a.read.find(x => x.cover) ? `<img src="${esc(a.read.find(x => x.cover).cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
-    <div class="r-main"><div class="r-title">${esc(a.screen)}${a.watched ? ` <span class="tag s-watched">✓ Watched</span>` : ""}</div>
-    <div class="r-meta">${esc(a.kind)} · ${esc(a.when || a.year || "")}${a.where ? " · " + esc(a.where) : ""}<br>${fromLine(a)}</div></div></div>`;
   function renderOut(){
     const pick = out.filter(a => outFilter === "all" || (outFilter === "watched" ? a.watched : !a.watched));
-    const recent = pick.filter(a => (a.year || 0) >= thisYear - 1);
-    const older = pick.filter(a => (a.year || 0) < thisYear - 1);
-    const openOlder = !!document.querySelector("#outList details.more[open]");
-    document.getElementById("outList").innerHTML =
-      recent.map(a => card(a)).join("") +
-      (older.length ? `<details class="more"${openOlder ? " open" : ""}><summary>Already on screen <span>${older.length} older movies and shows<span class="chev">▶</span></span></summary>
-        <div class="rows">${older.map(row).join("")}</div></details>` : "") +
+    document.getElementById("outList").innerHTML = pick.map(a => card(a)).join("") +
       (pick.length ? "" : `<div class="empty">${outFilter === "watched" ? "Nothing marked watched yet." : "You've watched everything here."}</div>`);
     const nW = out.filter(a => a.watched).length;
     document.getElementById("outSeg").innerHTML = [["all", "All", out.length], ["unwatched", "To watch", out.length - nW], ["watched", "Watched", nW]]
