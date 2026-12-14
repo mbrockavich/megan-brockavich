@@ -290,5 +290,62 @@ const QUESTS = [
         {title:"Faithful"}
       ]}
     ]
+  },
+  {
+    id: "freida-mcfadden",
+    kind: "author",
+    name: "Every Freida McFadden",
+    by: "Freida McFadden",
+    emoji: "🔪",
+    color: "#5b3a5e",
+    note: "Grouped like your Notion reading order page. Only the series need to go in order, so pick the standalones by vibe.",
+    parts: [
+      { name: "The Housemaid", books: [
+        {title:"The Housemaid"},
+        {title:"The Housemaid's Secret"},
+        {title:"The Housemaid Is Watching"},
+        {title:"The Housemaid's Wedding", tag:"novella"}
+      ]},
+      { name: "Dr. Jane McGill", books: [
+        {title:"The Devil Wears Scrubs"},
+        {title:"The Devil You Know"}
+      ]},
+      { name: "Prescription: Murder", books: [
+        {title:"Dead Med", also:["Suicide Med"]},
+        {title:"Brain Damage"}
+      ]},
+      { name: "Standalones", books: [
+        {title:"Baby City"},
+        {title:"The Surrogate Mother"},
+        {title:"The Ex"},
+        {title:"The Perfect Son"},
+        {title:"The Wife Upstairs"},
+        {title:"One by One"},
+        {title:"Want to Know a Secret?"},
+        {title:"The Locked Door"},
+        {title:"Do Not Disturb"},
+        {title:"Do You Remember?"},
+        {title:"The Inmate"},
+        {title:"Never Lie"},
+        {title:"Ward D"},
+        {title:"The Coworker"},
+        {title:"The Teacher"},
+        {title:"The Boyfriend"},
+        {title:"The Crash"},
+        {title:"The Tenant"},
+        {title:"The Intruder"},
+        {title:"Dear Debbie"},
+        {title:"The Divorce"},
+        {title:"The Witch"},
+        {title:"The Sleepwalker", comingSoon:"2027"}
+      ]},
+      { name: "Short stories and novellas", books: [
+        {title:"11 out of 10", tag:"short stories"},
+        {title:"The Gift", tag:"short story"},
+        {title:"The Widow's Husband's Secret Lie", tag:"novella"},
+        {title:"Death Row", tag:"short story"},
+        {title:"The Dinner Party", also:["The Dinner Party: A Pick Your Poison Adventure"], tag:"short story"}
+      ]}
+    ]
   }
 ];
