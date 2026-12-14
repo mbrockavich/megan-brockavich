@@ -2288,6 +2288,8 @@ R({ id: '41adf2ab99888188895bc392fb3b9bf2', name: 'Sourdough Discard Cheddar Jal
   cats: ['Breakfast', 'Sides'], source: 'AI-generated', time: '22 minutes',
   body: `Makes 8 scones. Prep time: 20 minutes. Bake time: about 22 minutes.
 
+<b>Updated Dec 2026:</b> The last batch didn't taste cheesy enough, so this version uses pickled jalapeños and cold chunks of extra-sharp cheddar instead of shredded cheese in the dough. The chunks melt into pockets of cheese instead of disappearing into the dough.
+
 ## Ingredients
 
 - 2 cups (250g) all-purpose flour
@@ -2298,30 +2300,32 @@ R({ id: '41adf2ab99888188895bc392fb3b9bf2', name: 'Sourdough Discard Cheddar Jal
 - 1/2 tsp garlic powder
 - 1/4 tsp black pepper
 - 6 tbsp (85g) cold butter
-- 1 1/4 cups (125g) shredded sharp cheddar, divided (1 cup for the dough, 1/4 cup for the tops)
-- 2 to 3 jalapeños, seeded and finely diced (about 1/3 cup), or 1/4 cup pickled jalapeños, patted very dry and chopped
+- 5 oz (140g) extra-sharp cheddar, cut into 1/4- to 1/2-inch cubes (about 1 cup), kept cold
+- 1/4 cup (25g) shredded extra-sharp cheddar for the tops
+- 1/3 cup (about 45g) pickled jalapeños, drained, patted very dry and chopped
 - 1/2 cup (120g) sourdough discard, cold from the fridge is fine
-- 1/4 cup (60ml) cold heavy cream or milk, plus a little extra for brushing
+- 3 to 4 tbsp (45 to 60ml) cold heavy cream or milk, plus a little extra for brushing
 - 1 egg
 - Flaky salt for the tops (optional)
 
 ## Steps
 
 1. Heat the oven to 400°F (200°C). Line a baking sheet with parchment.
-2. Whisk 2 cups (250g) flour, 1 tbsp sugar, 1 tbsp baking powder, 1/4 tsp baking soda, 3/4 tsp salt, 1/2 tsp garlic powder, and 1/4 tsp black pepper in a large bowl.
-3. Grate 6 tbsp (85g) cold butter into the flour (or cut it in) and toss with your fingers until it looks like coarse crumbs with some pea-sized bits.
-4. Toss in 1 cup of the cheddar and 2 to 3 diced fresh jalapeños (about 1/3 cup), or 1/4 cup chopped, well-dried pickled jalapeños, so they get coated in flour.
-5. In a small bowl, whisk 1/2 cup (120g) sourdough discard, 1/4 cup (60ml) cold heavy cream or milk, and 1 egg. Pour it into the flour mixture and stir just until it comes together. It will be shaggy and a bit sticky. If it's too dry to hold together, add cream 1 tsp at a time.
-6. Turn the dough onto a floured surface and pat it into a round about 1 inch thick and 7 inches across. Cut it into 8 wedges.
-7. Put the wedges on the pan, brush with a little extra cream or milk, and top with the remaining 1/4 cup cheddar and a pinch of flaky salt, if using. Chill for 10 to 15 minutes if you have time.
-8. Bake 20 to 25 minutes, until golden and the cheese on top is browned in spots. Cool for 10 minutes before eating.
+2. Drain 1/3 cup pickled jalapeños, spread them on paper towels and pat them very dry. Chop them roughly. Cube 5 oz (140g) extra-sharp cheddar and keep the cubes in the fridge until you need them.
+3. Whisk 2 cups (250g) flour, 1 tbsp sugar, 1 tbsp baking powder, 1/4 tsp baking soda, 3/4 tsp salt, 1/2 tsp garlic powder, and 1/4 tsp black pepper in a large bowl.
+4. Grate 6 tbsp (85g) cold butter into the flour (or cut it in) and toss with your fingers until it looks like coarse crumbs with some pea-sized bits.
+5. Toss in the cold cheddar cubes and the chopped pickled jalapeños so they get coated in flour.
+6. In a small bowl, whisk 1/2 cup (120g) sourdough discard, 3 tbsp cold heavy cream or milk, and 1 egg. Pour it into the flour mixture and stir just until it comes together. It will be shaggy and a bit sticky. The jalapeños add some moisture, so add the last 1 tbsp of cream only if it's too dry to hold together.
+7. Turn the dough onto a floured surface and pat it into a round about 1 inch thick and 7 inches across. Push any cheese cubes that poke out back into the dough. Cut it into 8 wedges.
+8. Put the wedges on the pan, brush with a little extra cream or milk, and top with the 1/4 cup shredded cheddar and a pinch of flaky salt, if using. Chill for 10 to 15 minutes if you have time.
+9. Bake 20 to 25 minutes, until golden and the cheese on top is browned in spots. Some cheese may melt out onto the pan; that's fine. Cool for 10 minutes before eating.
 
 ## Tips
 
 - Keep everything cold and don't overmix. That's what makes scones tender rather than tough.
-- Shred your own cheddar if you can. Pre-shredded has anti-caking starch and doesn't melt as nicely.
-- Heat level: seeding the jalapeños keeps it mild. Leave some seeds and ribs in for more kick, or swap one jalapeño for a few slices of pickled for tang.
-- Pickled jalapeños add moisture, so pat them really dry or the dough gets sticky.
+- Use a block of extra-sharp cheddar for the cubes. Milder cheddar loses its flavor once baked.
+- Heat level: pickled jalapeños are milder and tangier than fresh. For more kick, add a splash of the jalapeño brine to the cream or a pinch of cayenne to the flour.
+- Pat the pickled jalapeños really dry or the dough gets sticky.
 - Nice add-ins: 3 to 4 slices cooked crumbled bacon, a couple of sliced green onions, or 1/2 cup corn kernels.
 - Great alongside chili or soup, or split warm with butter or honey butter.
 - You can freeze the unbaked wedges and bake straight from frozen, adding 3 to 5 minutes.` });
