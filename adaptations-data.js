@@ -132,6 +132,9 @@ const ADAPTATIONS = [
   { screen:"The Hunger Games: Sunrise on the Reaping", watched:true, kind:"Movie", where:"Lionsgate, in theaters", status:"out", year:2026,
     when:"Nov 2026", books:["Sunrise on the Reaping"], note:"Opened at number one with $120 million.",
     src:"https://www.screendaily.com/news/sunrise-on-the-reaping-fires-up-hunger-games-franchise-on-120m-at-us-box-office/5222667.article", checked:"2026-12-14" },
+  { screen:"Ebenezer: A Christmas Carol", watched:true, kind:"Movie", where:"Paramount, in theaters", status:"out", year:2026, when:"Nov 2026",
+    books:["A Christmas Carol"], note:"Ti West directs, with Johnny Depp as Scrooge.",
+    src:"https://www.paramountplus.com/sneak-peak/ebenezer-everything-you-need-to-know/", checked:"2026-12-14" },
   { screen:"Verity", watched:true, kind:"Movie", where:"Amazon MGM", status:"out", year:2026,
     when:"Oct 2026", books:["Verity"], note:"Anne Hathaway and Dakota Johnson.",
     src:"https://www.the-numbers.com/movie/Verity-%282026%29", checked:"2026-12-14" },
@@ -215,6 +218,6 @@ const ADAPTATIONS = [
   { screen:"Charly", kind:"Movie", where:"Cinerama", status:"out", year:1968, when:"1968", books:["Flowers for Algernon"] },
   { screen:"To Kill a Mockingbird", kind:"Movie", where:"Universal", status:"out", year:1962, when:"1962", books:["To Kill a Mockingbird"] },
   { screen:"The Diary of Anne Frank", kind:"Movie", where:"20th Century", status:"out", year:1959, when:"1959", books:["The Diary of a Young Girl"] },
-  { screen:"A Christmas Carol", kind:"Movie", where:"Many versions", status:"out", year:1992, when:"The Muppet Christmas Carol (1992) and more", books:["A Christmas Carol"] },
+  { screen:"A Christmas Carol", watched:true, kind:"Movie", where:"Many versions", status:"out", year:1992, when:"The Muppet Christmas Carol (1992) and more", books:["A Christmas Carol"] },
   { screen:"Hamlet and Macbeth", kind:"Movie", where:"Many versions", status:"out", year:2021, when:"The Tragedy of Macbeth (2021) and more", books:["Hamlet","Macbeth"] },
 ];
