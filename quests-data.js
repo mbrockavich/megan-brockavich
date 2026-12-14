@@ -645,5 +645,41 @@ const QUESTS = [
         {title:"Cress Watercress", extra:true}
       ]}
     ]
+  },
+  {
+    id: "maasverse",
+    kind: "series",
+    name: "The Maasverse",
+    by: "Sarah J. Maas",
+    emoji: "🌙",
+    color: "#7a2f4f",
+    note: "Throne of Glass, ACOTAR and Crescent City, in release order. House of Flame and Shadow ties all three together.",
+    parts: [
+      { name: "Throne of Glass", books: [
+        {title:"The Assassin's Blade", tag:"prequel novellas"},
+        {title:"Throne of Glass"},
+        {title:"Crown of Midnight"},
+        {title:"Heir of Fire"},
+        {title:"Queen of Shadows"},
+        {title:"Empire of Storms"},
+        {title:"Tower of Dawn"},
+        {title:"Kingdom of Ash"}
+      ]},
+      { name: "A Court of Thorns and Roses", books: [
+        {title:"A Court of Thorns and Roses"},
+        {title:"A Court of Mist and Fury"},
+        {title:"A Court of Wings and Ruin"},
+        {title:"A Court of Frost and Starlight", tag:"novella"},
+        {title:"A Court of Silver Flames"},
+        {title:"A Court of Splintered Harmony"},
+        {title:"A Court of Forgotten Melody", comingSoon:"January 2027"}
+      ]},
+      { name: "Crescent City", books: [
+        {title:"House of Earth and Blood"},
+        {title:"House of Sky and Breath"},
+        {title:"House of Flame and Shadow"},
+        {title:"Crescent City book 4", comingSoon:true}
+      ]}
+    ]
   }
 ];
