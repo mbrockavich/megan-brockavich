@@ -9,3 +9,9 @@
 ## Recipes app (recipes/)
 - Bump `CACHE` in recipes/sw.js on every change. The installed home-screen app checks for a new
   service worker whenever it's opened and reloads itself when the version changes.
+
+## Reading Quests (quests.html, quests-data.js)
+- Series and authors Megan is reading in order. Add a quest by adding an entry to `QUESTS` in
+  quests-data.js (its top comment explains the fields). Books check off automatically from
+  reading-data.js, so never tick anything by hand.
+- Bump `CACHE` in library-sw.js whenever a Library page or data file changes.

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reading Quests · Megan's Library</title>
+<link rel="manifest" href="app-icons/library.webmanifest">
+<link rel="apple-touch-icon" href="app-icons/library-180.png">
+<meta name="apple-mobile-web-app-title" content="Library">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ef">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --surface-alt: #f0eae0;
+    --border: #e4ddd2;
+    --border-strong: #d9d2c4;
+    --ink: #242018;
+    --ink-soft: #6b6455;
+    --ink-faint: #a39a89;
+    --accent: #b5502f;
+    --star: #c8963f;
+    --sage: #6f8f63;
+  }
+  *{ box-sizing:border-box; }
+  html{ overflow-x:clip; }
+  body{
+    margin:0; background: var(--bg); font-family:'Inter', sans-serif; color: var(--ink);
+    -webkit-tap-highlight-color: transparent; overflow-x: clip;
+  }
+  .page{ max-width: 860px; margin:0 auto; padding: calc(36px + env(safe-area-inset-top)) 20px 0; }
+  @media (max-width: 560px){ .page{ padding: calc(24px + env(safe-area-inset-top)) 14px 0; } }
+
+  header{ text-align:center; margin-bottom: 26px; }
+  header h1{ font-weight:700; letter-spacing:-0.01em; font-size: clamp(27px, 4.4vw, 40px); margin: 0 0 6px; }
+  header p{ font-size: 14px; color: var(--ink-soft); margin:0; }
+
+  .section-title{ font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 30px 2px 12px; display:flex; align-items:center; justify-content:space-between; gap: 10px; }
+
+  /* ---------- year log ---------- */
+  .year-card{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+  .year-top{ display:flex; align-items:flex-end; justify-content:space-between; gap: 12px; flex-wrap: wrap; }
+  .year-big{ font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .year-big small{ font-size: 14px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0; margin-left: 6px; }
+  .year-sub{ font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+  .year-pills{ display:flex; gap: 4px; padding: 3px; border-radius: 20px; background: var(--surface-alt); }
+  .year-pills button{ font: 500 12.5px 'Inter', sans-serif; border: 0; background: transparent; color: var(--ink-soft);
+    padding: 6px 12px; border-radius: 16px; cursor: pointer; }
+  .year-pills button[aria-pressed="true"]{ background: var(--ink); color: #fff; font-weight: 600; }
+  .months{ display:grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 18px; align-items: end; }
+  .month{ display:flex; flex-direction: column; align-items:center; gap: 3px; min-height: 64px; justify-content: flex-end; }
+  .month .dots{ display:flex; flex-direction: column-reverse; gap: 3px; align-items:center; }
+  .month .dot{ width: 12px; height: 12px; border-radius: 50%; }
+  .month .lbl{ font-size: 10.5px; color: var(--ink-faint); font-weight: 600; margin-top: 3px; }
+  .month.now .lbl{ color: var(--ink); }
+  .month.future .lbl{ opacity: 0.5; }
+  .legend{ display:flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 12px; color: var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap: 6px; }
+  .legend i{ width: 9px; height: 9px; border-radius: 50%; display:inline-block; }
+
+  /* ---------- up next ---------- */
+  .next-row{ display:flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; }
+  .next-row::-webkit-scrollbar{ display:none; }
+  .upnext{ flex: 0 0 200px; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; border-top: 4px solid var(--c); cursor: pointer; text-align: left;
+    font: inherit; color: inherit; }
+  .upnext:focus-visible{ outline: 2px solid var(--c); outline-offset: 2px; }
+  .upnext .q{ font-size: 11px; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: 0.05em; }
+  .upnext .t{ font-size: 15px; font-weight: 700; margin-top: 6px; line-height: 1.25; }
+  .upnext .m{ font-size: 12px; color: var(--ink-soft); margin-top: 5px; }
+
+  /* ---------- quest cards ---------- */
+  .quest{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; }
+  .quest summary{ list-style: none; cursor: pointer; padding: 16px 16px 14px; display:flex; gap: 14px; align-items: center; }
+  .quest summary::-webkit-details-marker{ display:none; }
+  .quest summary:focus-visible{ outline: 2px solid var(--c); outline-offset: -2px; border-radius: 14px; }
+  .ring{ flex: 0 0 64px; height: 64px; position: relative; }
+  .ring svg{ width: 64px; height: 64px; transform: rotate(-90deg); }
+  .ring .emo{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size: 24px; }
+  .q-main{ flex: 1; min-width: 0; }
+  .q-kind{ font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
+  .q-name{ font-size: 18px; font-weight: 700; margin-top: 2px; line-height: 1.2; }
+  .q-by{ font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+  .q-stats{ display:flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill{ font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 12px; background: var(--surface-alt); color: var(--ink-soft); }
+  .pill.c{ background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
+  .chev{ flex: 0 0 auto; color: var(--ink-faint); transition: transform .2s; font-size: 14px; }
+  .quest[open] .chev{ transform: rotate(90deg); }
+  .bar{ height: 6px; background: var(--surface-alt); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .bar b{ display:block; height: 100%; background: var(--c); border-radius: 3px; }
+
+  .q-body{ padding: 0 16px 16px; border-top: 1px solid var(--border); }
+  .q-note{ font-size: 12.5px; font-style: italic; color: var(--ink-soft); line-height: 1.5; margin: 12px 0 4px; }
+  .part-name{ font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint);
+    margin: 18px 0 6px; display:flex; justify-content: space-between; }
+  .path{ list-style: none; margin: 0; padding: 0; position: relative; }
+  .path::before{ content:""; position:absolute; left: 15px; top: 14px; bottom: 14px; width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--border-strong) 0 4px, transparent 4px 8px); }
+  .step{ display:flex; align-items:center; gap: 12px; padding: 6px 0; position: relative; }
+  .node{ flex: 0 0 32px; height: 32px; border-radius: 50%; display:flex; align-items:center; justify-content:center;
+    font-size: 12px; font-weight: 700; background: var(--surface); border: 2px solid var(--border-strong); color: var(--ink-faint);
+    position: relative; z-index: 1; overflow: hidden; }
+  .node img{ width: 100%; height: 100%; object-fit: cover; }
+  .step.read .node{ border-color: var(--c); }
+  .step.read .node .tick{ position:absolute; right: -1px; bottom: -1px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--c); color: #fff; font-size: 9px; display:flex; align-items:center; justify-content:center; }
+  .step.next .node{ border-color: var(--c); color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent);
+    animation: glow 2.4s ease-in-out infinite; }
+  @keyframes glow{ 50%{ box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 8%, transparent); } }
+  .step.extra .node{ width: 22px; height: 22px; flex-basis: 22px; margin: 0 5px; font-size: 10px; border-style: dashed; }
+  .step.soon .node{ border-style: dotted; }
+  .s-main{ min-width: 0; }
+  .s-title{ font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .step.extra .s-title, .step.soon .s-title{ color: var(--ink-soft); font-weight: 500; }
+  .s-meta{ font-size: 11.5px; color: var(--ink-faint); margin-top: 1px; display:flex; flex-wrap: wrap; gap: 4px 8px; align-items:center; }
+  .s-meta .stars{ color: var(--star); font-weight: 600; }
+  .tag{ font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 6px;
+    background: var(--surface-alt); color: var(--ink-soft); }
+  .tag.next{ background: var(--c); color: #fff; }
+
+  .add{ border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 18px; text-align: center; color: var(--ink-soft);
+    font-size: 13.5px; line-height: 1.5; }
+  .add b{ display:block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .foot{ text-align:center; font-size: 12px; color: var(--ink-faint); margin: 22px 0 10px; line-height: 1.5; }
+
+  @media (prefers-reduced-motion: reduce){ .step.next .node{ animation: none; } }
+</style>
+<script src="reading-data.js"></script>
+<script src="quests-data.js"></script>
+<script src="library-tabbar.js" data-theme="paper"></script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Reading Quests</h1>
+    <p>Series and authors I'm reading in order, one checkpoint at a time.</p>
+  </header>
+
+  <div class="section-title"><span id="yearTitle">Quest log</span><div class="year-pills" id="yearPills"></div></div>
+  <div class="year-card">
+    <div class="year-top">
+      <div>
+        <div class="year-big" id="yearBig">0</div>
+        <div class="year-sub" id="yearSub"></div>
+      </div>
+    </div>
+    <div class="months" id="months"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="section-title"><span>Up next</span></div>
+  <div class="next-row" id="nextRow"></div>
+
+  <div class="section-title"><span>My quests</span></div>
+  <div id="quests"></div>
+  <div class="add">
+    <b>＋ Start another quest</b>
+    Ask Claude to add a series or an author, and it shows up here in reading order.
+  </div>
+  <p class="foot">Books check off on their own when they're logged in the library.</p>
+</div>
+
+<script>
+(function(){
+  /* ---------- matching read books ---------- */
+  const norm = s => String(s || "").toLowerCase()
+    .replace(/[‘’']/g, "").replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/^the /, "");
+  const keysFor = title => {
+    const t = String(title || "");
+    const ks = new Set([norm(t)]);
+    const i = t.indexOf(":");
+    if(i > 0){ ks.add(norm(t.slice(0, i))); ks.add(norm(t.slice(i + 1))); }
+    ks.delete("");
+    return ks;
+  };
+  const readIndex = new Map();
+  // this year's books win over older reads (same rule as findRead)
+  [...pastReads, ...books].forEach(b => keysFor(b.title).forEach(k => readIndex.set(k, b)));
+  const lookup = qb => {
+    for(const t of [qb.title, ...(qb.also || [])]){
+      const hit = readIndex.get(norm(t));
+      if(hit) return hit;
+    }
+    return null;
+  };
+
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function whenRead(b){
+    if(b.dateFinished){
+      const [y, m] = b.dateFinished.split("-").map(Number);
+      return {year: y, month: m - 1};
+    }
+    if(b.readDate){
+      const m = String(b.readDate).match(/^(?:([A-Za-z]+)\s+)?(\d{4})$/);
+      if(m) return {year: +m[2], month: m[1] ? MONTHS.findIndex(x => x.toLowerCase().startsWith(m[1].toLowerCase().slice(0,3))) : null};
+    }
+    return null;
+  }
+  const whenText = w => !w ? "Read" : (w.month != null && w.month >= 0 ? `Read ${MONTHS[w.month].slice(0,3)} ${w.year}` : `Read ${w.year}`);
+  const stars = r => r == null ? "" : `<span class="stars">${typeof formatRating === "function" ? formatRating(r) : r + " ★"}</span>`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  /* ---------- build quest state ---------- */
+  const quests = QUESTS.map(q => {
+    let n = 0, total = 0, done = 0, next = null;
+    const parts = q.parts.map(p => ({ name: p.name, books: p.books.map(b => {
+      const read = lookup(b);
+      const counts = !b.extra && !(b.comingSoon && !read);
+      const item = { ...b, read, when: read ? whenRead(read) : null, num: b.extra ? null : ++n };
+      if(counts){ total++; if(read) done++; }
+      if(!read && !next && !b.extra && !b.comingSoon) next = item;
+      return item;
+    })}));
+    if(next) next.isNext = true;
+    return { ...q, parts, total, done, next };
+  });
+
+  /* ---------- year log ---------- */
+  const thisYear = new Date().getFullYear();
+  const years = new Set([thisYear]);
+  quests.forEach(q => q.parts.forEach(p => p.books.forEach(b => { if(b.when && b.when.year) years.add(b.when.year); })));
+  const yearList = [...years].sort((a, b) => b - a).slice(0, 4);
+  let year = thisYear;
+
+  function renderYear(){
+    document.getElementById("yearPills").innerHTML = yearList.length < 2 ? "" : yearList.map(y =>
+      `<button type="button" aria-pressed="${y === year}" data-y="${y}">${y}</button>`).join("");
+    const byMonth = Array.from({length: 12}, () => []);
+    let count = 0, noMonth = 0;
+    quests.forEach(q => q.parts.forEach(p => p.books.forEach(b => {
+      if(!b.when || b.when.year !== year) return;
+      count++;
+      if(b.when.month != null && b.when.month >= 0) byMonth[b.when.month].push({c: q.color, t: b.title, q: q.name});
+      else noMonth++;
+    })));
+    document.getElementById("yearTitle").textContent = `${year} quest log`;
+    document.getElementById("yearBig").innerHTML = `${count}<small>quest book${count === 1 ? "" : "s"} read</small>`;
+    const now = new Date();
+    document.getElementById("yearSub").textContent = count
+      ? (year === thisYear ? "Every dot is a checkpoint cleared this year." : `Checkpoints cleared in ${year}.`) + (noMonth ? ` ${noMonth} more with no month logged.` : "")
+      : (year === thisYear ? "Nothing cleared yet this year. Your first dot is one book away." : `No quest books logged in ${year}.`);
+    document.getElementById("months").innerHTML = byMonth.map((list, i) => {
+      const cls = year === now.getFullYear() ? (i === now.getMonth() ? "now" : i > now.getMonth() ? "future" : "") : (year > now.getFullYear() ? "future" : "");
+      return `<div class="month ${cls}"><div class="dots">${list.map(d =>
+        `<span class="dot" style="background:${d.c}" title="${esc(d.t)} (${esc(d.q)})"></span>`).join("")}</div>
+        <div class="lbl">${MONTHS[i][0]}</div></div>`;
+    }).join("");
+    document.getElementById("legend").innerHTML = quests.map(q =>
+      `<span><i style="background:${q.color}"></i>${esc(q.name)}</span>`).join("");
+  }
+  document.getElementById("yearPills").addEventListener("click", e => {
+    const b = e.target.closest("button[data-y]");
+    if(b){ year = +b.dataset.y; renderYear(); }
+  });
+
+  /* ---------- up next ---------- */
+  document.getElementById("nextRow").innerHTML = quests.map(q => {
+    const left = q.total - q.done;
+    const body = q.next
+      ? `<div class="t">${esc(q.next.title)}</div><div class="m">Book ${q.next.num} · ${left} to go</div>`
+      : `<div class="t">${q.total && q.done === q.total ? "Quest complete 👑" : "Waiting on the next release"}</div><div class="m">${q.done} of ${q.total} read</div>`;
+    return `<button type="button" class="upnext" style="--c:${q.color}" data-open="${q.id}"><div class="q">${q.emoji} ${esc(q.name)}</div>${body}</button>`;
+  }).join("");
+  document.getElementById("nextRow").addEventListener("click", e => {
+    const b = e.target.closest("[data-open]");
+    if(!b) return;
+    const d = document.getElementById("q-" + b.dataset.open);
+    d.open = true;
+    const step = d.querySelector(".step.next") || d;
+    step.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
+  });
+
+  /* ---------- quest cards ---------- */
+  const C = 2 * Math.PI * 27;
+  function milestone(q){
+    if(!q.total) return "Coming soon";
+    const pct = q.done / q.total;
+    if(pct === 1) return "Quest complete 👑";
+    if(pct >= 0.75) return "Final stretch";
+    if(pct >= 0.5) return "Past halfway";
+    if(q.done) return "Quest underway";
+    return "Not started yet";
+  }
+  document.getElementById("quests").innerHTML = quests.map(q => {
+    const pct = q.total ? q.done / q.total : 0;
+    const yearCount = q.parts.reduce((n, p) => n + p.books.filter(b => b.when && b.when.year === thisYear).length, 0);
+    const steps = q.parts.map(p => {
+      const pTotal = p.books.filter(b => !b.extra && !(b.comingSoon && !b.read)).length;
+      const pDone = p.books.filter(b => !b.extra && b.read).length;
+      return `${q.parts.length > 1 || p.name !== "Reading order" ? `<div class="part-name"><span>${esc(p.name)}</span><span>${pDone}/${pTotal}</span></div>` : `<div style="height:12px"></div>`}
+      <ol class="path">${p.books.map(b => {
+        const cls = ["step", b.read ? "read" : "", b.isNext ? "next" : "", b.extra ? "extra" : "", b.comingSoon && !b.read ? "soon" : ""].join(" ");
+        const node = b.read && b.read.cover
+          ? `<img src="${esc(b.read.cover)}" alt="" loading="lazy" onerror="this.remove()"><span class="tick">✓</span>`
+          : b.read ? `✓` : (b.extra ? "+" : b.num);
+        const meta = [];
+        if(b.isNext) meta.push(`<span class="tag next">Up next</span>`);
+        if(b.read) meta.push(whenText(b.when), stars(b.read.rating));
+        if(b.comingSoon && !b.read) meta.push(`<span class="tag">Coming ${b.comingSoon === true ? "soon" : esc(b.comingSoon)}</span>`);
+        if(b.extra) meta.push(`<span class="tag">Optional</span>`);
+        if(b.tag) meta.push(esc(b.tag));
+        return `<li class="${cls}"><div class="node">${node}</div><div class="s-main">
+          <div class="s-title">${esc(b.title)}</div>${meta.filter(Boolean).length ? `<div class="s-meta">${meta.filter(Boolean).join("")}</div>` : ""}</div></li>`;
+      }).join("")}</ol>`;
+    }).join("");
+    return `<details class="quest" id="q-${q.id}" style="--c:${q.color}">
+      <summary>
+        <div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="27" fill="none" stroke="var(--surface-alt)" stroke-width="6"/>
+          <circle cx="32" cy="32" r="27" fill="none" stroke="${q.color}" stroke-width="6" stroke-linecap="round"
+            stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg><div class="emo">${q.emoji}</div></div>
+        <div class="q-main">
+          <div class="q-kind">${q.kind === "author" ? "Author quest" : "Series quest"} · ${milestone(q)}</div>
+          <div class="q-name">${esc(q.name)}</div>
+          <div class="q-by">${esc(q.by)}</div>
+          <div class="q-stats"><span class="pill c">${q.done} of ${q.total} read</span>${yearCount ? `<span class="pill">${yearCount} this year</span>` : ""}</div>
+        </div>
+        <div class="chev" aria-hidden="true">▶</div>
+      </summary>
+      <div class="q-body">${q.note ? `<div class="q-note">${esc(q.note)}</div>` : ""}${steps}</div>
+    </details>`;
+  }).join("");
+
+  renderYear();
+})();
+</script>
+</body>
+</html>

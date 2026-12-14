@@ -5,10 +5,10 @@
    Covers: once loaded, kept and shown straight from the phone.
    Everything else on the site (the moon page, Afford It, Page Pacer, Work Countdown)
    is left alone. */
-const CACHE = 'library-v3';
+const CACHE = 'library-v4';
 const PAGES = [
-  'all-books.html', '2026-reading-stats.html', 'library.html', 'series-tracker.html', 'book-club.html',
-  'library-tabbar.js', 'reading-data.js', 'owned-books-data.js', 'book-club-data.js',
+  'all-books.html', '2026-reading-stats.html', 'library.html', 'series-tracker.html', 'book-club.html', 'quests.html',
+  'library-tabbar.js', 'reading-data.js', 'owned-books-data.js', 'book-club-data.js', 'quests-data.js',
   'app-icons/library.webmanifest', 'app-icons/library-180.png', 'app-icons/library-192.png'
 ];
 const WAIT_MS = 2000;

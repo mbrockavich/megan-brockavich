@@ -1,0 +1,237 @@
+/* =========================================================================
+   Reading Quests: series and authors Megan is working through in order.
+   Used by quests.html (the Quests tab). Loads after reading-data.js.
+
+   Nothing here is ticked off by hand. A book counts as read when the same
+   title is logged in `books` or `pastReads` in reading-data.js, so finishing
+   a book the usual way checks it off here too. Titles are matched loosely
+   (case, punctuation, a leading "The", and anything after a colon don't
+   matter), so "Mistborn: The Final Empire" matches "The Final Empire".
+   If a logged title still doesn't match, add it to the book's `also` list.
+
+   Each quest:
+     id:     short unique key (letters and dashes)
+     kind:   "series" or "author"
+     name:   what the card is called
+     by:     author line shown under the name
+     emoji:  one emoji for the card
+     color:  the card's accent color
+     note:   optional, one or two lines shown under the name
+     parts:  the reading order, in groups. Each group has a `name` and `books`.
+
+   Each book:
+     {title:"..."}                 a book in the path
+     also:["..."]                  other titles it might be logged under
+     extra:true                    optional side read: shown, but doesn't
+                                   count toward the quest's progress
+     comingSoon:true or "2027"     not out yet (doesn't count until it is)
+     tag:"..."                     a short label like "novella"
+
+   To add a quest, add an entry to QUESTS. Order of QUESTS = order on the page.
+   ========================================================================= */
+const QUESTS = [
+  {
+    id: "blood-and-ash",
+    kind: "series",
+    name: "Blood and Ash / Flesh and Fire",
+    by: "Jennifer L. Armentrout",
+    emoji: "🥀",
+    color: "#9b2d3c",
+    note: "The two series alternate, so this is the combined order.",
+    parts: [
+      { name: "Reading order", books: [
+        {title:"From Blood and Ash"},
+        {title:"A Kingdom of Flesh and Fire"},
+        {title:"The Crown of Gilded Bones"},
+        {title:"A Shadow in the Ember"},
+        {title:"The War of Two Queens"},
+        {title:"A Light in the Flame"},
+        {title:"A Soul of Ash and Blood"},
+        {title:"A Fire in the Flesh"},
+        {title:"Visions of Flesh and Blood", tag:"companion", extra:true},
+        {title:"Born of Blood and Ash"},
+        {title:"The Primal of Blood and Bone"},
+        {title:"A Crown of Ruin", tag:"novella"}
+      ]}
+    ]
+  },
+  {
+    id: "shadowhunters",
+    kind: "series",
+    name: "The Shadowhunter Chronicles",
+    by: "Cassandra Clare",
+    emoji: "🗡️",
+    color: "#3e5a7a",
+    note: "Series order. The short story collections and Magnus Bane books are optional extras.",
+    parts: [
+      { name: "The Mortal Instruments", books: [
+        {title:"City of Bones"},
+        {title:"City of Ashes"},
+        {title:"City of Glass"},
+        {title:"City of Fallen Angels"},
+        {title:"City of Lost Souls"},
+        {title:"City of Heavenly Fire"}
+      ]},
+      { name: "The Infernal Devices", books: [
+        {title:"Clockwork Angel"},
+        {title:"Clockwork Prince"},
+        {title:"Clockwork Princess"}
+      ]},
+      { name: "The Dark Artifices", books: [
+        {title:"Lady Midnight"},
+        {title:"Lord of Shadows"},
+        {title:"Queen of Air and Darkness"}
+      ]},
+      { name: "The Last Hours", books: [
+        {title:"Chain of Gold"},
+        {title:"Chain of Iron"},
+        {title:"Chain of Thorns"}
+      ]},
+      { name: "The Wicked Powers", books: [
+        {title:"The Last King of Faerie"},
+        {title:"The Last Prince of Hell", comingSoon:"2027"},
+        {title:"The Last Shadowhunter", comingSoon:true}
+      ]}
+    ]
+  },
+  {
+    id: "cosmere",
+    kind: "series",
+    name: "The Cosmere",
+    by: "Brandon Sanderson",
+    emoji: "🌌",
+    color: "#4f6f8f",
+    note: "Mistborn first, then Stormlight with Warbreaker before Words of Radiance. The rest can go anywhere after that.",
+    parts: [
+      { name: "Mistborn", books: [
+        {title:"The Final Empire", also:["Mistborn"]},
+        {title:"The Well of Ascension"},
+        {title:"The Hero of Ages"}
+      ]},
+      { name: "The Stormlight Archive", books: [
+        {title:"The Way of Kings"},
+        {title:"Warbreaker", tag:"read before Words of Radiance"},
+        {title:"Words of Radiance"},
+        {title:"Edgedancer", tag:"novella", extra:true},
+        {title:"Oathbringer"},
+        {title:"Dawnshard", tag:"novella", extra:true},
+        {title:"Rhythm of War"},
+        {title:"Wind and Truth"}
+      ]},
+      { name: "Wax and Wayne", books: [
+        {title:"The Alloy of Law"},
+        {title:"Shadows of Self"},
+        {title:"The Bands of Mourning"},
+        {title:"The Lost Metal"}
+      ]},
+      { name: "Anytime after", books: [
+        {title:"Tress of the Emerald Sea"},
+        {title:"Yumi and the Nightmare Painter"},
+        {title:"Elantris"},
+        {title:"The Sunlit Man"},
+        {title:"Isles of the Emberdark"},
+        {title:"Arcanum Unbounded", tag:"short stories", extra:true}
+      ]}
+    ]
+  },
+  {
+    id: "stephen-king",
+    kind: "author",
+    name: "Every Stephen King",
+    by: "Stephen King",
+    emoji: "👑",
+    color: "#7a4a2a",
+    note: "Grouped like your Notion reading order page. Only the series need to go in order.",
+    parts: [
+      { name: "The Dark Tower", books: [
+        {title:"The Gunslinger"},
+        {title:"The Drawing of the Three"},
+        {title:"The Waste Lands"},
+        {title:"Wizard and Glass"},
+        {title:"The Wind Through the Keyhole"},
+        {title:"Wolves of the Calla"},
+        {title:"Song of Susannah"},
+        {title:"The Dark Tower"}
+      ]},
+      { name: "Bill Hodges and Holly Gibney", books: [
+        {title:"Mr. Mercedes"},
+        {title:"Finders Keepers"},
+        {title:"End of Watch"},
+        {title:"The Outsider"},
+        {title:"If It Bleeds", tag:"title novella has Holly"},
+        {title:"Holly"},
+        {title:"Never Flinch"}
+      ]},
+      { name: "The Talisman", books: [
+        {title:"The Talisman"},
+        {title:"Black House"},
+        {title:"Other Worlds Than These"}
+      ]},
+      { name: "The Shining", books: [
+        {title:"The Shining"},
+        {title:"Doctor Sleep"}
+      ]},
+      { name: "Gwendy", books: [
+        {title:"Gwendy's Button Box"},
+        {title:"Gwendy's Magic Feather"},
+        {title:"Gwendy's Final Task"}
+      ]},
+      { name: "Classic era", books: [
+        {title:"Carrie"},
+        {title:"'Salem's Lot"},
+        {title:"The Stand"},
+        {title:"The Dead Zone"},
+        {title:"Firestarter"},
+        {title:"Cujo"},
+        {title:"The Running Man"},
+        {title:"Christine"},
+        {title:"Pet Sematary"},
+        {title:"It"},
+        {title:"Misery"},
+        {title:"The Tommyknockers"},
+        {title:"The Dark Half"},
+        {title:"Needful Things"},
+        {title:"Gerald's Game"},
+        {title:"Dolores Claiborne"},
+        {title:"Insomnia"},
+        {title:"Rose Madder"},
+        {title:"Desperation"},
+        {title:"The Regulators"},
+        {title:"Bag of Bones"},
+        {title:"The Girl Who Loved Tom Gordon"},
+        {title:"The Green Mile"}
+      ]},
+      { name: "Modern era", books: [
+        {title:"Dreamcatcher"},
+        {title:"From a Buick 8"},
+        {title:"Cell"},
+        {title:"Lisey's Story"},
+        {title:"Duma Key"},
+        {title:"Under the Dome"},
+        {title:"11/22/63"},
+        {title:"Joyland"},
+        {title:"Revival"},
+        {title:"The Institute"},
+        {title:"Billy Summers"},
+        {title:"Fairy Tale"}
+      ]},
+      { name: "Story collections", books: [
+        {title:"Night Shift"},
+        {title:"Different Seasons"},
+        {title:"Skeleton Crew"},
+        {title:"Four Past Midnight"},
+        {title:"Nightmares & Dreamscapes"},
+        {title:"Everything's Eventual"},
+        {title:"Just After Sunset"},
+        {title:"Full Dark, No Stars"},
+        {title:"The Bazaar of Bad Dreams"},
+        {title:"You Like It Darker"}
+      ]},
+      { name: "Nonfiction", books: [
+        {title:"Danse Macabre"},
+        {title:"On Writing", also:["On Writing: A Memoir of the Craft"]},
+        {title:"Faithful"}
+      ]}
+    ]
+  }
+];
