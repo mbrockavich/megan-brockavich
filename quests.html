@@ -110,6 +110,19 @@
     background: var(--surface-alt); color: var(--ink-soft); }
   .tag.next{ background: var(--c); color: #fff; }
 
+  /* ---------- status tabs ---------- */
+  .qtabs{ display:flex; gap: 6px; margin: 26px 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .qtabs::-webkit-scrollbar{ display:none; }
+  .qtab{ flex: 0 0 auto; font: inherit; font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 18px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft); }
+  .qtab .n{ font-weight: 500; opacity: 0.75; margin-left: 3px; }
+  .qtab[aria-selected="true"]{ background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .qtab:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+  .empty{ text-align:center; font-size: 13.5px; color: var(--ink-soft); padding: 22px 12px; line-height: 1.5; }
+  .pill.st{ background: var(--c); color: #fff; }
+  .quest.abandoned{ opacity: 0.72; }
+  .quest.abandoned .ring svg{ filter: grayscale(1); }
+
   .add{ border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 18px; text-align: center; color: var(--ink-soft);
     font-size: 13.5px; line-height: 1.5; }
   .add b{ display:block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
@@ -130,7 +143,7 @@
 
   <div id="mainQuest"></div>
 
-  <div class="section-title"><span>My quests</span></div>
+  <div class="qtabs" role="tablist" aria-label="Quest status" id="qtabs"></div>
   <div id="quests"></div>
   <div class="add">
     <b>＋ Start another quest</b>
@@ -192,7 +205,10 @@
       return item;
     })}));
     if(next) next.isNext = true;
-    return { ...q, parts, total, done, next };
+    const moreComing = parts.some(p => p.books.some(b => b.comingSoon && !b.read && !b.extra));
+    const status = q.abandoned ? "abandoned"
+      : (total && done === total) ? (moreComing ? "caught" : "complete") : "active";
+    return { ...q, parts, total, done, next, status };
   });
 
   const thisYear = new Date().getFullYear();
@@ -219,6 +235,7 @@
         <div class="cnt">${main.done} of ${main.total} read</div>
       </button>`;
     document.querySelector("#mainQuest .main").addEventListener("click", () => {
+      showTab(main.status);
       const d = document.getElementById("q-" + main.id);
       d.open = true;
       const step = d.querySelector(".step.next") || d;
@@ -229,6 +246,9 @@
   /* ---------- quest cards ---------- */
   const C = 2 * Math.PI * 27;
   function milestone(q){
+    if(q.status === "abandoned") return "Abandoned";
+    if(q.status === "caught") return "Caught up ✨";
+    if(q.status === "complete") return "Completed 👑";
     if(!q.total) return "Coming soon";
     const pct = q.done / q.total;
     if(pct === 1) return "Quest complete 👑";
@@ -237,7 +257,7 @@
     if(q.done) return "Quest underway";
     return "Not started yet";
   }
-  document.getElementById("quests").innerHTML = quests.map(q => {
+  const card = q => {
     const pct = q.total ? q.done / q.total : 0;
     const yearCount = q.parts.reduce((n, p) => n + p.books.filter(b => b.when && b.when.year === thisYear).length, 0);
     const steps = q.parts.map(p => {
@@ -259,7 +279,8 @@
           <div class="s-title">${esc(b.title)}</div>${meta.filter(Boolean).length ? `<div class="s-meta">${meta.filter(Boolean).join("")}</div>` : ""}</div></li>`;
       }).join("")}</ol>`;
     }).join("");
-    return `<details class="quest" id="q-${q.id}" style="--c:${q.color}">
+    const stPill = { caught: "Caught up", complete: "Completed", abandoned: "Abandoned" }[q.status];
+    return `<details class="quest${q.status === "abandoned" ? " abandoned" : ""}" id="q-${q.id}" style="--c:${q.color}">
       <summary>
         <div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="27" fill="none" stroke="var(--surface-alt)" stroke-width="6"/>
@@ -269,13 +290,40 @@
           <div class="q-kind">${q.kind === "author" ? "Author quest" : "Series quest"} · ${milestone(q)}</div>
           <div class="q-name">${esc(q.name)}</div>
           <div class="q-by">${esc(q.by)}</div>
-          <div class="q-stats">${q === main ? `<span class="main-tag">Main quest</span>` : ""}<span class="pill c">${q.done} of ${q.total} read</span>${yearCount ? `<span class="pill">${yearCount} this year</span>` : ""}</div>
+          <div class="q-stats">${q === main ? `<span class="main-tag">Main quest</span>` : ""}${stPill ? `<span class="pill st">${stPill}</span>` : ""}<span class="pill c">${q.done} of ${q.total} read</span>${yearCount ? `<span class="pill">${yearCount} this year</span>` : ""}</div>
         </div>
         <div class="chev" aria-hidden="true">▶</div>
       </summary>
       <div class="q-body">${q.note ? `<div class="q-note">${esc(q.note)}</div>` : ""}${steps}</div>
     </details>`;
+  };
+
+  /* ---------- status tabs ----------
+     In progress, Caught up (read everything out so far, more coming),
+     Completed (read it all, nothing more coming), Abandoned (abandoned:true
+     in quests-data.js). */
+  const TABS = [
+    { id: "active", label: "In progress", empty: "Nothing in progress right now." },
+    { id: "caught", label: "Caught up", empty: "When you've read everything that's out so far and more books are coming, the quest moves here." },
+    { id: "complete", label: "Completed", empty: "Finished quests with nothing more coming land here." },
+    { id: "abandoned", label: "Abandoned", empty: "No abandoned quests. Ask Claude to move one here if you give up on it, or to bring one back." }
+  ];
+  const listEl = document.getElementById("quests");
+  const tabsEl = document.getElementById("qtabs");
+  tabsEl.innerHTML = TABS.map(t => {
+    const n = quests.filter(q => q.status === t.id).length;
+    return `<button type="button" class="qtab" role="tab" data-tab="${t.id}" aria-selected="false">${t.label}<span class="n">${n}</span></button>`;
   }).join("");
+  function showTab(id){
+    if(!TABS.some(t => t.id === id)) id = "active";
+    tabsEl.querySelectorAll(".qtab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+    const list = quests.filter(q => q.status === id);
+    const t = TABS.find(t => t.id === id);
+    listEl.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">${t.empty}</div>`;
+    try{ if(location.hash.slice(1) !== id) history.replaceState(null, "", id === "active" ? location.pathname + location.search : "#" + id); }catch(e){}
+  }
+  tabsEl.addEventListener("click", e => { const b = e.target.closest(".qtab"); if(b) showTab(b.dataset.tab); });
+  showTab(location.hash.slice(1));
 
 })();
 </script>
