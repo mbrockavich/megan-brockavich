@@ -157,7 +157,7 @@
   .search-row{ display:flex; gap:8px; align-items:stretch; }
   .search-row .search-input{ flex:1; min-width:0; }
   .filter-toggle{ display:none; }
-  .filter-selects{ display:flex; gap: 8px; flex-wrap:wrap; margin-top: 10px; }
+  .filter-selects{ display:flex; gap: 8px; flex-wrap:wrap; margin-top: 12px; }
   .filter-field{ flex: 1 1 140px; display:flex; flex-direction:column; gap:4px; min-width:0; }
   .filter-field > label{ font-size: 11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color: var(--ink-soft); }
   .filter-select{
@@ -181,10 +181,12 @@
   .fav-chip[aria-pressed="true"]{ background: var(--accent); border-color: var(--accent); color:#fff; font-weight:600; }
   .fav-chip:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .chip-n{ font-weight:500; font-size: 11px; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
-  .chip-row{ display:flex; gap: 7px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling: touch;
-    margin: 0 -20px; padding: 0 20px; }
+  .chip-row{ display:flex; gap: 9px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling: touch;
+    margin: 0 -20px; padding: 2px 20px; }
+  .chip-row + .chip-row{ margin-top: 10px; }
   .chip-row::-webkit-scrollbar{ display:none; }
-  .tag-row{ margin-top: 7px; }
+  .tag-row{ margin-top: 10px; }
+  .when-row .fav-chip[aria-pressed="true"]{ background: var(--ink); border-color: var(--ink); }
   .tag-row:empty{ display:none; }
   .tag-chip{ flex: 0 0 auto; font: 500 12px 'Inter', sans-serif; padding: 5px 11px; border-radius: 20px;
     border: 1px dashed var(--border-strong); background: transparent; color: var(--ink-soft); cursor:pointer;
@@ -198,7 +200,7 @@
     .filter-bar{ padding: 11px 0; }
     .filter-bar-inner{ padding: 0 16px; }
     .search-input{ padding: 11px 14px; margin-bottom: 0; font-size: 16px; }
-    .search-row{ margin-bottom: 9px; }
+    .search-row{ margin-bottom: 12px; }
     .filter-toggle{
       display:flex; align-items:center; gap:6px; flex:0 0 auto; padding: 0 14px;
       border:1px solid var(--border-strong); border-radius:8px; background: var(--surface);
@@ -216,7 +218,8 @@
   }
   @media (max-width: 560px){
     .fav-chip{ padding: 6px 11px; font-size: 12.5px; }
-    .chip-row{ margin: 0 -16px; padding: 0 16px; gap: 6px; }
+    .chip-row{ margin: 0 -16px; padding: 2px 16px; gap: 8px; }
+    .chip-row + .chip-row{ margin-top: 10px; }
   }
 </style>
 <script src="reading-data.js"></script>
@@ -230,8 +233,6 @@
     <h1>New Releases</h1>
     <p>New and upcoming books from my series, quests and authors.</p>
   </header>
-
-  <nav class="jump" id="jump" aria-label="Sections"></nav>
 </div>
 
 <div class="filter-bar" id="filterBar">
@@ -243,6 +244,7 @@
         <span>Sort</span><span class="filter-count" id="filterCount" hidden></span>
       </button>
     </div>
+    <div class="chip-row when-row" id="whenRow" role="toolbar" aria-label="When"></div>
     <div class="chip-row" id="chipRow" role="toolbar" aria-label="Show"></div>
     <div class="chip-row tag-row" id="tagRow" role="toolbar" aria-label="Tags"></div>
     <div class="filter-selects" id="filterSelects">
@@ -258,6 +260,7 @@
 </div>
 
 <div class="page" style="padding-top:0">
+  <div id="listTop"></div>
   <div class="section-title" id="week"><span>Out this week</span><small id="weekN"></small></div>
   <div id="weekList"></div>
 
@@ -417,6 +420,17 @@
   let sortDir = store("releases-sortdir") || SORTS[sortKey].orders[0][0];
   if(!SORTS[sortKey].orders.some(o => o[0] === sortDir)) sortDir = SORTS[sortKey].orders[0][0];
   let query = "";
+  /* the sections are a filter too: pick one instead of scrolling */
+  const WHEN = [
+    ["all", "🗓️ Any time"],
+    ["week", "⚡ This week"],
+    ["soon", "⏳ Coming soon"],
+    ["tba", "❔ No date yet"],
+    ["recent", "🆕 Recently out"],
+  ];
+  let when = store("releases-when") || "all";
+  if(!WHEN.some(w => w[0] === when)) when = "all";
+  const inWhen = r => when === "all" || r.group === when;
   const showTest = k => (SHOW.find(s => s[0] === k) || SHOW[0])[2];
   const tagTest = k => { const t = TAGS.find(t => t.key === k); return t ? t.test : () => true; };
   const matchesQuery = r => !query || norm([r.title, r.author, r.series, r.tie].join(" ")).includes(query);
@@ -436,7 +450,7 @@
   function render(){
     const live = items.filter(r => r.group !== "old");
     const shown = live.filter(pass);
-    const filtered = show !== "all" || tag || query;
+    const filtered = show !== "all" || tag || query || when !== "all";
     const none = what => filtered ? `<div class="empty">No ${what} match these filters. <button type="button" class="clear-link" data-clear>Show everything</button></div>` : "";
     const week = sortList(shown.filter(r => r.group === "week"), true);
     const soon = sortList(shown.filter(r => r.group === "soon"), true);
@@ -460,18 +474,27 @@
     document.getElementById("recentList").innerHTML = recent.map(r => card(r, { date: true, past: true, when: !r.day })).join("") ||
       none("recent books") || `<div class="empty">Nothing came out recently.</div>`;
     document.getElementById("recentN").textContent = recentAll.length || "";
-    renderChips(live);
-
-    document.getElementById("jump").innerHTML = [
-      ["week", week.length, "this week", "var(--sage)"],
-      ["soon", soon.length, "coming soon", "var(--accent)"],
-      ["recent", recentAll.length, "recently out", "var(--plum)"],
-    ].map(([id, n, label, c]) => `<a href="#${id}" style="--c:${c}"><b>${n}</b>${label}</a>`).join("");
+    const vis = (ids, on) => ids.forEach(id => { document.getElementById(id).style.display = on ? "" : "none"; });
+    vis(["week", "weekList"], when === "all" || when === "week");
+    vis(["soon", "soonList"], when === "all" || when === "soon");
+    vis(["tbaWrap"], when === "all" || when === "tba");
+    vis(["recent", "recentList"], when === "all" || when === "recent");
+    if(when === "tba"){
+      const det = document.querySelector("#tbaWrap details"); if(det) det.open = true;
+      if(!tba.length) document.getElementById("tbaWrap").innerHTML = none("undated books") || `<div class="empty">Every book here has a date.</div>`;
+    }
+    renderChips(live, shown);
   }
   /* chips show how many books each pick would leave, given the other filters */
   const chipRow = document.getElementById("chipRow"), tagRow = document.getElementById("tagRow");
   let chipsShown = false;
-  function renderChips(live){
+  const whenRow = document.getElementById("whenRow");
+  function renderChips(live, shown){
+    whenRow.innerHTML = WHEN.map(([k, label]) => {
+      const n = k === "all" ? shown.length : shown.filter(r => r.group === k).length;
+      return (n || k === when || k === "all") ? `<button type="button" class="fav-chip" data-w="${k}" aria-pressed="${k === when}">${label}<span class="chip-n">${n}</span></button>` : "";
+    }).join("");
+    live = live.filter(inWhen);
     const keep = chipRow.scrollLeft;
     const base = live.filter(r => tagTest(tag)(r) && matchesQuery(r));
     chipRow.innerHTML = SHOW.map(([k, label, test]) => {
@@ -496,6 +519,13 @@
     fc.textContent = "1";
     document.documentElement.style.setProperty("--barH", document.getElementById("filterBar").offsetHeight + "px");
   }
+  whenRow.addEventListener("click", e => {
+    const b = e.target.closest(".fav-chip"); if(!b) return;
+    when = b.dataset.w; store("releases-when", when); render();
+    // if the list was scrolled, go back to its start so the picked section shows
+    const top = document.getElementById("listTop").getBoundingClientRect().top + scrollY - filterBar.offsetHeight - 8;
+    if(scrollY > top) scrollTo({ top, behavior: "auto" });
+  });
   chipRow.addEventListener("click", e => {
     const b = e.target.closest(".fav-chip"); if(!b) return;
     show = b.dataset.v; store("releases-show", show); render();
@@ -508,8 +538,8 @@
   document.getElementById("searchInput").addEventListener("input", e => { query = norm(e.target.value); render(); });
   document.addEventListener("click", e => {
     if(!e.target.closest("[data-clear]")) return;
-    show = "all"; tag = ""; query = ""; document.getElementById("searchInput").value = "";
-    store("releases-show", show); store("releases-tag", tag); render();
+    show = "all"; tag = ""; when = "all"; query = ""; document.getElementById("searchInput").value = "";
+    store("releases-show", show); store("releases-tag", tag); store("releases-when", when); render();
   });
   /* sort: same two dropdowns as the Books tab */
   const sortKeyEl = document.getElementById("sortKey"), sortDirEl = document.getElementById("sortDir");
