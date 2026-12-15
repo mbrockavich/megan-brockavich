@@ -686,5 +686,37 @@ const QUESTS = [
         {title:"Crescent City book 4", comingSoon:true}
       ]}
     ]
+  },
+  {
+    id: "carissa-broadbent",
+    kind: "author",
+    name: "Every Carissa Broadbent",
+    by: "Carissa Broadbent",
+    emoji: "🦇",
+    color: "#8a2c3c",
+    note: "The Nyaxia world in her reading order, then the War of Lost Hearts trilogy. Her early books are optional.",
+    parts: [
+      { name: "Crowns of Nyaxia", books: [
+        {title:"The Serpent and the Wings of Night"},
+        {title:"Six Scorched Roses", tag:"novella"},
+        {title:"The Ashes & the Star-Cursed King"},
+        {title:"Slaying the Vampire Conqueror", tag:"standalone"},
+        {title:"The Songbird & the Heart of Stone"},
+        {title:"The Fallen & the Kiss of Dusk"},
+        {title:"The Lion & the Deathless Dark"},
+        {title:"Crowns of Nyaxia book 6", comingSoon:"2027"}
+      ]},
+      { name: "The War of Lost Hearts", books: [
+        {title:"Ashen Son", tag:"prequel novella"},
+        {title:"Daughter of No Worlds"},
+        {title:"Children of Fallen Gods"},
+        {title:"Mother of Death and Dawn"}
+      ]},
+      { name: "Early books", books: [
+        {title:"Shrouds of Silver", extra:true},
+        {title:"A Palace Fractured", extra:true},
+        {title:"A Crown in Shadows", extra:true}
+      ]}
+    ]
   }
 ];
