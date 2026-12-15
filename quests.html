@@ -111,13 +111,19 @@
   .tag.next{ background: var(--c); color: #fff; }
 
   /* ---------- status tabs ---------- */
-  .qtabs{ display:flex; gap: 6px; margin: 26px 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .qtabs{ display:flex; gap: 9px; margin: 26px -20px 16px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; }
   .qtabs::-webkit-scrollbar{ display:none; }
-  .qtab{ flex: 0 0 auto; font: inherit; font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 18px; cursor: pointer;
-    border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft); }
-  .qtab .n{ font-weight: 500; opacity: 0.75; margin-left: 3px; }
-  .qtab[aria-selected="true"]{ background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .qtab:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+  .qtab{ flex: 0 0 auto; font: 500 13px 'Inter', sans-serif; padding: 8px 13px; border-radius: 20px; cursor: pointer;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-soft); white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; }
+  .qtab .n{ font-weight: 500; font-size: 11px; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .qtab[aria-selected="true"]{ background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .qtab:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 560px){
+    .qtabs{ margin: 22px -14px 14px; padding: 2px 14px; gap: 8px; }
+    .qtab{ padding: 6px 11px; font-size: 12.5px; }
+  }
   .empty{ text-align:center; font-size: 13.5px; color: var(--ink-soft); padding: 22px 12px; line-height: 1.5; }
   .pill.st{ background: var(--c); color: #fff; }
   .quest.abandoned{ opacity: 0.72; }
@@ -207,7 +213,8 @@
     if(next) next.isNext = true;
     const moreComing = parts.some(p => p.books.some(b => b.comingSoon && !b.read && !b.extra));
     const status = q.abandoned ? "abandoned"
-      : (total && done === total) ? (moreComing ? "caught" : "complete") : "active";
+      : (total && done === total) ? (moreComing ? "caught" : "complete")
+      : done > 0 ? "inprogress" : "notstarted";
     return { ...q, parts, total, done, next, status };
   });
 
@@ -299,11 +306,13 @@
   };
 
   /* ---------- status tabs ----------
-     In progress, Caught up (read everything out so far, more coming),
+     In progress (at least one book read), Not started (none read yet),
+     Caught up (read everything out so far, more coming),
      Completed (read it all, nothing more coming), Abandoned (abandoned:true
      in quests-data.js). */
   const TABS = [
-    { id: "active", label: "In progress", empty: "Nothing in progress right now." },
+    { id: "inprogress", label: "In progress", empty: "Nothing in progress right now. Quests move here once you've read a book from them." },
+    { id: "notstarted", label: "Not started", empty: "Every quest has at least one book read." },
     { id: "caught", label: "Caught up", empty: "When you've read everything that's out so far and more books are coming, the quest moves here." },
     { id: "complete", label: "Completed", empty: "Finished quests with nothing more coming land here." },
     { id: "abandoned", label: "Abandoned", empty: "No abandoned quests. Ask Claude to move one here if you give up on it, or to bring one back." }
@@ -315,12 +324,13 @@
     return `<button type="button" class="qtab" role="tab" data-tab="${t.id}" aria-selected="false">${t.label}<span class="n">${n}</span></button>`;
   }).join("");
   function showTab(id){
-    if(!TABS.some(t => t.id === id)) id = "active";
+    if(id === "active") id = "inprogress";
+    if(!TABS.some(t => t.id === id)) id = "inprogress";
     tabsEl.querySelectorAll(".qtab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
     const list = quests.filter(q => q.status === id);
     const t = TABS.find(t => t.id === id);
     listEl.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">${t.empty}</div>`;
-    try{ if(location.hash.slice(1) !== id) history.replaceState(null, "", id === "active" ? location.pathname + location.search : "#" + id); }catch(e){}
+    try{ if(location.hash.slice(1) !== id) history.replaceState(null, "", id === "inprogress" ? location.pathname + location.search : "#" + id); }catch(e){}
   }
   tabsEl.addEventListener("click", e => { const b = e.target.closest(".qtab"); if(b) showTab(b.dataset.tab); });
   showTab(location.hash.slice(1));

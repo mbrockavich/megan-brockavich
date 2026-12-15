@@ -22,8 +22,9 @@
              If none is marked, the page features the quest read most recently.
      abandoned: true to file the quest under the Abandoned tab.
 
-   The page sorts quests into tabs by itself: In progress, Caught up (every
-   book that's out is read but more are coming), and Completed (all read,
+   The page sorts quests into tabs by itself: In progress (a book read),
+   Not started (none read), Caught up (every book that's out is read but
+   more are coming), and Completed (all read,
    nothing more coming). Only Abandoned is set by hand.
 
    Each book:
