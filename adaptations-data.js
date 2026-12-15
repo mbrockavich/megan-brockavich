@@ -23,7 +23,7 @@
      checked: "YYYY-MM-DD" when the status was last checked
 
    To update: change `status`, `date` or `when`, set `checked`, and the page sorts
-   itself. Last full check: 2026-12-14.
+   itself. Last full check: 2026-12-14. A book with more than one version (a movie and a show) gets one entry per version; the page links them together.
    ========================================================================= */
 const ADAPTATIONS = [
 
@@ -79,7 +79,7 @@ const ADAPTATIONS = [
     books:["Quicksilver"], note:"Announced in late 2024. Few details so far.",
     src:"https://reactormag.com/every-romantasy-movie-tv-adaptation/", checked:"2026-12-14" },
   { screen:"Eragon", kind:"Series", where:"Disney+", status:"developing",
-    books:["Eragon"], note:"Christopher Paolini is co-writing. Not officially greenlit yet. A 2006 movie also exists.",
+    books:["Eragon"], note:"Christopher Paolini is co-writing. Not officially greenlit yet.",
     src:"https://www.tvinsider.com/1307424/eragon-disney-series-premeire-date-casting-episode-details-trailer-more/", checked:"2026-12-14" },
   { screen:"Funny Story", kind:"Movie", where:"Netflix", status:"developing",
     books:["Funny Story"], note:"Emily Henry wrote the script. No cast yet.",
@@ -112,6 +112,9 @@ const ADAPTATIONS = [
     src:"https://www.thewrap.com/the-maze-runner-reboot-20th-century-studios-disney/", checked:"2026-12-14" },
 
   /* ---------- stalled or dropped ---------- */
+  { screen:"Holes (series)", kind:"Series", where:"Disney+", status:"stalled", when:"Dropped Dec 2025", books:["Holes"],
+    note:"A new take with a girl as the lead. Disney+ passed on it before it aired.",
+    src:"https://wdwnt.com/2025/12/holes-tv-series-not-moving-forward-at-disney/", checked:"2026-12-15" },
   { screen:"A Court of Thorns and Roses", kind:"Series", where:"No home right now", status:"stalled",
     books:["A Court of Thorns and Roses"], note:"Hulu dropped it. Sarah J. Maas has the rights back and wants to run it herself.",
     src:"https://www.tvinsider.com/1317551/acotar-tv-show-updates-cast-premiere-date-news/", checked:"2026-12-14" },
@@ -166,6 +169,33 @@ const ADAPTATIONS = [
     when:"2017 to 2025", books:["The Handmaid's Tale"] },
 
   /* ---------- already on screen ---------- */
+  /* second screen versions of the same books, so a movie and a show both show up (added Dec 15, 2026) */
+  { screen:"Percy Jackson and the Olympians", kind:"Series", where:"Disney+", status:"out", year:2026,
+    when:"2023 to 2026", books:["The Lightning Thief","The Sea of Monsters","The Titan's Curse"],
+    note:"Season 3, The Titan's Curse, started Nov 20, 2026.",
+    src:"https://press.disneyplus.com/news/percy-jackson-s3-premieres-nov-20-disney-plus-sdcc", checked:"2026-12-15" },
+  { screen:"Percy Jackson movies", kind:"Movie", where:"20th Century Fox", status:"out", year:2013,
+    when:"2010 and 2013", books:["The Lightning Thief","The Sea of Monsters"], note:"The Lightning Thief and Sea of Monsters." },
+  { screen:"The Count of Monte Cristo (series)", kind:"Miniseries", where:"PBS Masterpiece in the US", status:"out", year:2026,
+    when:"2026", books:["The Count of Monte Cristo"], note:"Sam Claflin and Jeremy Irons, eight episodes.",
+    src:"https://www.pbs.org/wgbh/masterpiece/specialfeatures/how-to-watch-the-count-of-monte-cristo/", checked:"2026-12-15" },
+  { screen:"The Mortal Instruments: City of Bones", kind:"Movie", where:"Screen Gems", status:"out", year:2013, when:"Aug 2013", books:["City of Bones"] },
+  { screen:"A Christmas Carol (2019)", kind:"Miniseries", where:"FX and BBC", status:"out", year:2019, when:"Dec 2019", books:["A Christmas Carol"], note:"Guy Pearce as Scrooge, a darker take." },
+  { screen:"Little Women (2017)", kind:"Miniseries", where:"BBC, and PBS Masterpiece in the US", status:"out", year:2017, when:"Dec 2017", books:["Little Women"], note:"Maya Hawke as Jo." },
+  { screen:"Wuthering Heights (2009)", kind:"Miniseries", where:"ITV, and PBS Masterpiece in the US", status:"out", year:2009, when:"2009", books:["Wuthering Heights"], note:"Tom Hardy as Heathcliff." },
+  { screen:"The Golden Compass", kind:"Movie", where:"New Line", status:"out", year:2007, when:"Dec 2007", books:["The Golden Compass"], note:"Nicole Kidman and Daniel Craig." },
+  { screen:"Jane Eyre (2006)", kind:"Miniseries", where:"BBC", status:"out", year:2006, when:"2006", books:["Jane Eyre"], note:"Ruth Wilson and Toby Stephens." },
+  { screen:"Frank Herbert's Dune", kind:"Miniseries", where:"Sci Fi Channel", status:"out", year:2000, when:"2000", books:["Dune"] },
+  { screen:"The Shining (1997)", kind:"Miniseries", where:"ABC", status:"out", year:1997, when:"1997", books:["The Shining"], note:"Stephen King wrote this one himself." },
+  { screen:"Little Women (1994)", kind:"Movie", where:"Columbia", status:"out", year:1994, when:"1994", books:["Little Women"], note:"Winona Ryder as Jo." },
+  { screen:"The Handmaid's Tale (1990)", kind:"Movie", where:"Cinecom", status:"out", year:1990, when:"1990", books:["The Handmaid's Tale"], note:"Natasha Richardson." },
+  { screen:"Lord of the Flies movies", kind:"Movie", where:"Columbia and others", status:"out", year:1990, when:"1963 and 1990", books:["Lord of the Flies"] },
+  { screen:"The Chronicles of Narnia (BBC)", kind:"Series", where:"BBC", status:"out", year:1990, when:"1988 to 1990",
+    books:["The Lion, the Witch and the Wardrobe","Prince Caspian","The Voyage of the Dawn Treader","The Silver Chair"] },
+  { screen:"Anne of Green Gables (1985)", kind:"Miniseries", where:"CBC, and PBS in the US", status:"out", year:1985, when:"1985", books:["Anne of Green Gables"], note:"Megan Follows as Anne." },
+  { screen:"Dune (1984)", kind:"Movie", where:"Universal", status:"out", year:1984, when:"1984", books:["Dune"], note:"David Lynch's version." },
+  { screen:"'Salem's Lot (1979)", kind:"Miniseries", where:"CBS", status:"out", year:1979, when:"1979, and again in 2004", books:["'Salem's Lot"], note:"Tobe Hooper directed. TNT made another in 2004." },
+
   { screen:"Wicked", watched:true, kind:"Movie", where:"Universal", status:"out", year:2024, when:"2024", books:["Wicked: Everyone Deserves the Chance to Fly"] },
   { screen:"'Salem's Lot", kind:"Movie", where:"Max", status:"out", year:2024, when:"2024", books:["'Salem's Lot"] },
   { screen:"Uglies", kind:"Movie", where:"Netflix", status:"out", year:2024, when:"2024", books:["Uglies"] },
@@ -175,7 +205,7 @@ const ADAPTATIONS = [
   { screen:"The Hunger Games: The Ballad of Songbirds & Snakes", watched:true, kind:"Movie", where:"Lionsgate", status:"out", year:2023, when:"2023", books:["The Ballad of Songbirds and Snakes"] },
   { screen:"Lessons in Chemistry", kind:"Miniseries", where:"Apple TV+", status:"out", year:2023, when:"2023", books:["Lessons in Chemistry"] },
   { screen:"Firefly Lane", kind:"Series", where:"Netflix", status:"out", year:2023, when:"2021 to 2023", books:["Firefly Lane","Fly Away"] },
-  { screen:"His Dark Materials", kind:"Series", where:"HBO", status:"out", year:2022, when:"2019 to 2022", books:["The Golden Compass"], note:"There's also The Golden Compass movie (2007)." },
+  { screen:"His Dark Materials", kind:"Series", where:"HBO", status:"out", year:2022, when:"2019 to 2022", books:["The Golden Compass"], },
   { screen:"Where the Crawdads Sing", kind:"Movie", where:"Sony", status:"out", year:2022, when:"2022", books:["Where the Crawdads Sing"] },
   { screen:"Bridgerton, season 1", kind:"Series", where:"Netflix", status:"out", year:2020, when:"2020", books:["The Duke and I"] },
   { screen:"The Magicians", watched:true, kind:"Series", where:"Syfy", status:"out", year:2020, when:"2015 to 2020", books:["The Magicians","The Magician King","The Magician's Land"] },
@@ -183,7 +213,7 @@ const ADAPTATIONS = [
   { screen:"The Call of the Wild", kind:"Movie", where:"20th Century", status:"out", year:2020, when:"2020", books:["The Call of the Wild"] },
   { screen:"Doctor Sleep", kind:"Movie", where:"Warner Bros.", status:"out", year:2019, when:"2019", books:["Doctor Sleep"] },
   { screen:"Little Women", kind:"Movie", where:"Sony", status:"out", year:2019, when:"2019", books:["Little Women"] },
-  { screen:"Shadowhunters", kind:"Series", where:"Freeform", status:"out", year:2019, when:"2016 to 2019", books:["City of Bones","City of Ashes","City of Glass"], note:"Plus the City of Bones movie (2013)." },
+  { screen:"Shadowhunters", kind:"Series", where:"Freeform", status:"out", year:2019, when:"2016 to 2019", books:["City of Bones","City of Ashes","City of Glass"] },
   { screen:"Anne with an E", kind:"Series", where:"Netflix", status:"out", year:2019, when:"2017 to 2019", books:["Anne of Green Gables"] },
   { screen:"Sharp Objects", kind:"Miniseries", where:"HBO", status:"out", year:2018, when:"2018", books:["Sharp Objects"] },
   { screen:"A Wrinkle in Time", kind:"Movie", where:"Disney", status:"out", year:2018, when:"2018", books:["A Wrinkle in Time"] },

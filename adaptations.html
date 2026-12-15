@@ -74,6 +74,11 @@
   .c-where{ font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
   .c-from{ font-size: 12px; color: var(--ink-faint); margin-top: 6px; line-height: 1.4; }
   .c-from .stars{ color: var(--star); font-weight: 600; margin-left: 2px; }
+  .c-also{ font-size: 12px; color: var(--ink-faint); margin-top: 6px; line-height: 1.5; }
+  .c-also a{ color: var(--accent); font-weight: 600; text-decoration: none; }
+  .c-also a:hover{ text-decoration: underline; }
+  .card, .row{ scroll-margin-top: calc(150px + env(safe-area-inset-top)); }
+  .flash{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px; transition: outline-color .6s; }
   .c-note{ font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; line-height: 1.45; }
   .c-src{ font-size: 11px; margin-top: 6px; }
   .c-src a{ color: var(--ink-faint); }
@@ -216,6 +221,26 @@
     return it;
   }).filter(a => a.read.length);   // only books she has actually read
 
+  // tie together every screen version of the same book (a movie and a show, old and new)
+  const usedIds = new Set();
+  allItems.forEach(a => {
+    let id = "s-" + norm(a.screen).replace(/ /g, "-"), n = 2;
+    while(usedIds.has(id)) id = "s-" + norm(a.screen).replace(/ /g, "-") + "-" + n++;
+    usedIds.add(id); a.sid = id;
+  });
+  const byBook = new Map();
+  allItems.forEach(a => a.read.forEach(b => {
+    const k = norm(b.title);
+    if(!byBook.has(k)) byBook.set(k, []);
+    byBook.get(k).push(a);
+  }));
+  allItems.forEach(a => {
+    a.also = [...new Set(a.read.flatMap(b => byBook.get(norm(b.title))))].filter(x => x !== a)
+      .sort((x, y) => (y.year || 9999) - (x.year || 9999));
+  });
+  const alsoLine = a => a.also.length ? `<div class="c-also">Also on screen: ${a.also.map(x =>
+    `${x.kind === "Movie" ? "🎬" : "📺"} <a href="#${x.sid}" data-go="${x.sid}">${esc(x.screen)}</a>`).join(" · ")}</div>` : "";
+
   const fromLine = a => {
     const names = a.read.slice(0, 3).map(b => esc(b.title.replace(/:.*$/, "")));
     const more = a.read.length > 3 ? ` and ${a.read.length - 3} more` : "";
@@ -234,13 +259,14 @@
     const tag = isNew ? `<span class="tag s-new">New</span>` : `<span class="tag s-${a.status}">${TAGS[a.status]}</span>`;
     const when = a.status === "out" && a.when ? ` · ${esc(a.when)}` : (a.status !== "coming" && a.when ? ` · ${esc(a.when)}` : "");
     const seen = a.watched ? `<span class="tag s-watched">✓ Watched</span>` : "";
-    return `<div class="card${a.watched ? " watched" : ""}">
+    return `<div class="card${a.watched ? " watched" : ""}" id="${a.sid}">
       <div class="cover">${coverOf(a)}</div>
       <div class="c-main">
         <div class="c-top">${tag}${seen}<span class="tag">${esc(a.kind)}</span></div>
         <div class="c-title">${esc(a.screen)}</div>
         <div class="c-where">${esc(a.where || "")}${when}</div>
         <div class="c-from">${fromLine(a)}</div>
+        ${alsoLine(a)}
         ${a.note ? `<div class="c-note">${esc(a.note)}</div>` : ""}
         ${extraRight && extraRight.count ? `<div class="count">${extraRight.count}</div>` : ""}
         ${srcLink(a)}
@@ -330,9 +356,9 @@
   if(stalled.length){
     document.getElementById("stalledWrap").innerHTML = `<div class="section-title"><span>No news lately</span><small>${stalled.length}</small></div>
       <details class="more"${section === "stalled" ? " open" : ""}><summary>Announced, then went quiet <span>${stalled.length}<span class="chev">▶</span></span></summary>
-      <div class="rows">${stalled.map(a => `<div class="row"><div class="mini">${a.read.find(x => x.cover) ? `<img src="${esc(a.read.find(x => x.cover).cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+      <div class="rows">${stalled.map(a => `<div class="row" id="${a.sid}"><div class="mini">${a.read.find(x => x.cover) ? `<img src="${esc(a.read.find(x => x.cover).cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
         <div class="r-main"><div class="r-title">${esc(a.screen)}</div>
-        <div class="r-meta">${esc(a.kind)} · ${esc(a.where || "")}${a.note ? "<br>" + esc(a.note) : ""}</div></div></div>`).join("")}</div></details>`;
+        <div class="r-meta">${esc(a.kind)} · ${esc(a.where || "")}${a.note ? "<br>" + esc(a.note) : ""}</div>${alsoLine(a)}</div></div>`).join("")}</div></details>`;
   }
 
   // while filtering, hide sections with nothing in them
@@ -362,6 +388,24 @@
   document.getElementById("searchInput").addEventListener("input", e => {
     searchTerm = norm(e.target.value);
     renderAll();
+  });
+  // "Also on screen" links: jump to the other version, clearing filters if they hide it
+  document.addEventListener("click", e => {
+    const l = e.target.closest("[data-go]"); if(!l) return;
+    e.preventDefault();
+    let el = document.getElementById(l.dataset.go);
+    if(!el){
+      section = "all"; typeFilter = "all"; watchTag = ""; searchTerm = "";
+      document.getElementById("searchInput").value = "";
+      try { localStorage.setItem("onscreen-section", section); localStorage.setItem("onscreen-type-filter", typeFilter);
+            localStorage.setItem("onscreen-watch-tag", watchTag); } catch(e) {}
+      renderAll();
+      el = document.getElementById(l.dataset.go);
+    }
+    if(!el) return;
+    const d = el.closest("details"); if(d) d.open = true;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
   });
   renderAll();
 
