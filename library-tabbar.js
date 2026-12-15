@@ -27,6 +27,8 @@
       icon: '<path d="M9 4.5L4 6.5v13l5-2 6 2 5-2v-13l-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>' },
     { href: 'adaptations.html', label: 'On Screen',
       icon: '<rect x="3.5" y="5.5" width="17" height="11.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="M10.5 9v5l4-2.5z"/>' },
+    { href: 'releases.html', label: 'New Releases',
+      icon: '<path d="M5 4.5h9.5a2 2 0 0 1 2 2V20l-5.75-3.2L5 20z"/><path d="M19 3.5v5M16.5 6h5"/>' },
     { href: '2026-reading-stats.html', label: 'Stats',
       icon: '<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>' },
   ];

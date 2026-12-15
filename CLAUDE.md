@@ -25,3 +25,10 @@
 - A `coming` entry with a full date (YYYY-MM-DD) moves to "Out now" by itself once the date passes. Month-only or year-only dates do not.
 - When checking for news, update `status`, `date`/`when`, `checked`, and the "Last full check" line. Bump CACHE in library-sw.js after any change.
 - The bottom bar (library-tabbar.js) shows four tabs (Books, Series, Favorites, Owned) plus More, which opens a menu of every Library page. Add a new page to TABS there (bar: true only for the bottom bar) and to PAGES in library-sw.js.
+
+## New Releases (releases.html)
+- New and upcoming books from Megan's series, quests and authors, plus a few picks that fit her taste. Data lives in `releases-data.js` (`RELEASES`); the field guide is at the top of that file.
+- The page sorts itself by today's date: Out this week (Monday to Sunday), Coming soon, Announced with no date yet, and Recently out (last 6 months). Read and Owned badges come from reading-data.js and owned-books-data.js.
+- Covers: give each book an `isbn` (and a `cover` link if you have one). The page tries `cover`, then Open Library and Amazon by ISBN, then shows a plain title cover.
+- Rules: skip books she has read, books in DNF'd series, and authors she rated 2 stars or lower. Keep picks to a few. Only mark `sure:true` when a publisher, author or major store page shows the date.
+- Her weekly Monday book roundup updates this file: add new books, fix dates, set `checked`, update the "Last full check" line, and bump CACHE in library-sw.js.
