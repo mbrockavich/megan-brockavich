@@ -455,6 +455,7 @@
   .master-tag.tag-ya{ color: var(--slate); }
   .master-tag.tag-mg{ color: var(--sage); }
   .master-tag.tag-club{ color: var(--accent); }
+  .master-tag.tag-xmas{ font-size: 11px; padding: 2px 4px; }
   .master-tag.tag-reread{ color: var(--star); }
   .master-tag.tag-short{ color: var(--ink-soft); }
   .master-badges{ position:absolute; bottom:6px; left:6px; z-index:2; display:flex; gap:4px; align-items:flex-end; }
@@ -755,7 +756,8 @@ function normalizeAll(){
       title: b.title,
       author: b.author || seriesAuthorMap[b.title] || "Unknown",
       genres: Array.isArray(b.genre) ? b.genre : [b.genre || "Uncategorized"],
-      subgenre: b.subgenre || null,
+      subgenre: b.subgenre === "Christmas" ? null : (b.subgenre || null),
+      christmas: isChristmasBook(b),
       cover: b.cover,
       rating: b.rating,
       spicy: b.spicy,
@@ -776,7 +778,8 @@ function normalizeAll(){
       title: b.title,
       author: b.author,
       genres: Array.isArray(b.genre) ? b.genre : [b.genre],
-      subgenre: b.subgenre || null,
+      subgenre: b.subgenre === "Christmas" ? null : (b.subgenre || null),
+      christmas: isChristmasBook(b),
       cover: b.cover,
       rating: b.rating,
       spicy: b.spicy,
@@ -1051,6 +1054,7 @@ const TAGS = [
   {key: "club",  label: "☕ Book Club",    badge: "☕ Club", test: b => CLUB_BY_TITLE.has(b.title)},
   {key: "spicy", label: "🌶️ Spicy",       badge: null,      test: b => !!b.spicy},   // keeps its 🌶️ sticker
   {key: "reread", label: "🔁 Reread",      badge: "Reread",  test: b => REREAD_TITLES.has(b.title)},
+  {key: "xmas",  label: "🎄 Christmas",   badge: "🎄",      test: b => !!b.christmas},
 ];
 const TAG_BY_KEY = Object.fromEntries(TAGS.map(t => [t.key, t]));
 let activeTag = "";

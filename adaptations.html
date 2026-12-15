@@ -276,17 +276,21 @@
   }
 
   /* filters, like the Books tab: search, section chips (Coming up, In the works, Out now, No news),
-     then Movies / Shows and To watch / Watched toggles (tap again to turn off) */
-  let section = "all", typeFilter = "all", watchTag = "", searchTerm = "";
+     then Movies / Shows, To watch / Watched and 🎄 Christmas toggles (tap again to turn off) */
+  let section = "all", typeFilter = "all", watchTag = "", searchTerm = "", xmas = false;
   try { section = localStorage.getItem("onscreen-section") || "all";
         typeFilter = localStorage.getItem("onscreen-type-filter") || "all";
-        watchTag = localStorage.getItem("onscreen-watch-tag") || ""; } catch(e) {}
+        watchTag = localStorage.getItem("onscreen-watch-tag") || "";
+        xmas = localStorage.getItem("onscreen-xmas") === "1"; } catch(e) {}
   if(!["all", "coming", "works", "out", "stalled"].includes(section)) section = "all";
   if(!["all", "movie", "show"].includes(typeFilter)) typeFilter = "all";
   if(!["", "unwatched", "watched"].includes(watchTag)) watchTag = "";
   const isMovie = a => a.kind === "Movie";
   const ofType = (a, t) => t === "all" || (t === "movie" ? isMovie(a) : !isMovie(a));
   const ofTag = (a, t) => !t || (t === "watched" ? !!a.watched : !a.watched);
+  // 🎄 Christmas: flagged here (christmas: true) or made from a Christmas book
+  const isXmas = a => !!a.christmas || a.read.some(b => typeof isChristmasBook === "function" && isChristmasBook(b));
+  const ofX = a => !xmas || isXmas(a);
   const secOf = a => a.status === "filming" || a.status === "developing" ? "works" : a.status;
   const ofSec = (a, k) => k === "all" || secOf(a) === k;
   const matches = a => !searchTerm || [a.screen, a.where, a.note, ...(a.books || []), ...a.read.map(b => b.author)]
@@ -294,7 +298,9 @@
   const chip = (cls, attr, v, label, n, on) => `<button type="button" class="${cls}" ${attr}="${v}" aria-pressed="${on}">${label}<span class="chip-n">${n}</span></button>`;
 
   function renderAll(){
-  const found = allItems.filter(matches);
+  const foundAll = allItems.filter(matches);
+  const xmasN = foundAll.filter(a => ofSec(a, section) && ofType(a, typeFilter) && ofTag(a, watchTag) && isXmas(a)).length;
+  const found = foundAll.filter(ofX);
   const inSec = found.filter(a => ofSec(a, section));
   const secs = [["all", "All"], ["coming", "Coming up"], ["works", "In the works"], ["out", "Out now"], ["stalled", "No news"]];
   const forSecs = found.filter(a => ofType(a, typeFilter) && ofTag(a, watchTag));
@@ -306,9 +312,10 @@
       chip("tag-chip", "data-t", k, label, inSec.filter(a => ofType(a, k) && ofTag(a, watchTag)).length, k === typeFilter)).join("") +
     `<span class="tag-sep" aria-hidden="true"></span>` +
     [["unwatched", "To watch"], ["watched", "✓ Watched"]].map(([k, label]) =>
-      chip("tag-chip", "data-w", k, label, inSec.filter(a => ofType(a, typeFilter) && ofTag(a, k)).length, k === watchTag)).join("");
+      chip("tag-chip", "data-w", k, label, inSec.filter(a => ofType(a, typeFilter) && ofTag(a, k)).length, k === watchTag)).join("") +
+    (xmasN || xmas ? `<span class="tag-sep" aria-hidden="true"></span>` + chip("tag-chip", "data-x", "1", "🎄 Christmas", xmasN, xmas) : "");
   const items = inSec.filter(a => ofType(a, typeFilter) && ofTag(a, watchTag));
-  const filtering = !!(searchTerm || section !== "all" || typeFilter !== "all" || watchTag);
+  const filtering = !!(searchTerm || section !== "all" || typeFilter !== "all" || watchTag || xmas);
 
   /* coming up, soonest first (month-only and year-only dates sort to the end of their period) */
   const sortKey = a => {
@@ -375,8 +382,11 @@
     renderAll(); toTop();
   });
   document.getElementById("tagRow").addEventListener("click", e => {
-    const t = e.target.closest("[data-t]"), w = e.target.closest("[data-w]");
-    if(t){
+    const t = e.target.closest("[data-t]"), w = e.target.closest("[data-w]"), x = e.target.closest("[data-x]");
+    if(x){
+      xmas = !xmas;
+      try { localStorage.setItem("onscreen-xmas", xmas ? "1" : ""); } catch(e) {}
+    } else if(t){
       typeFilter = typeFilter === t.dataset.t ? "all" : t.dataset.t;
       try { localStorage.setItem("onscreen-type-filter", typeFilter); } catch(e) {}
     } else if(w){
@@ -395,10 +405,10 @@
     e.preventDefault();
     let el = document.getElementById(l.dataset.go);
     if(!el){
-      section = "all"; typeFilter = "all"; watchTag = ""; searchTerm = "";
+      section = "all"; typeFilter = "all"; watchTag = ""; searchTerm = ""; xmas = false;
       document.getElementById("searchInput").value = "";
       try { localStorage.setItem("onscreen-section", section); localStorage.setItem("onscreen-type-filter", typeFilter);
-            localStorage.setItem("onscreen-watch-tag", watchTag); } catch(e) {}
+            localStorage.setItem("onscreen-watch-tag", watchTag); localStorage.setItem("onscreen-xmas", ""); } catch(e) {}
       renderAll();
       el = document.getElementById(l.dataset.go);
     }

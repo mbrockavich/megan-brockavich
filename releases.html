@@ -405,6 +405,7 @@
     { key: "owned",  label: "📦 Owned",   test: r => r.owned },
     { key: "short",  label: "⏱️ Short reads", test: r => SHORT.test(r.format || "") },
     { key: "dated",  label: "📅 Date set", test: r => !!r.day },
+    { key: "xmas",   label: "🎄 Christmas", test: r => !!r.christmas || (typeof CHRISTMAS_TITLES !== "undefined" && CHRISTMAS_TITLES.has(r.title)) },
   ];
   const SORTS = {
     date:   { label: "Release date", orders: [["near", "Closest to today"], ["far", "Furthest out"]] },
