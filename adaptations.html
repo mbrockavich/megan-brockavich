@@ -115,10 +115,10 @@
     -webkit-appearance:none; appearance:none; }
   .search-input::placeholder{ color: var(--ink-faint); }
   .search-input:focus{ border-color: var(--accent); }
-  .chip-row{ display:flex; gap: 7px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling: touch;
-    margin: 10px -20px 0; padding: 0 20px; }
+  .chip-row{ display:flex; gap: 9px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling: touch;
+    margin: 12px -20px 0; padding: 0 20px; }
   .chip-row::-webkit-scrollbar{ display:none; }
-  .tag-row{ margin-top: 7px; }
+  .tag-row{ margin-top: 10px; }
   .fav-chip{ flex: 0 0 auto; font: 500 13px 'Inter', sans-serif; padding: 8px 13px; border-radius: 20px;
     border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-soft);
     cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color: transparent; }
@@ -131,12 +131,13 @@
   .chip-n{ font-weight:500; font-size: 11px; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
   @media (max-width: 560px){
     .filter-bar{ margin: 0 -14px 6px; padding: 11px 14px 10px; }
-    .chip-row{ margin: 9px -14px 0; padding: 0 14px; gap: 6px; }
-    .tag-row{ margin-top: 7px; }
+    .chip-row{ margin: 11px -14px 0; padding: 0 14px; gap: 8px; }
+    .tag-row{ margin-top: 10px; }
     .fav-chip{ padding: 6px 11px; font-size: 12.5px; }
   }
   .jump{ margin: 0 0 14px; }
   section[hidden]{ display:none; }
+  .tag-sep{ flex: 0 0 1px; align-self: stretch; background: var(--border-strong); margin: 4px 4px; }
   .empty{ font-size: 13px; color: var(--ink-faint); padding: 4px 2px 8px; }
   .foot{ text-align:center; font-size: 12px; color: var(--ink-faint); margin: 22px 0 10px; line-height: 1.5; }
 </style>
@@ -151,12 +152,12 @@
     <p>Movies and shows made from books I've read.</p>
   </header>
 
-  <nav class="jump" id="jump" aria-label="Sections"></nav>
+  <div id="barTop"></div>
 
   <div class="filter-bar">
     <input type="search" class="search-input" id="searchInput" placeholder="Search by movie, show or book..." enterkeyhint="search" aria-label="Search">
-    <div class="chip-row" id="typeRow" role="toolbar" aria-label="Movies or shows"></div>
-    <div class="chip-row tag-row" id="tagRow" role="toolbar" aria-label="Watched"></div>
+    <div class="chip-row" id="secRow" role="toolbar" aria-label="Sections"></div>
+    <div class="chip-row tag-row" id="tagRow" role="toolbar" aria-label="Movies, shows and watched"></div>
   </div>
 
   <section id="secComing">
@@ -248,28 +249,40 @@
     </div>`;
   }
 
-  /* filters, like the Books tab: search, Movies / Shows chips, then To watch / Watched toggles (tap again to turn off) */
-  let typeFilter = "all", watchTag = "", searchTerm = "";
-  try { typeFilter = localStorage.getItem("onscreen-type-filter") || "all";
+  /* filters, like the Books tab: search, section chips (Coming up, In the works, Out now, No news),
+     then Movies / Shows and To watch / Watched toggles (tap again to turn off) */
+  let section = "all", typeFilter = "all", watchTag = "", searchTerm = "";
+  try { section = localStorage.getItem("onscreen-section") || "all";
+        typeFilter = localStorage.getItem("onscreen-type-filter") || "all";
         watchTag = localStorage.getItem("onscreen-watch-tag") || ""; } catch(e) {}
+  if(!["all", "coming", "works", "out", "stalled"].includes(section)) section = "all";
   if(!["all", "movie", "show"].includes(typeFilter)) typeFilter = "all";
   if(!["", "unwatched", "watched"].includes(watchTag)) watchTag = "";
   const isMovie = a => a.kind === "Movie";
   const ofType = (a, t) => t === "all" || (t === "movie" ? isMovie(a) : !isMovie(a));
   const ofTag = (a, t) => !t || (t === "watched" ? !!a.watched : !a.watched);
+  const secOf = a => a.status === "filming" || a.status === "developing" ? "works" : a.status;
+  const ofSec = (a, k) => k === "all" || secOf(a) === k;
   const matches = a => !searchTerm || [a.screen, a.where, a.note, ...(a.books || []), ...a.read.map(b => b.author)]
     .some(x => x && norm(x).includes(searchTerm));
   const chip = (cls, attr, v, label, n, on) => `<button type="button" class="${cls}" ${attr}="${v}" aria-pressed="${on}">${label}<span class="chip-n">${n}</span></button>`;
 
   function renderAll(){
   const found = allItems.filter(matches);
-  document.getElementById("typeRow").innerHTML = [["all", "All"], ["movie", "🎬 Movies"], ["show", "📺 Shows"]]
-    .map(([k, label]) => chip("fav-chip", "data-t", k, label, found.filter(a => ofType(a, k) && ofTag(a, watchTag)).length, k === typeFilter)).join("");
-  const typed = found.filter(a => ofType(a, typeFilter));
-  document.getElementById("tagRow").innerHTML = [["unwatched", "To watch"], ["watched", "✓ Watched"]]
-    .map(([k, label]) => chip("tag-chip", "data-w", k, label, typed.filter(a => ofTag(a, k)).length, k === watchTag)).join("");
-  const items = typed.filter(a => ofTag(a, watchTag));
-  const filtering = !!(searchTerm || typeFilter !== "all" || watchTag);
+  const inSec = found.filter(a => ofSec(a, section));
+  const secs = [["all", "All"], ["coming", "Coming up"], ["works", "In the works"], ["out", "Out now"], ["stalled", "No news"]];
+  const forSecs = found.filter(a => ofType(a, typeFilter) && ofTag(a, watchTag));
+  document.getElementById("secRow").innerHTML = secs
+    .map(([k, label]) => [k, label, forSecs.filter(a => ofSec(a, k)).length])
+    .map(([k, label, n]) => chip("fav-chip", "data-s", k, label, n, k === section)).join("");
+  document.getElementById("tagRow").innerHTML =
+    [["movie", "🎬 Movies"], ["show", "📺 Shows"]].map(([k, label]) =>
+      chip("tag-chip", "data-t", k, label, inSec.filter(a => ofType(a, k) && ofTag(a, watchTag)).length, k === typeFilter)).join("") +
+    `<span class="tag-sep" aria-hidden="true"></span>` +
+    [["unwatched", "To watch"], ["watched", "✓ Watched"]].map(([k, label]) =>
+      chip("tag-chip", "data-w", k, label, inSec.filter(a => ofType(a, typeFilter) && ofTag(a, k)).length, k === watchTag)).join("");
+  const items = inSec.filter(a => ofType(a, typeFilter) && ofTag(a, watchTag));
+  const filtering = !!(searchTerm || section !== "all" || typeFilter !== "all" || watchTag);
 
   /* coming up, soonest first (month-only and year-only dates sort to the end of their period) */
   const sortKey = a => {
@@ -316,7 +329,7 @@
   document.getElementById("stalledWrap").innerHTML = "";
   if(stalled.length){
     document.getElementById("stalledWrap").innerHTML = `<div class="section-title"><span>No news lately</span><small>${stalled.length}</small></div>
-      <details class="more"><summary>Announced, then went quiet <span>${stalled.length}<span class="chev">▶</span></span></summary>
+      <details class="more"${section === "stalled" ? " open" : ""}><summary>Announced, then went quiet <span>${stalled.length}<span class="chev">▶</span></span></summary>
       <div class="rows">${stalled.map(a => `<div class="row"><div class="mini">${a.read.find(x => x.cover) ? `<img src="${esc(a.read.find(x => x.cover).cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
         <div class="r-main"><div class="r-title">${esc(a.screen)}</div>
         <div class="r-meta">${esc(a.kind)} · ${esc(a.where || "")}${a.note ? "<br>" + esc(a.note) : ""}</div></div></div>`).join("")}</div></details>`;
@@ -325,24 +338,26 @@
   // while filtering, hide sections with nothing in them
   [["secComing", coming], ["secWorks", works], ["secOut", out]].forEach(([id, list]) => { document.getElementById(id).hidden = filtering && !list.length; });
   document.getElementById("noMatch").hidden = !(filtering && !items.length);
-  document.getElementById("jump").innerHTML = [
-    ["coming", coming.length, "coming up", "var(--accent)"],
-    ["works", works.length, "in the works", "var(--plum)"],
-    ["out", out.length, "out now", "var(--sage)"],
-  ].filter(x => !filtering || x[1]).map(([id, n, label, c]) => `<a href="#${id}" style="--c:${c}"><b>${n}</b>${label}</a>`).join("");
   }
 
-  document.getElementById("typeRow").addEventListener("click", e => {
-    const b = e.target.closest("[data-t]"); if(!b) return;
-    typeFilter = b.dataset.t;
-    try { localStorage.setItem("onscreen-type-filter", typeFilter); } catch(e) {}
-    renderAll();
+  // after a filter change, go back to the top of the list if you had scrolled past it
+  const toTop = () => { const m = document.getElementById("barTop"); if(m.getBoundingClientRect().top < 0) m.scrollIntoView(); };
+  document.getElementById("secRow").addEventListener("click", e => {
+    const b = e.target.closest("[data-s]"); if(!b) return;
+    section = b.dataset.s;
+    try { localStorage.setItem("onscreen-section", section); } catch(e) {}
+    renderAll(); toTop();
   });
   document.getElementById("tagRow").addEventListener("click", e => {
-    const b = e.target.closest("[data-w]"); if(!b) return;
-    watchTag = watchTag === b.dataset.w ? "" : b.dataset.w;
-    try { localStorage.setItem("onscreen-watch-tag", watchTag); } catch(e) {}
-    renderAll();
+    const t = e.target.closest("[data-t]"), w = e.target.closest("[data-w]");
+    if(t){
+      typeFilter = typeFilter === t.dataset.t ? "all" : t.dataset.t;
+      try { localStorage.setItem("onscreen-type-filter", typeFilter); } catch(e) {}
+    } else if(w){
+      watchTag = watchTag === w.dataset.w ? "" : w.dataset.w;
+      try { localStorage.setItem("onscreen-watch-tag", watchTag); } catch(e) {}
+    } else return;
+    renderAll(); toTop();
   });
   document.getElementById("searchInput").addEventListener("input", e => {
     searchTerm = norm(e.target.value);
