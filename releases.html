@@ -136,7 +136,88 @@
   .tag.s-owned{ background: color-mix(in srgb, var(--star) 18%, transparent); color: #8a6420; }
   .card.read .cover{ opacity: .75; }
   .date.past{ background: color-mix(in srgb, var(--sage) 14%, transparent); color: #4e6b44; }
-  .seg.top{ justify-content:center; margin: 10px 0 4px; }
+  /* filter bar: the same search box, chips and Sort as the Books tab */
+  .filter-bar{
+    position: sticky; top: env(safe-area-inset-top); z-index: 40;
+    background: rgba(247,244,239,0.92);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    padding: 14px 0; margin: 14px 0 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-bar-inner{ max-width: 860px; margin:0 auto; padding:0 20px; }
+  .search-input{
+    width:100%; padding: 10px 16px; border: 1px solid var(--border-strong);
+    border-radius: 8px; font-family:'Inter', sans-serif; font-size: 15px;
+    background: var(--surface); color: var(--ink); outline:none; margin-bottom:10px;
+    -webkit-appearance:none; appearance:none;
+  }
+  .search-input::placeholder{ color: var(--ink-faint); }
+  .search-input::-webkit-search-cancel-button{ cursor:pointer; }
+  .search-input:focus{ border-color: var(--accent); }
+  .search-row{ display:flex; gap:8px; align-items:stretch; }
+  .search-row .search-input{ flex:1; min-width:0; }
+  .filter-toggle{ display:none; }
+  .filter-selects{ display:flex; gap: 8px; flex-wrap:wrap; margin-top: 10px; }
+  .filter-field{ flex: 1 1 140px; display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .filter-field > label{ font-size: 11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color: var(--ink-soft); }
+  .filter-select{
+    width:100%; padding: 10px 14px; border: 1px solid var(--border-strong);
+    border-radius: 8px; font-family:'Inter', sans-serif; font-size: 14px; font-weight:500;
+    background: var(--surface); color: var(--ink); cursor:pointer;
+    -webkit-appearance:none; appearance:none; padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237a7160' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position: right 14px center; background-size: 12px 8px;
+    text-overflow: ellipsis;
+  }
+  .filter-select:focus{ border-color: var(--accent); outline:none; }
+  .sort-field{ flex: 2 1 300px; }
+  .sort-pair{ display:flex; gap:6px; }
+  .sort-pair .filter-select{ flex: 1 1 50%; min-width:0; }
+  .fav-chip{
+    flex: 0 0 auto; font: 500 13px 'Inter', sans-serif; padding: 8px 13px; border-radius: 20px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-soft);
+    cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .fav-chip[aria-pressed="true"]{ background: var(--accent); border-color: var(--accent); color:#fff; font-weight:600; }
+  .fav-chip:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .chip-n{ font-weight:500; font-size: 11px; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .chip-row{ display:flex; gap: 7px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling: touch;
+    margin: 0 -20px; padding: 0 20px; }
+  .chip-row::-webkit-scrollbar{ display:none; }
+  .tag-row{ margin-top: 7px; }
+  .tag-row:empty{ display:none; }
+  .tag-chip{ flex: 0 0 auto; font: 500 12px 'Inter', sans-serif; padding: 5px 11px; border-radius: 20px;
+    border: 1px dashed var(--border-strong); background: transparent; color: var(--ink-soft); cursor:pointer;
+    white-space:nowrap; -webkit-tap-highlight-color: transparent; }
+  .tag-chip[aria-pressed="true"]{ border-style: solid; border-color: var(--ink); background: var(--ink); color: #fff; font-weight:600; }
+  .tag-chip:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .jump{ margin: 12px 0 0; }
+  .section-title{ scroll-margin-top: calc(var(--barH, 140px) + 10px + env(safe-area-inset-top)); }
+  .clear-link{ font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  @media (max-width: 700px){
+    .filter-bar{ padding: 11px 0; }
+    .filter-bar-inner{ padding: 0 16px; }
+    .search-input{ padding: 11px 14px; margin-bottom: 0; font-size: 16px; }
+    .search-row{ margin-bottom: 9px; }
+    .filter-toggle{
+      display:flex; align-items:center; gap:6px; flex:0 0 auto; padding: 0 14px;
+      border:1px solid var(--border-strong); border-radius:8px; background: var(--surface);
+      color: var(--ink); font: 600 14px 'Inter', sans-serif; cursor:pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .filter-toggle svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+    .filter-toggle[aria-expanded="true"]{ border-color: var(--accent); color: var(--accent); }
+    .filter-count{ min-width:18px; height:18px; padding:0 5px; border-radius:9px; background: var(--accent); color:#fff;
+      font-size:11px; display:inline-flex; align-items:center; justify-content:center; }
+    .filter-count[hidden]{ display:none; }
+    .filter-selects{ flex-direction:column; display:none; gap: 10px; }
+    .filter-bar.filters-open .filter-selects{ display:flex; }
+    .filter-field{ flex: 0 0 auto; }
+    .filter-select{ font-size: 16px; padding: 12px 14px; }
+  }
+  @media (max-width: 560px){
+    .fav-chip{ padding: 6px 11px; font-size: 12.5px; }
+    .chip-row{ margin: 0 -16px; padding: 0 16px; gap: 6px; }
+  }
 </style>
 <script src="reading-data.js"></script>
 <script src="owned-books-data.js"></script>
@@ -150,9 +231,33 @@
     <p>New and upcoming books from my series, quests and authors.</p>
   </header>
 
-  <div class="seg top" id="whoSeg" role="group" aria-label="Show"></div>
   <nav class="jump" id="jump" aria-label="Sections"></nav>
+</div>
 
+<div class="filter-bar" id="filterBar">
+  <div class="filter-bar-inner">
+    <div class="search-row">
+      <input type="search" class="search-input" id="searchInput" placeholder="Search by title, author or series..." enterkeyhint="search">
+      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterSelects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <span>Sort</span><span class="filter-count" id="filterCount" hidden></span>
+      </button>
+    </div>
+    <div class="chip-row" id="chipRow" role="toolbar" aria-label="Show"></div>
+    <div class="chip-row tag-row" id="tagRow" role="toolbar" aria-label="Tags"></div>
+    <div class="filter-selects" id="filterSelects">
+      <div class="filter-field sort-field">
+        <label for="sortKey">Sort by</label>
+        <div class="sort-pair">
+          <select class="filter-select" id="sortKey"></select>
+          <select class="filter-select" id="sortDir" aria-label="Sort order"></select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" style="padding-top:0">
   <div class="section-title" id="week"><span>Out this week</span><small id="weekN"></small></div>
   <div id="weekList"></div>
 
@@ -162,7 +267,6 @@
   <div id="tbaWrap"></div>
 
   <div class="section-title" id="recent"><span>Recently out</span><small id="recentN"></small></div>
-  <div class="seg" id="readSeg" role="group" aria-label="Show"></div>
   <div id="recentList"></div>
 
   <p class="foot" id="foot"></p>
@@ -282,23 +386,69 @@
   /* soonest first: exact dates by day, a month-only date at the end of its month, a year at the end of its year */
   const soonKey = r => (r.day || lastDay(r.date) || new Date(9e15)).getTime() + (r.day ? 0 : 1);
   const store = (k, v) => { try { if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) {} };
-  let who = store("releases-who") || "all";
-  let readF = store("releases-read") || "all";
-  const pass = r => who === "all" || (who === "picks" ? r.why === "pick" : r.why !== "pick");
-
+  /* ---------- filters, like the Books tab: a row of chips (one pick), a row of tag toggles, search and sort ---------- */
+  const SHOW = [
+    ["all", "All", r => true],
+    ["mine", "📚 My list", r => r.why !== "pick"],
+    ["series", "🔁 My series", r => r.why === "series"],
+    ["quest", "🗺️ Quests", r => r.why === "quest"],
+    ["author", "✍️ My authors", r => r.why === "author"],
+    ["pick", "✨ Picks for me", r => r.why === "pick"],
+  ];
+  const SHORT = /novella|short stor/i;
+  const TAGS = [
+    { key: "unread", label: "📖 To read", test: r => !r.read },
+    { key: "read",   label: "✓ Read",     test: r => !!r.read },
+    { key: "owned",  label: "📦 Owned",   test: r => r.owned },
+    { key: "short",  label: "⏱️ Short reads", test: r => SHORT.test(r.format || "") },
+    { key: "dated",  label: "📅 Date set", test: r => !!r.day },
+  ];
+  const SORTS = {
+    date:   { label: "Release date", orders: [["near", "Closest to today"], ["far", "Furthest out"]] },
+    title:  { label: "Title",        orders: [["asc", "A → Z"], ["desc", "Z → A"]] },
+    author: { label: "Author",       orders: [["asc", "A → Z"], ["desc", "Z → A"]] },
+  };
+  let show = store("releases-show") || "all";
+  if(!SHOW.some(s => s[0] === show)) show = "all";
+  let tag = store("releases-tag") || "";
+  if(tag && !TAGS.some(t => t.key === tag)) tag = "";
+  let sortKey = store("releases-sort") || "date";
+  if(!SORTS[sortKey]) sortKey = "date";
+  let sortDir = store("releases-sortdir") || SORTS[sortKey].orders[0][0];
+  if(!SORTS[sortKey].orders.some(o => o[0] === sortDir)) sortDir = SORTS[sortKey].orders[0][0];
+  let query = "";
+  const showTest = k => (SHOW.find(s => s[0] === k) || SHOW[0])[2];
+  const tagTest = k => { const t = TAGS.find(t => t.key === k); return t ? t.test : () => true; };
+  const matchesQuery = r => !query || norm([r.title, r.author, r.series, r.tie].join(" ")).includes(query);
+  const pass = r => showTest(show)(r) && tagTest(tag)(r) && matchesQuery(r);
+  const byText = f => (a, b) => norm(a[f]).localeCompare(norm(b[f])) || norm(a.title).localeCompare(norm(b.title));
+  // "Closest to today" means soonest for books still to come and newest for books already out
+  function sortList(list, ahead){
+    if(sortKey === "date"){
+      list.sort((a, b) => ahead ? soonKey(a) - soonKey(b) : soonKey(b) - soonKey(a));
+      if(sortDir === "far") list.reverse();
+    } else {
+      list.sort(byText(sortKey));
+      if(sortDir === "desc") list.reverse();
+    }
+    return list;
+  }
   function render(){
-    const shown = items.filter(pass);
-    const week = shown.filter(r => r.group === "week").sort((a, b) => a.day - b.day);
-    const soon = shown.filter(r => r.group === "soon").sort((a, b) => soonKey(a) - soonKey(b));
+    const live = items.filter(r => r.group !== "old");
+    const shown = live.filter(pass);
+    const filtered = show !== "all" || tag || query;
+    const none = what => filtered ? `<div class="empty">No ${what} match these filters. <button type="button" class="clear-link" data-clear>Show everything</button></div>` : "";
+    const week = sortList(shown.filter(r => r.group === "week"), true);
+    const soon = sortList(shown.filter(r => r.group === "soon"), true);
     const tba = shown.filter(r => r.group === "tba");
-    const recentAll = shown.filter(r => r.group === "recent").sort((a, b) => soonKey(b) - soonKey(a));
-    const recent = recentAll.filter(r => readF === "all" || (readF === "read" ? r.read : !r.read));
-
+    if(sortKey !== "date") sortList(tba, true);
+    const recentAll = sortList(shown.filter(r => r.group === "recent"), false);
+    const recent = recentAll;
     document.getElementById("weekList").innerHTML = week.map(r => card(r, { date: true, past: r.day < today })).join("") ||
       `<div class="empty">Nothing from your list comes out this week.</div>`;
     document.getElementById("weekN").textContent = week.length || "";
     document.getElementById("soonList").innerHTML = soon.map(r => card(r, { date: true, when: !r.day })).join("") ||
-      `<div class="empty">Nothing with a date right now.</div>`;
+      none("upcoming books") || `<div class="empty">Nothing with a date right now.</div>`;
     document.getElementById("soonN").textContent = soon.length || "";
 
     document.getElementById("tbaWrap").innerHTML = tba.length ? `<div class="section-title"><span>Announced, no date yet</span><small>${tba.length}</small></div>
@@ -308,16 +458,9 @@
         <div class="r-meta">${esc(r.author)} · ${r.why === "series" ? "Next in " + esc(r.tie) : r.why === "quest" ? "Quest: " + esc(r.tie) : esc(WHY[r.why])}${r.note ? "<br>" + esc(r.note) : ""}</div></div></div>`).join("")}</div></details>` : "";
 
     document.getElementById("recentList").innerHTML = recent.map(r => card(r, { date: true, past: true, when: !r.day })).join("") ||
-      `<div class="empty">${readF === "read" ? "Nothing here marked read yet." : "You've read everything here."}</div>`;
+      none("recent books") || `<div class="empty">Nothing came out recently.</div>`;
     document.getElementById("recentN").textContent = recentAll.length || "";
-    const nR = recentAll.filter(r => r.read).length;
-    document.getElementById("readSeg").innerHTML = [["all", "All", recentAll.length], ["unread", "To read", recentAll.length - nR], ["read", "Read", nR]]
-      .map(([k, label, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === readF}">${label} ${n}</button>`).join("");
-
-    const nPick = items.filter(r => r.why === "pick" && r.group !== "old").length;
-    const nMine = items.filter(r => r.why !== "pick" && r.group !== "old").length;
-    document.getElementById("whoSeg").innerHTML = [["all", "Everything", nMine + nPick], ["mine", "My list", nMine], ["picks", "Picks for me", nPick]]
-      .map(([k, label, n]) => `<button type="button" data-w="${k}" aria-pressed="${k === who}">${label} ${n}</button>`).join("");
+    renderChips(live);
 
     document.getElementById("jump").innerHTML = [
       ["week", week.length, "this week", "var(--sage)"],
@@ -325,15 +468,68 @@
       ["recent", recentAll.length, "recently out", "var(--plum)"],
     ].map(([id, n, label, c]) => `<a href="#${id}" style="--c:${c}"><b>${n}</b>${label}</a>`).join("");
   }
-  document.getElementById("readSeg").addEventListener("click", e => {
-    const b = e.target.closest("button[data-f]"); if(!b) return;
-    readF = b.dataset.f; store("releases-read", readF); render();
+  /* chips show how many books each pick would leave, given the other filters */
+  const chipRow = document.getElementById("chipRow"), tagRow = document.getElementById("tagRow");
+  let chipsShown = false;
+  function renderChips(live){
+    const keep = chipRow.scrollLeft;
+    const base = live.filter(r => tagTest(tag)(r) && matchesQuery(r));
+    chipRow.innerHTML = SHOW.map(([k, label, test]) => {
+      const n = base.filter(test).length;
+      return (n || k === show || k === "all") ? `<button type="button" class="fav-chip" data-v="${k}" aria-pressed="${k === show}">${label}<span class="chip-n">${n}</span></button>` : "";
+    }).join("");
+    chipRow.scrollLeft = keep;
+    const tagBase = live.filter(r => showTest(show)(r) && matchesQuery(r));
+    // a tag that would hide nothing (say, To read when nothing is read yet) stays out of the row
+    tagRow.innerHTML = TAGS.map(t => {
+      const n = tagBase.filter(t.test).length;
+      return ((n && n < tagBase.length) || t.key === tag) ? `<button type="button" class="tag-chip" data-tag="${t.key}" aria-pressed="${t.key === tag}">${t.label}<span class="chip-n">${n}</span></button>` : "";
+    }).join("");
+    if(!chipsShown){   // first time: bring a saved pick into view
+      chipsShown = true;
+      const on = chipRow.querySelector('[aria-pressed="true"]');
+      if(on && on.offsetLeft + on.offsetWidth > chipRow.clientWidth) chipRow.scrollLeft = on.offsetLeft - 16;
+    }
+    // the Sort button gets a dot when the order isn't the usual one
+    const fc = document.getElementById("filterCount");
+    fc.hidden = sortKey === "date" && sortDir === "near";
+    fc.textContent = "1";
+    document.documentElement.style.setProperty("--barH", document.getElementById("filterBar").offsetHeight + "px");
+  }
+  chipRow.addEventListener("click", e => {
+    const b = e.target.closest(".fav-chip"); if(!b) return;
+    show = b.dataset.v; store("releases-show", show); render();
   });
-  document.getElementById("whoSeg").addEventListener("click", e => {
-    const b = e.target.closest("button[data-w]"); if(!b) return;
-    who = b.dataset.w; store("releases-who", who); render();
+  tagRow.addEventListener("click", e => {
+    const b = e.target.closest(".tag-chip"); if(!b) return;
+    tag = tag === b.dataset.tag ? "" : b.dataset.tag;   // tap again to turn it off
+    store("releases-tag", tag); render();
   });
+  document.getElementById("searchInput").addEventListener("input", e => { query = norm(e.target.value); render(); });
+  document.addEventListener("click", e => {
+    if(!e.target.closest("[data-clear]")) return;
+    show = "all"; tag = ""; query = ""; document.getElementById("searchInput").value = "";
+    store("releases-show", show); store("releases-tag", tag); render();
+  });
+  /* sort: same two dropdowns as the Books tab */
+  const sortKeyEl = document.getElementById("sortKey"), sortDirEl = document.getElementById("sortDir");
+  function fillSort(){
+    sortKeyEl.innerHTML = Object.entries(SORTS).map(([k, o]) => `<option value="${k}"${k === sortKey ? " selected" : ""}>${o.label}</option>`).join("");
+    sortDirEl.innerHTML = SORTS[sortKey].orders.map(([k, l]) => `<option value="${k}"${k === sortDir ? " selected" : ""}>${l}</option>`).join("");
+  }
+  sortKeyEl.addEventListener("change", () => {
+    sortKey = sortKeyEl.value; sortDir = SORTS[sortKey].orders[0][0];
+    store("releases-sort", sortKey); store("releases-sortdir", sortDir); fillSort(); render();
+  });
+  sortDirEl.addEventListener("change", () => { sortDir = sortDirEl.value; store("releases-sortdir", sortDir); render(); });
+  const filterBar = document.getElementById("filterBar"), filterToggle = document.getElementById("filterToggle");
+  filterToggle.addEventListener("click", () => {
+    const open = filterBar.classList.toggle("filters-open");
+    filterToggle.setAttribute("aria-expanded", open);
+  });
+  fillSort();
   render();
+  addEventListener("resize", () => document.documentElement.style.setProperty("--barH", filterBar.offsetHeight + "px"));
 
   const checked = RELEASES.map(r => r.checked).filter(Boolean).sort().pop();
   if(checked){

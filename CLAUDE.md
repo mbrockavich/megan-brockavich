@@ -29,6 +29,7 @@
 ## New Releases (releases.html)
 - New and upcoming books from Megan's series, quests and authors, plus a few picks that fit her taste. Data lives in `releases-data.js` (`RELEASES`); the field guide is at the top of that file.
 - The page sorts itself by today's date: Out this week (Monday to Sunday), Coming soon, Announced with no date yet, and Recently out (last 6 months). Read and Owned badges come from reading-data.js and owned-books-data.js.
+- Filters work like the Books tab: a sticky bar with search, one-pick chips (All, My list, My series, Quests, My authors, Picks), dashed tag toggles (To read, Read, Owned, Short reads, Date set; a tag that would hide nothing is left out) and a Sort dropdown. Picks are saved in localStorage (releases-show, releases-tag, releases-sort, releases-sortdir).
 - Covers: give each book an `isbn` (and a `cover` link if you have one). The page tries `cover`, then Open Library and Amazon by ISBN, then shows a plain title cover.
 - Rules: skip books she has read, books in DNF'd series, and authors she rated 2 stars or lower. Keep picks to a few. Only mark `sure:true` when a publisher, author or major store page shows the date.
 - Her weekly Monday book roundup updates this file: add new books, fix dates, set `checked`, update the "Last full check" line, and bump CACHE in library-sw.js.
