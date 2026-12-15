@@ -84,7 +84,7 @@ const RELEASES = [
     isbn:"9798217195558", src:"https://parnassusbooks.net/book/9798217195558", sure:true, checked:"2026-12-14" },
   { title:"Dungeon Crawler Carl, Vol. 3", author:"Matt Dinniman", series:"Dungeon Crawler Carl (graphic novel) #3", format:"Graphic novel", date:"2027-03-23", when:"Mar 23, 2027", why:"series", tie:"Dungeon Crawler Carl (Graphic Novel)",
     blurb:"The next collected volume of the full color comics adaptation of Dungeon Crawler Carl.",
-    cover:"https://covers.openlibrary.org/b/isbn/9781638495000-L.jpg?default=false",
+    cover:"https://covers.openlibrary.org/b/isbn/9781638495000-L.jpg?default=false", isbn:"9781638495000",
     src:"https://www.simonandschuster.ca/books/Dungeon-Crawler-Carl-Vol-2-(Graphic-Novel)/Matt-Dinniman/Dungeon-Crawler-Carl-(WEBTOON-Graphic-Novel)/9781638494812", sure:true, checked:"2026-12-14" },
   { title:"Daemonica", author:"Kaylie Smith", series:"Wicked Games #3", format:"Novel", date:"2027-04-13", when:"Apr 13, 2027", why:"series", tie:"Wicked Games",
     blurb:"Gwen enters deadly trials at a secret society in Hell to save her dying brother and must face her former love Sevin Silver.",
