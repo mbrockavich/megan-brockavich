@@ -160,7 +160,7 @@
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); margin: 0 0 5px 4px; }
   .field .hint { font-size: 0.74rem; color: var(--ink-soft); margin: 4px 0 0 4px; line-height: 1.35; }
-  input[type=text], input[type=number], input[type=search], input[type=password] {
+  input[type=text], input[type=number], input[type=search] {
     width: 100%; border: 2px solid var(--line); background: var(--paper); border-radius: 14px; padding: 12px 14px;
     font: 600 1rem 'Nunito', sans-serif; color: var(--ink); outline: none;
   }
@@ -172,7 +172,6 @@
   .btn.ghost { background: transparent; color: var(--ink-soft); }
   .btn.danger { background: transparent; color: #B4475A; }
   .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-  [hidden] { display: none !important; }
 
   .results { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
   .result { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: center; background: var(--paper);
@@ -396,18 +395,6 @@
     <input type="number" inputmode="numeric" id="sGoal" min="1" />
   </div>
   <div class="field">
-    <label for="syncPin">Sync with Claude</label>
-    <div class="hint" id="syncHint" style="margin:0 0 8px 4px">Sends your pages read to your private Afford It data so Claude can track your reading habit. Covers stay on this phone.</div>
-    <div id="syncConnect">
-      <input type="password" inputmode="numeric" id="syncPin" placeholder="Your Afford It PIN" autocomplete="off" />
-      <div class="btns"><button class="btn soft" id="syncBtn" type="button">Connect</button></div>
-    </div>
-    <div class="btns" id="syncOn" hidden>
-      <button class="btn soft" id="syncNow" type="button">Sync now</button>
-      <button class="btn ghost" id="syncOff" type="button">Stop syncing</button>
-    </div>
-  </div>
-  <div class="field">
     <label>Backup</label>
     <div class="hint" style="margin:0 0 8px 4px">Your books are saved on this device. Download a backup now and then so you never lose them.</div>
     <div class="btns">
@@ -456,43 +443,6 @@
     state.history[state.day.date] = readToday();
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (e) { toast("Couldn't save — storage is full. Try a smaller cover."); }
-    queueSync();
-  }
-
-  /* ---------- sync with Claude (copy goes to the Afford It server, saved privately) ---------- */
-  var SYNC_API = "https://afford-it.brockavichmegan.workers.dev";
-  var SYNC_KEY = "pagePacer.sync";
-  var syncT = null;
-  function syncGet() { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; } }
-  function syncSet(o) { try { if (o) localStorage.setItem(SYNC_KEY, JSON.stringify(o)); else localStorage.removeItem(SYNC_KEY); } catch (e) {} }
-  function queueSync(now) {
-    if (!syncGet().token) return;
-    clearTimeout(syncT);
-    syncT = setTimeout(pushSync, now ? 0 : 15000);
-  }
-  function pushSync(loud) {
-    clearTimeout(syncT); syncT = null;
-    var s = syncGet(); if (!s.token) return Promise.resolve(false);
-    var copy = JSON.parse(JSON.stringify(state));
-    copy.books.forEach(function (b) { delete b.cover; });
-    return fetch(SYNC_API + "/reading", {
-      method: "PUT", keepalive: true,
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.token },
-      body: JSON.stringify(copy)
-    }).then(function (r) {
-      if (r.status === 401) { syncSet(null); syncUI(); toast("Sync stopped. Connect again in Settings."); return false; }
-      if (!r.ok) throw new Error(r.status);
-      s.at = new Date().toISOString(); syncSet(s); syncUI();
-      if (loud) toast("Synced 💗");
-      return true;
-    }).catch(function () { if (loud) toast("Couldn't sync right now. It'll try again later."); return false; });
-  }
-  function syncUI() {
-    var s = syncGet(), on = !!s.token;
-    $("syncConnect").hidden = on; $("syncOn").hidden = !on;
-    $("syncHint").textContent = on
-      ? "Syncing is on." + (s.at ? " Last synced " + new Date(s.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + "." : "")
-      : "Sends your pages read to your private Afford It data so Claude can track your reading habit. Covers stay on this phone.";
   }
 
   function rollover() {
@@ -896,25 +846,9 @@
     e.target.value = "";
   };
 
-  $("syncBtn").onclick = function () {
-    var pin = $("syncPin").value.trim(); if (!pin) { toast("Type your Afford It PIN"); return; }
-    $("syncBtn").disabled = true;
-    fetch(SYNC_API + "/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: pin, who: "megan" }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "That didn't work."); return j; }); })
-      .then(function (j) { $("syncPin").value = ""; syncSet({ token: j.token }); syncUI(); return pushSync(true); })
-      .catch(function (e) { toast(e.message || "Couldn't connect"); })
-      .then(function () { $("syncBtn").disabled = false; });
-  };
-  $("syncNow").onclick = function () { pushSync(true); };
-  $("syncOff").onclick = function () { syncSet(null); syncUI(); toast("Syncing is off"); };
-
   /* ---------- go ---------- */
-  rollover(); render(); syncUI(); queueSync(true);
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { if (syncT) pushSync(); return; }
-    if (rollover()) render();
-    queueSync(true);
-  });
+  rollover(); render();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && rollover()) render(); });
   setInterval(function () { if (rollover()) render(); }, 60000);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
