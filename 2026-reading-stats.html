@@ -304,12 +304,13 @@
    Earlier years (pastReads) only record the month, so those parts hide. */
 
 const MASTER_GENRES = [
-  "Fantasy","Science Fiction","Suspense","Horror","Romance","Literary/Contemporary Fiction",
-  "Classic Literature","Historical Fiction","Mythology","Graphic Novel","Nonfiction","Memoir/Biography"
+  "Fantasy","Romantasy","Romance","Science Fiction","Thriller & Mystery","Horror",
+  "Literary/Contemporary Fiction","Classic Literature","Historical Fiction","Nonfiction","Memoir/Biography"
 ];
-const AGE_TAGS = ["Young Adult", "Middle Grade", "Short Stories"];   // shown under "Also tracked"
+// Tags, not genres: shown under "Also tracked", never part of the genre balance
+const AGE_TAGS = ["Young Adult", "Middle Grade", "Short Stories", "Graphic Novel", "Mythology"];
 const GENRE_EMOJI = {
-  "Fantasy":"🐉","Science Fiction":"🚀","Suspense":"🔪","Horror":"🎃","Romance":"💛",
+  "Fantasy":"🐉","Romantasy":"🥀","Science Fiction":"🚀","Thriller & Mystery":"🔪","Suspense":"🔪","Horror":"🎃","Romance":"💛",
   "Literary/Contemporary Fiction":"📖","Classic Literature":"🕰️","Historical Fiction":"🏛️",
   "Mythology":"🏺","Graphic Novel":"🎨","Nonfiction":"🧠","Memoir/Biography":"🪞",
   "Young Adult":"🎒","Middle Grade":"🧸","Short Stories":"📄","Spicy":"🌶️"

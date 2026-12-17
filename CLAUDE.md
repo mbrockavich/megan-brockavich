@@ -33,3 +33,9 @@
 - Covers: give each book an `isbn` (and a `cover` link if you have one). The page tries `cover`, then Open Library and Amazon by ISBN, then shows a plain title cover.
 - Rules: skip books she has read, books in DNF'd series, and authors she rated 2 stars or lower. Keep picks to a few. Only mark `sure:true` when a publisher, author or major store page shows the date.
 - Her weekly Monday book roundup updates this file: add new books, fix dates, set `checked`, update the "Last full check" line, and bump CACHE in library-sw.js.
+
+## Genres (reading-data.js)
+- Megan's 11 genres (Dec 2026): Fantasy, Romantasy, Romance, Science Fiction, Thriller & Mystery, Horror, Literary/Contemporary Fiction, Classic Literature, Historical Fiction, Nonfiction, Memoir/Biography. Each book gets ONE main genre, listed first, so the genre balance adds up.
+- Tags, not genres: Young Adult, Middle Grade, Short Stories, Graphic Novel, Mythology. Add them after the main genre. They show under "Also tracked" and as tag toggles, never in the genre balance.
+- Romantasy = fantasy where the romance drives the story (Zodiac Academy, ACOTAR, Fourth Wing, Lore Olympus). Throne of Glass, Caraval / Once Upon a Broken Heart and Twilight stay Fantasy (her call).
+- The genre lists live in 2026-reading-stats.html (MASTER_GENRES, AGE_TAGS, GENRE_EMOJI) and all-books.html (GENRE_EMOJI, AGE_TAGS, TAGS). Keep them in step with the guide at the top of reading-data.js.
