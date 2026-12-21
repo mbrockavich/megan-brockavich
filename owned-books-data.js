@@ -61,7 +61,7 @@ const OWNED_BOOKS = {
     {title:"Actually, Nevermind", author:"Taylor Tomlinson", narrator:"Taylor Tomlinson", cover:"actually-nevermind/actually-nevermind-cover.jpg"},
     {title:"Save the Cat! Writes a Novel", author:"Jessica Brody", narrator:"", cover:"https://covers.openlibrary.org/b/isbn/9780399579745-L.jpg"},
     {title:"Son of a Witch", author:"Gregory Maguire", narrator:"", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1370992595i/13521.jpg"},
-    {title:"Poems & Prayers", author:"Matthew McConaughey", narrator:"", cover:"https://covers.openlibrary.org/b/isbn/9781984862105-L.jpg"},
+    {title:"Poems & Prayers", author:"Matthew McConaughey", narrator:"", cover:"https://covers.openlibrary.org/b/isbn/9781984862105-L.jpg"},    {title:"The Lion & the Deathless Dark", author:"Carissa Broadbent", narrator:"", cover:"https://bookandmortar.com/cdn/shop/files/81WjfUa5WXL.jpg?v=1761210854&width=900"},
   ],
   physical: [
     {title:"Cryptid Club", author:"Sarah Andersen", cover:"https://covers.openlibrary.org/b/isbn/9781524875541-L.jpg"},
