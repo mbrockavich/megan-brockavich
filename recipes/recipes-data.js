@@ -2584,3 +2584,112 @@ R({ id: 'b7c1e4a29d3f4e6a8c2b5d7e9f1a3c50', name: 'One Chocolate Chip Cookie for
 ## Notes
 
 - *Measuring the flour right matters a lot here. Weigh it, or fluff the flour, spoon it into the cup and sweep off the extra with a knife.` });
+
+R({ id: '438df2ab998881a18285d7a88488a6d2', name: 'Make-Ahead Hash Brown Patty Breakfast Casserole', emoji: '🥔',
+  cats: ['Breakfast'], source: 'AI-generated', time: 'About 1 hour, plus overnight in the fridge',
+  body: `<b>Serves:</b> 8. Assemble the night before, bake in the morning. Planned for Christmas morning 2026.
+
+Adapted from [Pillsbury's overnight country sausage hash brown casserole](https://pillsbury.com/recipes/overnight-country-sausage-hash-brown-casserole/e6b3ef2a-3e5f-4db5-9684-c5b199f3482f), swapping in hash brown patties (like McDonald's) and adding jalapeños, inspired by a sheet pan hash brown egg casserole video from broccyourbody.
+
+## Ingredients
+
+- About 10 frozen hash brown patties
+- 1 lb breakfast sausage (hot if you like heat)
+- 10 eggs
+- 1 1/2 cups milk
+- 1 1/2 cups shredded sharp cheddar, divided
+- 1 to 2 jalapeños, diced
+- 2 to 3 scallions, sliced
+- Salt and pepper
+
+## The night before
+
+1. Heat the oven to 425°F. Bake the hash brown patties on a sheet pan for about 15 minutes, so they hold up overnight.
+2. Grease a 9x13 baking dish and lay the patties in it.
+3. Brown the sausage in a skillet until no pink remains, crumble it, drain, and spread it over the patties.
+4. Scatter the diced jalapeños and 1 cup of the cheddar on top.
+5. Whisk the eggs, milk, salt and pepper, and pour it evenly over everything.
+6. Cover and refrigerate 8 to 12 hours.
+
+## In the morning
+
+1. Heat the oven to 350°F. Uncover and sprinkle the last 1/2 cup cheddar on top.
+2. Bake uncovered about 45 to 55 minutes, until the center is set. The patties are a swap from the original, so check the center before taking it out.
+3. Rest 10 minutes, then top with scallions.
+
+## Tips
+
+- For more heat, use hot sausage or leave some jalapeño seeds in.
+- Pickled jalapeños work too; pat them dry first.` });
+
+R({ id: '43ddf2ab9988818d97e9fb940ed78347', name: "Dad's Clam Chowder (Stovetop)", emoji: '🐚',
+  cats: ['Soup', 'Seafood', "Mike's Seafood Recipe"], source: "Mike's Seafood (Dad)", time: 'About 45 min',
+  body: `<b>Makes:</b> about 2½ to 3 quarts. Stovetop version, as printed in Papa Colin's Recipes from the Beach (page 16). Same ingredients as the [[Dad’s Clam Chowder (Slow Cooker)|slow cooker version]].
+
+## Ingredients
+
+- <b>Bacon:</b> 6 to 8 oz, diced
+- <b>Black pepper:</b> 1 tsp, more to taste at the end
+- <b>Thyme:</b> ⅛ tsp
+- <b>Celery:</b> 2 stalks, diced
+- <b>Onion:</b> ½ large, diced
+- <b>Potatoes:</b> ¾ lb Yukon Gold, peeled and cut into small (about ⅜-inch) cubes
+- <b>Clam juice:</b> 3 cups (24 fl oz)
+- <b>Chopped clams:</b> 2 cans (6.5 oz each), drained, with the juice saved
+- <b>Coffee-mate Original powder:</b> 1¼ cups
+- <b>Hot water:</b> 4 cups
+- <b>Clam base:</b> 2 Tbsp to start
+- <b>Cornstarch slurry:</b> 6 Tbsp cornstarch whisked smooth with 6 Tbsp cold water
+
+## Steps
+
+1. <b>Brown the bacon:</b> In a large soup pot over medium heat, cook the bacon until it's browned and there's a big puddle of rendered fat in the pot. Don't add any liquid until the bacon is done. If you want some for topping, set aside about ⅓ of the cooked bacon.
+2. <b>Season:</b> Stir in the black pepper and thyme and cook for 30 seconds.
+3. <b>Add the vegetables:</b> Add the celery, potatoes and onion and stir to coat them in the bacon fat.
+4. <b>Simmer the potatoes:</b> Pour in the 3 cups of clam juice and the juice saved from the canned clams. Simmer until the potatoes are almost done, about 10 to 15 minutes.
+5. <b>Make the creamer mix:</b> While the potatoes cook, whisk the Coffee-mate into the 4 cups of hot water until there are no lumps, then whisk in the clam base until it dissolves.
+6. <b>Add the creamer and clams:</b> Stir the creamer mix and the drained clams into the pot. Bring it to a boil, stirring often so nothing sticks to the bottom.
+7. <b>Thicken:</b> Re-stir the cornstarch slurry and pour it in slowly while stirring. Once the chowder thickens, it's done.
+8. <b>Taste and adjust:</b> <b>Flavor:</b> add clam base ½ Tbsp at a time. <b>Pepper:</b> add more black pepper to taste. <b>Thickness:</b> if you want it thicker, whisk 1 Tbsp cornstarch with 1 Tbsp cold water and stir it in. Let it thicken before adding more.
+9. <b>Serve:</b> Top with the reserved bacon.
+
+## Tips
+
+- <b>Why the bacon comes first:</b> Bacon browns and renders its fat at about 350°F, but liquid can't get hotter than 212°F until it boils away. Add the liquid too soon and the bacon stops browning.
+- <b>Keep it white:</b> A true chowder should be very white. Cooking it on the stove instead of in a slow cooker keeps the creamer from turning yellow.
+- <b>Salt:</b> Clam base and bacon are both salty, so taste before adding more base and skip extra salt.
+- <b>Leftovers:</b> It thickens a lot in the fridge. Thin it with a splash of water or creamer mix when you reheat it.` });
+
+R({ id: '43ddf2ab9988817b8e3bee42563807c4', name: 'Ground Beef Tacos', emoji: '🌮',
+  cats: ['Dinner', 'Beef'], source: 'AI-generated', time: '25 minutes',
+  body: `<b>Serves:</b> 4 (about 10 to 12 tacos). Prep 10 minutes, cook 15 minutes. Planned for Sunday Dec 27, 2026.
+
+Written by Claude as an easy budget taco night, using the groceries from the Dec 22 ShopRite order. Amounts and times are my own, so adjust to how you like them.
+
+## Ingredients
+
+- 1 lb ground beef (80/20)
+- 1/2 onion, diced
+- 1 packet taco seasoning
+- Water, as the seasoning packet says (usually about 2/3 cup)
+- 1 box hard taco shells (about 12)
+- 1 cup shredded Mexican cheese
+- 2 cups shredded iceberg lettuce
+- 2 plum tomatoes, diced
+- Sour cream
+- Salsa
+
+## Steps
+
+1. Heat the oven to the temperature on the taco shell box (usually 325°F).
+2. Brown the ground beef and onion in a large skillet over medium-high heat, breaking up the meat, about 7 to 8 minutes, until no pink remains. Drain the fat.
+3. Stir in the taco seasoning and water. Simmer 4 to 5 minutes, until most of the liquid is gone and the meat is saucy.
+4. While the meat simmers, warm the shells in the oven, about 5 to 7 minutes.
+5. Fill each shell with beef, then cheese, lettuce, tomato, a spoon of sour cream and salsa.
+
+## Tips
+
+- Soft flour tortillas work in place of the shells.
+- To stretch it, stir a drained can of black beans into the meat with the seasoning.
+- For heat, add a diced jalapeño with the onion (there are extras from the casserole).
+- Leftover meat keeps 3 to 4 days in the fridge, or freezes for a month. It's good on nachos or in a quesadilla.` });
