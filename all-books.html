@@ -1796,7 +1796,8 @@ renderFavorites();
    read) is SHOP_MIN_RATING or higher, rounded like it's shown (so 4.1+);
    it then lists each released book of the
    series I don't own physically, read or not. A book is on it when its own
-   rating is SHOP_MIN_RATING or higher (and its series isn't already listed).
+   rating is SHOP_MIN_RATING or higher and it isn't part of a series (a
+   book from a series that doesn't qualify, or a DNF series, stays off).
    Owning it in physical (owned-books-data.js) takes it off. */
 const SHOP_MIN_RATING = 4.1;
 const shopWorthy = r => r != null && Math.round(r * 10) / 10 >= SHOP_MIN_RATING;
@@ -1827,7 +1828,16 @@ function computeShoppingList(){
   });
   const bookEntries = ALL_BOOKS
     .filter(b => shopWorthy(b.rating) && !ownsPhysical(b.title))
-    .filter(b => { const s = seriesByBookTitle.get(b.title); return !(s && listedSeries.has(s.name)); })
+    .filter(b => {
+      // A book from a series is judged with its series: on the list as part of
+      // the series when the series qualifies, and left off when the series
+      // averages under SHOP_MIN_RATING or is DNF (shopping list only). A series
+      // with only one book out so far still counts its book on its own rating.
+      const s = seriesByBookTitle.get(b.title);
+      if(!s) return true;
+      if(listedSeries.has(s.name) || s.dnf) return false;
+      return s.books.filter(sb => !isComingSoon(sb)).length < 2;
+    })
     .map(b => ({kind: "book", book: b, avg: b.rating}));
   const byRating = (a, b) => b.avg - a.avg || (a.name || a.book.title).localeCompare(b.name || b.book.title);
   return {series: seriesEntries.sort(byRating), books: bookEntries.sort(byRating)};
