@@ -237,6 +237,7 @@ const OWNED_BOOKS = {
     {title:"If You Tell: A True Story of Murder, Family Secrets, and the Unbreakable Bond of Sisterhood", author:"Gregg Olsen", cover:"https://covers.openlibrary.org/b/isbn/9781542005234-L.jpg"},
     {title:"The Gift", author:"Freida McFadden", cover:"covers/the-gift.jpg"},
     {title:"Peculiar Stars", author:"Rebecca Yarros", cover:"peculiar-stars/peculiar-stars-cover.jpg"},
+    {title:"The Lion & the Deathless Dark", author:"Carissa Broadbent", cover:"https://bookandmortar.com/cdn/shop/files/81WjfUa5WXL.jpg?v=1761210854&width=900"},
   ],
 };
 
