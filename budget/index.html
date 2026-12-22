@@ -58,6 +58,10 @@
   .gdate { font-size: 12.5px; color: var(--sub); font-weight: 500; margin-top: 2px; } .gstat { font-size: 13px; font-weight: 500; margin-top: 3px; }
   .gbadge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-right: 4px; } .gbadge.ok { background: #c8f5dc; color: #0b5a38; } .gbadge.warn { background: #ffe3a3; color: #5a3b00; } .gbadge.bad { background: #ffc9c4; color: #7a1410; }
   .mini .of { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .catsec { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sub); margin: 14px 0 4px; } .catsec:first-child { margin-top: 0; }
+  .catpart { padding: 8px 0; border-top: 1px solid var(--line); } .catd { font-size: 12.5px; color: var(--sub); margin-top: 3px; line-height: 1.4; }
+  details.cat { padding: 9px 0; border-top: 1px solid var(--line); } details.cat summary { list-style: none; cursor: pointer; } details.cat summary::-webkit-details-marker { display: none; }
+  details.cat .bar { height: 6px; margin-top: 6px; } details.cat ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; } details.cat li { margin: 3px 0; }
 
   .bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 10px; }
   .bar > i { display: block; height: 100%; border-radius: 99px; background: var(--brand); transition: width .5s ease; }
@@ -213,7 +217,7 @@
       </div>
 
       <details class="card mini goals hidden" id="planCard">
-        <summary><div class="row"><div class="label" id="plan-label">Month plan</div><div class="faint" id="plan-status"></div></div><div class="val num" id="plan-track">$0</div><div class="of" id="plan-of"></div></summary>
+        <summary><div class="row"><div class="label" id="plan-label">Month plan</div><div class="faint" id="plan-status"></div></div><div class="val num" id="plan-track">$0</div><div class="of" id="plan-of"></div><div class="of" id="plan-of2"></div></summary>
         <div class="paceinfo" id="plan-info" style="margin-top:10px"></div>
       </details>
 
@@ -311,7 +315,7 @@
 <script>
 /* ===== settings ===== */
 const APP_NAME = 'Can we afford it?';
-const BUILD = '2026-11-16-v31';   // bump on every release; open copies reload themselves
+const BUILD = '2026-12-22-v41';   // bump on every release; open copies reload themselves
 const API = 'https://afford-it.brockavichmegan.workers.dev';
 
 const DEMO = new URLSearchParams(location.search).has('demo');
@@ -437,7 +441,21 @@ function render() {
       $('plan-status').innerHTML = diff > 25 ? pb('warn', 'Running hot') : diff < -25 ? pb('ok', 'Ahead of plan') : pb('ok', 'On plan');
       $('plan-track').textContent = trk > 0 ? `About ${money(trk)} over` : `About ${money(-trk)} under`;
       $('plan-of').textContent = `Plan: about ${money(exp)} over · tap for details`;
-      $('plan-info').innerHTML = `${esc(mp.note || '')}<br><br>The usual monthly numbers: ${money(rawLeft)} left in Simplifi's Spending Plan, ${money(plannedThisMonth)} still planned this month.`;
+      // Where the overage comes from: the parts that add up to it, then everyday spending by category, biggest first.
+      const cats = (mp.categories || []).map(c => ({ ...c, spent: +(c.spent ?? (c.items || []).reduce((a, i) => a + (+i.amount || 0), 0)) || 0 })).filter(c => c.spent > 0).sort((a, b) => b.spent - a.spent);
+      const topCats = cats.slice(0, 3).map(c => `${c.category} ${money(c.spent)}`).join(' · ');
+      $('plan-of').textContent = topCats ? `Biggest: ${topCats}` : `Plan: about ${money(exp)} over · tap for details`;
+      $('plan-of2').textContent = topCats ? `Plan: about ${money(exp)} over · tap to see where it's coming from` : '';
+      const parts = (mp.parts || []).filter(p => +p.amount);
+      const partsHTML = parts.length ? `<div class="catsec">Where the ${money(trk, true)} comes from</div>` + parts.map(p => `<div class="catpart"><div class="row"><b>${esc(p.label)}</b><b class="num">${money(+p.amount, true)}</b></div>${p.detail ? `<div class="catd">${esc(p.detail)}</div>` : ''}</div>`).join('') : '';
+      const maxC = cats.length ? cats[0].spent : 0;
+      const catsHTML = cats.length ? `<div class="catsec">Everyday spending by category</div>` + cats.map(c => {
+        const over = c.plan != null ? c.spent - +c.plan : null;
+        const badge = over == null ? '' : over > 0 ? `<span class="gbadge bad">${money(over)} over</span>` : `<span class="gbadge ok">${money(-over)} under</span>`;
+        const items = (c.items || []).slice().sort((a, b) => (+b.amount || 0) - (+a.amount || 0));
+        return `<details class="cat"><summary><div class="row"><span><b>${esc(c.category)}</b> ${badge}</span><b class="num">${money(c.spent, true)}</b></div><div class="bar${over > 0 ? ' over' : ''}"><i style="width:${pct(c.spent, maxC)}%"></i></div>${c.plan != null ? `<div class="catd">Against ${esc(c.plan_label || money(+c.plan) + ' plan')}</div>` : ''}</summary>${items.length ? `<ul>${items.map(i => `<li><span class="row"><span>${esc(i.name)}</span><span class="num">${money(+i.amount, true)}</span></span></li>`).join('')}</ul>` : ''}</details>`;
+      }).join('') + (mp.categories_note ? `<div class="catd" style="margin-top:8px">${esc(mp.categories_note)}</div>` : '') : '';
+      $('plan-info').innerHTML = `${partsHTML}${catsHTML}${partsHTML || catsHTML ? '<br>' : ''}${esc(mp.note || '')}<br><br>The usual monthly numbers: ${money(rawLeft)} left in Simplifi's Spending Plan, ${money(plannedThisMonth)} still planned this month.`;
     }
   }
 
@@ -773,7 +791,11 @@ function DEMO_DATA() {
       personal: { megan: { budget: 300, spent: 142.5, left: 157.5 }, dustin: { budget: 300, spent: 211, left: 89 } },
       month: { label: 'November 2026', left_to_spend: 2074.6, spent_outside_bills: null, target: 4000, max: 5000, days_left: 17, daily_target_remaining: 122.03 },
       upcoming_bills: [{ name: 'Car insurance', amount: 186, due: '2026-11-18' }, { name: 'Internet', amount: 79.99, due: '2026-11-20' }],
-      next_payday: { date: '2026-11-20', who: 'Dustin' }, upcoming_spends: [{ name: 'iPhone Duo order', amount: 370, date: '2026-11-30', budget: 'Household' }], savings: { phase: 'Cash first', current: 9850, milestone: 15000 }, greenfi: { checking: 461.17, savings: 1510.74 }, credit: { cards: [{ name: 'Apple Card', available: null, limit: null }, { name: "Megan's Capital One", available: null, limit: null }, { name: "Dustin's Capital One", available: null, limit: null }] } },
+      next_payday: { date: '2026-11-20', who: 'Dustin' }, upcoming_spends: [{ name: 'iPhone Duo order', amount: 370, date: '2026-11-30', budget: 'Household' }], savings: { phase: 'Cash first', current: 9850, milestone: 15000 },
+      everyday: { week_start: '2026-11-16', week_end: '2026-11-22', weekly_budget: 350, carryover: 0, spent_this_week: 142.4, items: [{ category: 'Groceries', name: 'ShopRite', amount: 112.4 }, { category: 'Gas', name: 'Mobil', amount: 30 }] },
+      month_plan: { label: 'November 2026', expected_over: 500, tracking_over: 740, note: 'Sample month plan.', parts: [{ label: 'Planned extras', amount: 500, detail: 'Sample planned items.' }, { label: 'Everyday money over $350 a week', amount: 240, detail: 'Week 1 $160 over, week 2 $80 over.' }],
+        categories: [{ category: 'Groceries', plan: 600, plan_label: 'a $600 plan', spent: 690, items: [{ name: 'ShopRite', amount: 410 }, { name: 'Costco', amount: 280 }] }, { category: 'Food delivery', spent: 180, items: [{ name: 'Uber Eats', amount: 180 }] }, { category: 'Gas', spent: 90, items: [{ name: 'Mobil', amount: 90 }] }], categories_note: 'Sample numbers.' },
+      greenfi: { checking: 461.17, savings: 1510.74 }, credit: { cards: [{ name: 'Apple Card', available: null, limit: null }, { name: "Megan's Capital One", available: null, limit: null }, { name: "Dustin's Capital One", available: null, limit: null }] } },
     rules: { settings: { chase_buffer: 2000, monthly_target: 4000, monthly_max: 5000, megan_budget: 300, dustin_budget: 300, apple_card_min_available: 500, savings_phase: 'Cash first', savings_milestone: 15000 },
       rules: ['Keep $2,000 in Chase checking as the buffer. Never count it as spendable.', 'Wants never come out of savings.', 'Monthly spending outside bills: target $4,000, max $5,000.', 'Megan Budget and Dustin Budget are $300/month each.', 'If Apple Card available credit is under about $500, big purchases wait.'], updated_at: '2026-11-14T22:30:00Z', updated_by: 'Claude' },
     history: [{ at: '2026-11-13T19:00:00Z', who: 'megan', item: 'Tarot deck', price: 32, answer: { verdict: 'yes', bucket: 'Megan Budget', reason: '$157.50 left, so $32 leaves $125.50.' } }],
