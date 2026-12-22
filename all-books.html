@@ -363,6 +363,11 @@
   .series-book-rating{ font-size:13px; color: var(--star); margin-top:3px; letter-spacing:0.03em; }
   .series-book-num{ font-weight:400; font-size:10px; color: var(--ink-faint); }
   .series-book-owned{ display:flex; justify-content:center; gap:4px; margin-top:5px; flex-wrap:wrap; }
+  .series-book-cover.not-owned{ opacity:0.55; border: 1px dashed var(--border-strong); }
+  .series-book-notowned-pill{
+    font-size:9px; font-weight:600; letter-spacing:0.02em;
+    border: 1px dashed var(--border-strong); color: var(--ink-faint); padding:1px 7px; border-radius:5px;
+  }
   .series-book-owned-pill{
     font-size:9px; font-weight:600; letter-spacing:0.02em;
     background: var(--accent-soft); color: var(--accent); padding:2px 7px; border-radius:5px;
@@ -1492,30 +1497,93 @@ function renderShelf(){
   }
 }
 
+/* Owned tab: one section per format, and inside each section the books of a
+   series collapse into one stacked card (same as the Books tab). The stack
+   shows the owned books in that format; tapping it opens the series with
+   every book marked owned (with its formats) or not owned. */
+const OWNED_BY_TITLE = new Map(OWNED_LIST.map(o => [o.book.title, o]));
 function renderOwnedGrid(){
-  const matches = OWNED_LIST.filter(o =>
-    (activeFormat === "All" || o.formats.includes(activeFormat)) &&
-    (!searchTerm || o.book.title.toLowerCase().includes(searchTerm) || o.book.author.toLowerCase().includes(searchTerm)));
+  const matches = OWNED_LIST.filter(o => {
+    if(activeFormat !== "All" && !o.formats.includes(activeFormat)) return false;
+    if(!searchTerm) return true;
+    const s = seriesByBookTitle.get(o.book.title);
+    return o.book.title.toLowerCase().includes(searchTerm) || o.book.author.toLowerCase().includes(searchTerm) ||
+      (s && s.name.toLowerCase().includes(searchTerm));
+  });
   shelfCount.textContent = `Showing ${matches.length} of ${OWNED_LIST.length} owned books`;
   shelfGrid.innerHTML = "";
   noResults.style.display = matches.length ? "none" : "block";
   // one section per format; a book owned in two formats shows in both
   const groups = ["kindle","audible","physical","kindleUnlimited"].filter(fmt => activeFormat === "All" || fmt === activeFormat).map(fmt =>
-    [FORMAT_INFO[fmt].emoji, FORMAT_INFO[fmt].label, matches.filter(o => o.formats.includes(fmt))]);
-  groups.forEach(([emoji, label, list], i) => {
+    [fmt, FORMAT_INFO[fmt].emoji, FORMAT_INFO[fmt].label, matches.filter(o => o.formats.includes(fmt))]);
+  groups.forEach(([fmt, emoji, label, list], i) => {
     if(!list.length) return;
     list.sort((a, b) => compareBooks(a.book, b.book));
+    // collapse a series into one card, placed where its first book sorted
+    const seen = new Set();
+    const items = [];
+    list.forEach(o => {
+      const series = seriesByBookTitle.get(o.book.title);
+      if(!series || series.books.length < 2){ items.push({kind: "book", book: o.book, unread: !o.read}); return; }
+      if(seen.has(series.name)) return;
+      seen.add(series.name);
+      const ownedHere = series.books.map(sb => list.find(x => x.book.title === sb.title)).filter(Boolean);
+      items.push({kind: "ownedSeries", series, fmt, owned: ownedHere});
+    });
     const heading = document.createElement("div");
     heading.className = "shelf-subgroup-heading";
     heading.style.setProperty("--banner-color", SUBGROUP_COLORS[i % SUBGROUP_COLORS.length]);
     heading.innerHTML = `<span class="sub-emoji">${emoji}</span><span>${label}</span><span class="sub-count">· ${list.length}</span>`;
     shelfGrid.appendChild(heading);
-    list.forEach(o => {
-      const card = buildMasterCard({kind: "book", book: o.book, eyebrow: o.read ? null : "Not read yet"});
-      if(!o.read) card.insertAdjacentHTML("beforeend", `<div class="master-unread">Not read yet</div>`);
+    items.forEach(item => {
+      if(item.kind === "ownedSeries"){ shelfGrid.appendChild(buildOwnedSeriesCard(item)); return; }
+      const card = buildMasterCard({kind: "book", book: item.book, eyebrow: item.unread ? "Not read yet" : null});
+      if(item.unread) card.insertAdjacentHTML("beforeend", `<div class="master-unread">Not read yet</div>`);
       shelfGrid.appendChild(card);
     });
   });
+}
+
+/* Stacked card for a series on the Owned tab. Count badge = owned in this
+   format / books in the series. */
+function buildOwnedSeriesCard({series, fmt, owned}){
+  const books = owned.map(o => o.book);
+  const top = books[0];
+  const total = series.books.length;
+  const unread = owned.filter(o => !o.read).length;
+  let behindHTML = "";
+  for(let L = Math.min(books.length - 1, 2); L >= 1; L--){
+    behindHTML += `<div class="master-stack-behind" style="transform: translate(${L*4}px, ${L*4}px);"></div>`;
+  }
+  const rated = books.filter(b => b.rating);
+  const avg = rated.length ? rated.reduce((sum, b) => sum + b.rating, 0) / rated.length : null;
+  const card = document.createElement("div");
+  card.className = "master-card master-card-series";
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `Open ${series.name} series, ${books.length} of ${total} owned on ${FORMAT_INFO[fmt].label}`);
+  card.innerHTML = `
+    <div class="master-stack-wrap">
+      ${behindHTML}
+      <div class="master-cover">
+        <div class="master-series-tag">📚 Series</div>
+        ${tagBadgesHTML(books)}
+        ${books.some(b => b.spicy) ? `<div class="master-badges"><div class="master-spicy-badge">🌶️</div></div>` : ""}
+        <span>${top.title}</span>
+        ${top.cover ? `<img src="${top.cover}" alt="Cover of ${top.title}" loading="lazy" onerror="this.remove()">` : ""}
+      </div>
+      <div class="master-count-badge">${books.length}/${total} owned</div>
+    </div>
+    <div class="master-title">${series.name}</div>
+    <div class="master-author">${series.author}</div>
+    ${avg ? `<div class="master-rating">${starRatingHTML(avg)}</div>` : ""}
+    ${unread ? `<div class="master-unread">${unread === books.length ? "Not read yet" : `${unread} not read yet`}</div>` : ""}
+  `;
+  const read = series.books.map(sb => ALL_BOOKS_BY_TITLE.get(sb.title)).filter(Boolean);
+  const open = () => openSeriesModal({name: series.name, author: series.author, books: read}, null, {ownedFormat: fmt});
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (e) => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+  return card;
 }
 
 function buildMasterCard(item){
@@ -1995,10 +2063,27 @@ function ownedFormatPillsHTML(title){
 /* Shared by the series modal and the inline "Currently Reading" spotlight:
    renders every book in a series as read (cover + rating) or unread
    (dashed placeholder + coming-soon/not-read-yet label). */
-function seriesBookGridHTML(allBooks, best){
+function seriesBookGridHTML(allBooks, best, ownedMode){
   return allBooks.map((sb, i) => {
     const num = sb.number || (i + 1);
     const b = ALL_BOOKS_BY_TITLE.get(sb.title);
+    const isOwned = hasOwnedLookup && findOwnedFormats(sb.title).length > 0;
+    // Owned tab: an owned book she hasn't read yet still gets its cover
+    if(!b && ownedMode && isOwned){
+      const ob = OWNED_BY_TITLE.get(sb.title).book;
+      return `
+        <div class="series-book" tabindex="0" role="button" aria-label="View details for ${sb.title}" data-title="${sb.title.replace(/"/g,'&quot;')}">
+          <div class="series-book-cover">
+            <span>${sb.title}</span>
+            ${ob.cover ? `<img src="${ob.cover}" alt="Cover of ${sb.title}" loading="lazy" onerror="this.remove()">` : ""}
+          </div>
+          <div class="series-book-title">${sb.title} <span class="series-book-num">[${num}]</span></div>
+          <div class="series-book-status">Not read yet</div>
+          ${ownedFormatPillsHTML(sb.title)}
+        </div>
+      `;
+    }
+    const notOwnedHTML = ownedMode && !isOwned ? `<div class="series-book-owned"><span class="series-book-notowned-pill">Not owned</span></div>` : "";
     if(!b){
       const comingLabel = isComingSoon(sb)
         ? (typeof sb.comingSoon === "string" ? `Coming ${sb.comingSoon}` : "Coming Soon")
@@ -2010,21 +2095,21 @@ function seriesBookGridHTML(allBooks, best){
           </div>
           <div class="series-book-title">${sb.title} <span class="series-book-num">[${num}]</span></div>
           <div class="series-book-status">${comingLabel}</div>
-          ${ownedFormatPillsHTML(sb.title)}
+          ${ownedFormatPillsHTML(sb.title)}${notOwnedHTML}
         </div>
       `;
     }
     const isBest = (best || []).includes(b.title);
     return `
       <div class="series-book" tabindex="0" role="button" aria-label="View details for ${b.title}" data-title="${b.title.replace(/"/g,'&quot;')}">
-        <div class="series-book-cover${isBest ? ' best' : ''}">
+        <div class="series-book-cover${isBest ? ' best' : ''}${notOwnedHTML ? ' not-owned' : ''}">
           <span>${b.title}</span>
           ${b.cover ? `<img src="${b.cover}" alt="Cover of ${b.title}" loading="lazy" onerror="this.remove()">` : ""}
         </div>
         <div class="series-book-title">${b.title} <span class="series-book-num">[${num}]</span></div>
         ${b.pubYear != null ? `<div class="series-book-pubyear">${b.pubYear < 0 ? `${Math.abs(b.pubYear)} BC` : b.pubYear}</div>` : ""}
         ${b.rating ? `<div class="series-book-rating">${starRatingHTML(b.rating)}</div>` : ""}
-        ${ownedFormatPillsHTML(b.title)}
+        ${ownedFormatPillsHTML(b.title)}${notOwnedHTML}
       </div>
     `;
   }).join("");
@@ -2032,7 +2117,7 @@ function seriesBookGridHTML(allBooks, best){
 
 function wireSeriesBookGrid(gridEl){
   gridEl.querySelectorAll(".series-book[data-title]").forEach(el => {
-    const b = ALL_BOOKS_BY_TITLE.get(el.dataset.title);
+    const b = ALL_BOOKS_BY_TITLE.get(el.dataset.title) || (OWNED_BY_TITLE.get(el.dataset.title) || {}).book;
     if(!b) return;
     const open = () => openBookModal(b);
     el.addEventListener("click", open);
@@ -2040,16 +2125,23 @@ function wireSeriesBookGrid(gridEl){
   });
 }
 
-function openSeriesModal(entry, rank){
+function openSeriesModal(entry, rank, opts){
+  const ownedFormat = opts && opts.ownedFormat;
   const full = seriesByName.get(entry.name);
   const allBooks = full ? full.books : entry.books.map(b => ({title: b.title}));
   const ratedBooks = entry.books.filter(b => b.rating != null);
   const avg = ratedBooks.length ? ratedBooks.reduce((sum, b) => sum + b.rating, 0) / ratedBooks.length : null;
   seriesModalRank.textContent = rank ? `Favorite #${rank}` : "Series";
   seriesModalTitle.textContent = entry.name;
+  if(ownedFormat){
+    const ownedAny = allBooks.filter(sb => findOwnedFormats(sb.title).length).length;
+    const ownedHere = allBooks.filter(sb => findOwnedFormats(sb.title).includes(ownedFormat)).length;
+    seriesModalSub.textContent = `${entry.author} · ${ownedHere} of ${allBooks.length} owned on ${FORMAT_INFO[ownedFormat].label}` +
+      (ownedAny > ownedHere ? `, ${ownedAny} in any format` : "") + ` · ${entry.books.length} read`;
+  } else
   seriesModalSub.textContent = `${entry.author} · ${entry.books.length} of ${allBooks.length} book${allBooks.length===1?"":"s"} read${avg != null ? ` · ${formatRating(avg)}` : ""}`;
   document.getElementById("seriesModalNote").textContent = (full && full.note) || "";
-  seriesModalGrid.innerHTML = seriesBookGridHTML(allBooks, entry.best);
+  seriesModalGrid.innerHTML = seriesBookGridHTML(allBooks, entry.best, !!ownedFormat);
   wireSeriesBookGrid(seriesModalGrid);
   seriesModalOverlay.scrollTop = 0;
   seriesModalOverlay.classList.add("open");
