@@ -315,7 +315,7 @@
 <script>
 /* ===== settings ===== */
 const APP_NAME = 'Can we afford it?';
-const BUILD = '2026-12-22-v41';   // bump on every release; open copies reload themselves
+const BUILD = '2026-12-22-v42';   // bump on every release; open copies reload themselves
 const API = 'https://afford-it.brockavichmegan.workers.dev';
 
 const DEMO = new URLSearchParams(location.search).has('demo');
@@ -442,7 +442,25 @@ function render() {
       $('plan-track').textContent = trk > 0 ? `About ${money(trk)} over` : `About ${money(-trk)} under`;
       $('plan-of').textContent = `Plan: about ${money(exp)} over · tap for details`;
       // Where the overage comes from: the parts that add up to it, then everyday spending by category, biggest first.
-      const cats = (mp.categories || []).map(c => ({ ...c, spent: +(c.spent ?? (c.items || []).reduce((a, i) => a + (+i.amount || 0), 0)) || 0 })).filter(c => c.spent > 0).sort((a, b) => b.spent - a.spent);
+      let cats = (mp.categories || []).map(c => ({ ...c, spent: +(c.spent ?? (c.items || []).reduce((a, i) => a + (+i.amount || 0), 0)) || 0 }));
+      // Category plans from rules.json (from January 2027): group matching categories and give each group its plan.
+      const cp = state.rules && state.rules.category_plans;
+      if (cp && Array.isArray(cp.plans) && String(ev.week_start || todayISO()) >= String(cp.from || '')) {
+        const key = n => String(n || '').trim().toLowerCase();
+        const grouped = {};
+        cp.plans.forEach(p => { grouped[p.category] = { category: p.category, plan: +p.plan, plan_label: `your ${money(+p.plan)} plan for the month`, spent: 0, items: [] }; });
+        cats = cats.filter(c => {
+          const p = cp.plans.find(p => [p.category, ...(p.includes || [])].some(n => key(n) === key(c.category)));
+          if (!p) return true;
+          const g = grouped[p.category];
+          g.spent += c.spent;
+          (c.items || []).forEach(i => g.items.push({ ...i, _src: c.category }));
+          return false;
+        });
+        Object.values(grouped).forEach(g => { if (new Set(g.items.map(i => i._src)).size > 1) g.items = g.items.map(i => ({ ...i, name: `${i._src}: ${i.name}` })); });
+        cats = cats.concat(Object.values(grouped));
+      }
+      cats = cats.filter(c => c.spent > 0 || c.plan != null).sort((a, b) => b.spent - a.spent);
       const topCats = cats.slice(0, 3).map(c => `${c.category} ${money(c.spent)}`).join(' · ');
       $('plan-of').textContent = topCats ? `Biggest: ${topCats}` : `Plan: about ${money(exp)} over · tap for details`;
       $('plan-of2').textContent = topCats ? `Plan: about ${money(exp)} over · tap to see where it's coming from` : '';
