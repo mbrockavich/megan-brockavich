@@ -655,6 +655,7 @@ const SERIES = [
     name: "The Powerless Trilogy",
     author: "Lauren Roberts",
     status: "ongoing",
+    dnf: true,
     books: [
       {title:"Powerless", number:"1"},
       {title:"Powerful", number:"1.5"},
