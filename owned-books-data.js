@@ -243,6 +243,7 @@ const OWNED_BOOKS = {
     {title:"The Gift", author:"Freida McFadden", cover:"covers/the-gift.jpg"},
     {title:"Peculiar Stars", author:"Rebecca Yarros", cover:"peculiar-stars/peculiar-stars-cover.jpg"},
     {title:"The Lion & the Deathless Dark", author:"Carissa Broadbent", cover:"https://bookandmortar.com/cdn/shop/files/81WjfUa5WXL.jpg?v=1761210854&width=900"},
+    {title:"'Twas the Night", author:"Kevin Johnson", cover:"https://images.booksense.com/images/458/459/9780063459458.jpg"},
   ],
 };
 
