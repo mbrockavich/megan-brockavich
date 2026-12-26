@@ -142,8 +142,6 @@
   .genre-row .gt{ height: 8px; border-radius: 6px; background: var(--surface-alt); overflow:hidden; }
   .genre-row .gt > div{ height:100%; border-radius: 6px; background: var(--sage); }
   .genre-row .gc{ font-size: 13px; font-weight:600; text-align:right; font-variant-numeric: tabular-nums; }
-  .genre-sub{ font-size: 10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color: var(--ink-faint);
-    padding: 10px 14px 2px; }
   .missing{ display:flex; flex-wrap:wrap; gap: 6px; padding: 12px 14px 14px; border-top: 1px solid var(--border); }
   .missing-label{ width:100%; font-size: 11.5px; color: var(--ink-soft); margin-bottom: 2px; }
   .missing span.tag{ font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 1px dashed var(--border-strong); color: var(--ink-soft); }
@@ -307,7 +305,7 @@ const MASTER_GENRES = [
   "Fantasy","Romantasy","Romance","Science Fiction","Thriller & Mystery","Horror",
   "Literary/Contemporary Fiction","Classic Literature","Historical Fiction","Graphic Novel","Nonfiction","Memoir/Biography"
 ];
-// Tags, not genres: shown under "Also tracked", never part of the genre balance
+// Tags, not genres: never part of the genre balance (not shown on this page)
 const AGE_TAGS = ["Young Adult", "Middle Grade", "Short Stories", "Mythology"];
 const GENRE_EMOJI = {
   "Fantasy":"🐉","Romantasy":"🥀","Science Fiction":"🚀","Thriller & Mystery":"🔪","Suspense":"🔪","Horror":"🎃","Romance":"💛",
@@ -489,9 +487,6 @@ function render(){
   const genreCounts = {};
   list.forEach(b => b.genres.forEach(g => { genreCounts[g] = (genreCounts[g] || 0) + 1; }));
   const genres = Object.entries(genreCounts).filter(([g]) => !AGE_TAGS.includes(g)).sort((a, b) => b[1] - a[1]);
-  const extras = AGE_TAGS.map(t => [t, genreCounts[t] || 0]).filter(([, c]) => c);
-  const spicy = list.filter(b => b.spicy).length;
-  if(spicy) extras.push(["Spicy", spicy]);
   const gmax = genres.length ? genres[0][1] : 1;
   const row = ([g, c]) => `<li><button type="button" class="genre-row" data-genre="${esc(g)}">
       <span class="gn">${GENRE_EMOJI[g] || "📚"} ${esc(g)}</span>
@@ -500,7 +495,6 @@ function render(){
   const missing = MASTER_GENRES.filter(g => !genreCounts[g]);
   document.getElementById("genreCard").innerHTML = n ? `
     <ul class="genre-list">${genres.map(row).join("")}</ul>
-    ${extras.length ? `<div class="genre-sub">Also tracked</div><ul class="genre-list">${extras.map(row).join("")}</ul>` : ""}
     ${missing.length ? `<div class="missing"><div class="missing-label">Not read in ${year}</div>${missing.map(g => `<span class="tag">${GENRE_EMOJI[g] || "📚"} ${esc(g)}</span>`).join("")}</div>` : ""}
   ` : `<div class="missing" style="border:0">Nothing logged for ${year} yet.</div>`;
 

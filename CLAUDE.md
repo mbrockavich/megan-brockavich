@@ -37,6 +37,6 @@
 ## Genres (reading-data.js)
 - Megan's 12 genres (Dec 26, 2026): Fantasy, Romantasy, Romance, Science Fiction, Thriller & Mystery, Horror, Literary/Contemporary Fiction, Classic Literature, Historical Fiction, Graphic Novel, Nonfiction, Memoir/Biography. Each book gets ONE main genre, listed first, so the genre balance adds up.
 - Graphic Novel is a genre (her call, Dec 26, 2026): any graphic novel or comic gets it as its main genre, whatever its story genre (Lore Olympus is ["Graphic Novel","Mythology"]).
-- Tags, not genres: Young Adult, Middle Grade, Short Stories, Mythology. Add them after the main genre. They show under "Also tracked" and as tag toggles, never in the genre balance.
+- Tags, not genres: Young Adult, Middle Grade, Short Stories, Mythology. Add them after the main genre. They show as tag toggles on the Books tab, never in the genre balance. The Stats page has no "Also tracked" section (removed Dec 2026, her call).
 - Romantasy = fantasy where the romance drives the story (Zodiac Academy, ACOTAR, Fourth Wing, Caraval). Caraval and Once Upon a Broken Heart moved to Romantasy Dec 26, 2026 (her call). Throne of Glass and Twilight stay Fantasy.
 - The genre lists live in 2026-reading-stats.html (MASTER_GENRES, AGE_TAGS, GENRE_EMOJI) and all-books.html (GENRE_EMOJI, AGE_TAGS, TAGS). Keep them in step with the guide at the top of reading-data.js.
