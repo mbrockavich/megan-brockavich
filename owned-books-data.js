@@ -71,6 +71,7 @@ const OWNED_BOOKS = {
     {title:"Save the Cat! Writes a Novel", author:"Jessica Brody", cover:"https://covers.openlibrary.org/b/isbn/9780399579745-L.jpg"},
     {title:"The Invisible Life of Addie LaRue", author:"V.E. Schwab", cover:"https://covers.openlibrary.org/b/id/10092261-L.jpg"},
     {title:"Twilight", author:"Stephenie Meyer", cover:"https://covers.openlibrary.org/b/id/12641977-L.jpg"},
+    {title:"New Moon", author:"Stephenie Meyer", cover:"https://covers.openlibrary.org/b/id/12643406-L.jpg"},
     {title:"The Host", author:"Stephenie Meyer", cover:"https://covers.openlibrary.org/b/id/3366731-L.jpg"},
     {title:"Harry Potter and the Sorcerer's Stone", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1474154022i/3.jpg"},
     {title:"Harry Potter and the Chamber of Secrets", author:"J.K. Rowling", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1474169725i/15881.jpg"},
