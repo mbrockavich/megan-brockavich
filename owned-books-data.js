@@ -247,6 +247,15 @@ const OWNED_BOOKS = {
   ],
 };
 
+/* Sticky notes on the To Buy list (all-books.html?view=shop). Key = the
+   series name exactly as in reading-data.js, or a single book's exact title.
+   The note shows as a little sticky note on the right of that row. Keep it
+   short (a few words). Rows with no note here look the same as always. */
+const SHOP_NOTES = {
+  "A Court of Thorns and Roses": "Waiting for the paperback",
+  "Harry Potter": "Collecting the MinaLima editions",
+};
+
 /* Looks a title up across all owned-format lists. Returns an array of
    format keys ("kindle","audible","physical","kindleUnlimited") the title
    appears in, in that order, or [] if it isn't owned/available in any

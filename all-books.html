@@ -97,6 +97,15 @@
   .shop-need{ font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
   .shop-need b{ color: var(--accent); font-weight: 600; }
   .shop-has{ font-size: 11px; color: var(--ink-faint); margin-top: 1px; }
+  /* To Buy sticky notes (SHOP_NOTES in owned-books-data.js) */
+  .shop-note{ flex: 0 0 auto; width: 104px; align-self: center; padding: 9px 8px 8px; margin: 0 2px 0 4px;
+    background: #fff1a6; color: #5c4a12; border-radius: 2px 2px 2px 10px; transform: rotate(2.5deg);
+    box-shadow: 0 2px 5px rgba(60,45,10,0.16); font: 500 11px/1.3 'Inter', sans-serif; text-align: center;
+    overflow-wrap: anywhere; position: relative; }
+  .shop-note::before{ content:""; position:absolute; top:-6px; left:50%; width: 34px; height: 11px;
+    transform: translateX(-50%) rotate(-3deg); background: rgba(255,255,255,0.55);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04); border-radius: 1px; }
+  @media (max-width: 560px){ .shop-note{ width: 88px; font-size: 10.5px; padding: 8px 6px 7px; } }
   #shopSection .fav-list-head{ margin-top: 22px; }
   #shopSection .fav-list-head:first-child{ margin-top: 0; }
   @media (max-width: 560px){
@@ -1846,6 +1855,9 @@ renderFavorites();
    Owning it in physical (owned-books-data.js) takes it off. */
 const SHOP_MIN_RATING = 4.1;
 const shopWorthy = r => r != null && Math.round(r * 10) / 10 >= SHOP_MIN_RATING;
+const shopNote = key => (typeof SHOP_NOTES !== "undefined" && SHOP_NOTES[key]) || "";
+const shopNoteHTML = key => { const n = shopNote(key); return n ? `<span class="shop-note">${escapeHtmlShop(n)}</span>` : ""; };
+function escapeHtmlShop(t){ return String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 const ownsPhysical = title => hasOwnedLookup && findOwnedFormats(title).includes("physical");
 const shortFmt = {kindle: "Kindle", audible: "Audible", kindleUnlimited: "Kindle+"};
 function otherFormatsText(title){
@@ -1929,7 +1941,7 @@ function renderShoppingList(){
         <span class="fav-by">${entry.author}</span>
         <span class="fav-meta"><span class="stars">${starRatingHTML(entry.avg)}</span><span>· avg</span></span>
         <span class="shop-need">Need ${needText}${owned ? ` <span class="shop-has">(have ${owned})</span>` : ""}</span>
-      </span>`;
+      </span>${shopNoteHTML(entry.name)}`;
   }, entry => openSeriesModal(entry));
   fill("shopBookList", bookList, entry => {
     const b = entry.book;
@@ -1941,7 +1953,7 @@ function renderShoppingList(){
         <span class="fav-by">${b.author}</span>
         <span class="fav-meta"><span class="stars">${starRatingHTML(b.rating)}</span>${favReadDate(entry) ? `<span class="fav-date">· Read ${favReadDate(entry)}</span>` : ""}</span>
         ${other ? `<span class="shop-has">${other}</span>` : ""}
-      </span>`;
+      </span>${shopNoteHTML(b.title)}`;
   }, entry => openBookModal(entry.book, "To Buy"));
   document.getElementById("pageFoot").textContent =
     "🛒 Buy a physical copy, add it to the physical list in owned-books-data.js, and it drops off here.";
