@@ -2585,7 +2585,7 @@ R({ id: 'b7c1e4a29d3f4e6a8c2b5d7e9f1a3c50', name: 'One Chocolate Chip Cookie for
 
 - *Measuring the flour right matters a lot here. Weigh it, or fluff the flour, spoon it into the cup and sweep off the extra with a knife.` });
 
-R({ id: '438df2ab998881a18285d7a88488a6d2', name: 'Make-Ahead Hash Brown Patty Breakfast Casserole', emoji: '🥔',
+R({ id: '438df2ab998881a18285d7a88488a6d2', name: 'Make-Ahead Hash Brown Patty Breakfast Casserole', emoji: '🥔', photo: 'photos/hash-brown-casserole.jpg',
   cats: ['Breakfast'], source: 'AI-generated', time: 'About 1 hour, plus overnight in the fridge',
   body: `<b>Serves:</b> 8. Assemble the night before, bake in the morning. Planned for Christmas morning 2026.
 
