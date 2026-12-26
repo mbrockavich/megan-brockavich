@@ -517,6 +517,7 @@ const QUESTS = [
     by: "Caroline Peckham & Susanne Valenti",
     emoji: "♈",
     color: "#7a3d8f",
+    main: true,
     note: "Every series set in Solaria. Sins of the Zodiac is the newest, with a new cast.",
     parts: [
       { name: "Zodiac Academy", books: [
