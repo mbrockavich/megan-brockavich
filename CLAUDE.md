@@ -35,7 +35,8 @@
 - Her weekly Monday book roundup updates this file: add new books, fix dates, set `checked`, update the "Last full check" line, and bump CACHE in library-sw.js.
 
 ## Genres (reading-data.js)
-- Megan's 11 genres (Dec 2026): Fantasy, Romantasy, Romance, Science Fiction, Thriller & Mystery, Horror, Literary/Contemporary Fiction, Classic Literature, Historical Fiction, Nonfiction, Memoir/Biography. Each book gets ONE main genre, listed first, so the genre balance adds up.
-- Tags, not genres: Young Adult, Middle Grade, Short Stories, Graphic Novel, Mythology. Add them after the main genre. They show under "Also tracked" and as tag toggles, never in the genre balance.
-- Romantasy = fantasy where the romance drives the story (Zodiac Academy, ACOTAR, Fourth Wing, Lore Olympus). Throne of Glass, Caraval / Once Upon a Broken Heart and Twilight stay Fantasy (her call).
+- Megan's 12 genres (Dec 26, 2026): Fantasy, Romantasy, Romance, Science Fiction, Thriller & Mystery, Horror, Literary/Contemporary Fiction, Classic Literature, Historical Fiction, Graphic Novel, Nonfiction, Memoir/Biography. Each book gets ONE main genre, listed first, so the genre balance adds up.
+- Graphic Novel is a genre (her call, Dec 26, 2026): any graphic novel or comic gets it as its main genre, whatever its story genre (Lore Olympus is ["Graphic Novel","Mythology"]).
+- Tags, not genres: Young Adult, Middle Grade, Short Stories, Mythology. Add them after the main genre. They show under "Also tracked" and as tag toggles, never in the genre balance.
+- Romantasy = fantasy where the romance drives the story (Zodiac Academy, ACOTAR, Fourth Wing, Caraval). Caraval moved to Romantasy Dec 26, 2026 (her call). Throne of Glass, Once Upon a Broken Heart and Twilight stay Fantasy.
 - The genre lists live in 2026-reading-stats.html (MASTER_GENRES, AGE_TAGS, GENRE_EMOJI) and all-books.html (GENRE_EMOJI, AGE_TAGS, TAGS). Keep them in step with the guide at the top of reading-data.js.
