@@ -254,6 +254,7 @@ const OWNED_BOOKS = {
 const SHOP_NOTES = {
   "A Court of Thorns and Roses": "Waiting for the paperback",
   "Harry Potter": "Collecting the MinaLima editions",
+  "The Twilight Saga": "Collecting the Deluxe Collector's Editions",
 };
 
 /* Looks a title up across all owned-format lists. Returns an array of
