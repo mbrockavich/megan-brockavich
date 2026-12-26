@@ -617,12 +617,8 @@ document.getElementById("genreCard").addEventListener("click", e => {
   const g = el.dataset.genre;
   const inGenre = current.list.filter(b => g === "Spicy" ? b.spicy : b.genres.includes(g))
     .sort((a, b) => a.author.localeCompare(b.author) || a.date - b.date);
-  let groups = [["", inGenre]];
-  if(inGenre.some(b => b.subgenre)){
-    const by = {};
-    inGenre.forEach(b => (by[b.subgenre || "Other"] = by[b.subgenre || "Other"] || []).push(b));
-    groups = Object.entries(by).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-  }
+  // one flat list for every genre, Nonfiction included (no subgenre groups)
+  const groups = [["", inGenre]];
   openList(`Read in ${year}`, `${GENRE_EMOJI[g] || "📚"} ${g}`, `${inGenre.length} book${inGenre.length === 1 ? "" : "s"}`, groups);
 });
 

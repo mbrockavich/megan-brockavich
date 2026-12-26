@@ -1451,31 +1451,9 @@ function renderShelf(){
   shelfGrid.innerHTML = "";
   noResults.style.display = filtered.length === 0 ? "block" : "none";
 
-  // Genres with subgenres tagged on their books (currently just Nonfiction)
-  // get grouped into labeled sections instead of one flat grid, mirroring
-  // the 2026 stats page's genre pop-up. Only kicks in for a specific genre,
-  // not "All" (mixing subgenres across every genre wouldn't mean anything).
-  const showSubgroups = activeGenre !== "All" && !activeTag && filtered.some(b => b.subgenre);
-
-  if(showSubgroups){
-    const bySubgenre = {};
-    items.forEach(item => {
-      const b = item.kind === "book" ? item.book : item.books[0];
-      const key = (b && b.subgenre) || "Other";
-      (bySubgenre[key] = bySubgenre[key] || []).push(item);
-    });
-    Object.keys(bySubgenre)
-      .sort((a, b) => bySubgenre[b].length - bySubgenre[a].length || a.localeCompare(b))
-      .forEach((key, i) => {
-        const group = bySubgenre[key];
-        const heading = document.createElement("div");
-        heading.className = "shelf-subgroup-heading";
-        heading.style.setProperty("--banner-color", SUBGROUP_COLORS[i % SUBGROUP_COLORS.length]);
-        heading.innerHTML = `<span class="sub-emoji">${SUBGENRE_EMOJI[key] || "📚"}</span><span>${key}</span><span class="sub-count">· ${group.length}</span>`;
-        shelfGrid.appendChild(heading);
-        group.forEach(item => shelfGrid.appendChild(buildMasterCard(item)));
-      });
-  } else if(sorts[0].key === "genre"){
+  // Every genre, Nonfiction included, shows as one flat grid in the chosen
+  // sort (Megan, Dec 26, 2026: grouping Nonfiction by subgenre broke sorting).
+  if(sorts[0].key === "genre"){
     // sorted by genre first: a heading for each genre, in the sorted order
     let current, i = 0;
     items.forEach(item => {
