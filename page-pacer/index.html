@@ -223,7 +223,7 @@
   .switch input:checked + i::after { transform: translateX(20px); }
 
   .toast { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translate(-50%, -120px);
-    background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; z-index: 30; transition: transform .3s; white-space: nowrap; }
+    background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; z-index: 30; transition: transform .3s; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
   .toast.show { transform: translate(-50%, 0); }
 
   .confetti { position: fixed; top: -30px; font-size: 1.4rem; z-index: 40; pointer-events: none; animation: fall linear forwards; }
@@ -651,7 +651,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
 
   var toastT;
-  function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 2400); }
+  function toast(t, ms) { var el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, ms || 2400); }
   function confetti() {
     var bits = ["💗", "📚", "✨", "🌸", "⭐", "🎀"];
     for (var i = 0; i < 26; i++) {
@@ -774,7 +774,11 @@
     var total = num("pTotal") || editing.total;
     var todayHere = Math.max(0, page - st);
     var others = readToday() - readOf(editing);
-    var lines = ["<b>" + todayHere + "</b> pages in this book today · <b>" + (others + todayHere) + "</b> / " + state.goal + " total"];
+    var session = page - editing.current;
+    var lines = [];
+    if (session > 0) lines.push("<b>+" + session + "</b> " + (session === 1 ? "page" : "pages") + " this session");
+    else if (session < 0) lines.push("Moving back " + plural(-session, "page") + " from p. " + editing.current);
+    lines.push("<b>" + todayHere + "</b> pages in this book today · <b>" + (others + todayHere) + "</b> / " + state.goal + " total");
     if (page >= total) lines.push("That's the last page — finished! 🎉");
     else if (getDl("pDl")) {
       var dl = getDl("pDl"), need = Math.ceil(Math.max(0, total - st) / daysLeft(dl));
@@ -800,14 +804,16 @@
     var st = num("pStart"); if (st != null) state.day.start[b.id] = Math.max(0, Math.min(b.total, st));
     else if (state.day.start[b.id] == null) state.day.start[b.id] = b.current;
     var wasDone = isDone(b), before = readToday();
+    var session = page - b.current;
     b.current = page;
     if (isDone(b) && !wasDone) b.finishedOn = state.day.date;
     if (!isDone(b)) delete b.finishedOn;
     save(); render(); hide();
     var after = readToday();
-    if (isDone(b) && !wasDone) { confetti(); toast("You finished " + b.title + "! 🎉"); }
-    else if (before < state.goal && after >= state.goal) { confetti(); toast("100 pages today! 💗"); }
-    else toast("Saved · " + after + " pages today");
+    var sess = session > 0 ? "+" + plural(session, "page") + " this session · " : "";
+    if (isDone(b) && !wasDone) { confetti(); toast(sess + "You finished " + b.title + "! 🎉", 4000); }
+    else if (before < state.goal && after >= state.goal) { confetti(); toast(sess + state.goal + " pages today! 💗", 4000); }
+    else toast(session > 0 ? "Saved · " + sess + after + " today" : "Saved · " + after + " pages today", session > 0 ? 4000 : 2400);
   };
   $("pCoverIn").onchange = function (e) {
     var f = e.target.files[0]; if (!f || !editing) return;
