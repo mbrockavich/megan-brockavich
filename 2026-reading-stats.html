@@ -131,7 +131,7 @@
   /* genres */
   .genre-list{ list-style:none; margin:0; padding: 4px 0; }
   .genre-row{
-    width:100%; display:grid; grid-template-columns: minmax(0, 1fr) 90px 26px; align-items:center; gap: 10px;
+    width:100%; display:grid; grid-template-columns: minmax(0, 1fr) 90px 40px; align-items:center; gap: 10px;
     padding: 9px 14px; background:none; border:0; border-bottom: 1px solid var(--border);
     font-family:'Inter',sans-serif; color: var(--ink); text-align:left; cursor:pointer; -webkit-tap-highlight-color: transparent;
   }
@@ -164,7 +164,7 @@
     .fun{ padding: 10px 12px; }
     .fun .fb{ font-size: 16px; }
     .fun .fd{ font-size: 11px; }
-    .genre-row{ grid-template-columns: minmax(0, 1fr) 64px 24px; gap: 8px; padding: 9px 12px; }
+    .genre-row{ grid-template-columns: minmax(0, 1fr) 64px 36px; gap: 8px; padding: 9px 12px; }
     .genre-row .gn{ font-size: 13px; white-space: normal; line-height: 1.25; }
   }
 
@@ -488,10 +488,12 @@ function render(){
   list.forEach(b => b.genres.forEach(g => { genreCounts[g] = (genreCounts[g] || 0) + 1; }));
   const genres = Object.entries(genreCounts).filter(([g]) => !AGE_TAGS.includes(g)).sort((a, b) => b[1] - a[1]);
   const gmax = genres.length ? genres[0][1] : 1;
+  // share of the year's books, so the balance is easy to see (each book has one main genre)
+  const pct = c => { const p = c / n * 100; return p > 0 && p < 0.5 ? "<1%" : `${Math.round(p)}%`; };
   const row = ([g, c]) => `<li><button type="button" class="genre-row" data-genre="${esc(g)}">
       <span class="gn">${GENRE_EMOJI[g] || "📚"} ${esc(g)}</span>
       <span class="gt"><div style="width:${Math.max(6, c / gmax * 100)}%"></div></span>
-      <span class="gc">${c}</span></button></li>`;
+      <span class="gc">${pct(c)}</span></button></li>`;
   const missing = MASTER_GENRES.filter(g => !genreCounts[g]);
   document.getElementById("genreCard").innerHTML = n ? `
     <ul class="genre-list">${genres.map(row).join("")}</ul>
