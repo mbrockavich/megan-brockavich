@@ -41,7 +41,7 @@
    and bump CACHE in library-sw.js.
    Rules: skip books she has read, books in DNF'd series, and authors she rated 2 stars or lower.
    Keep picks to a few at a time.
-   Last full check: 2026-12-14.
+   Last full check: 2026-12-28.
    ========================================================================= */
 const RELEASES = [
 
@@ -77,7 +77,7 @@ const RELEASES = [
     blurb:"The seventh ACOTAR book, continuing the Valkyrie Cycle that began in A Court of Splintered Harmony.",
     note:"One big book that covers the next two parts of the Valkyrie Cycle.",
     cover:"https://covers.openlibrary.org/b/isbn/9798260200568-L.jpg?default=false",
-    isbn:"9798260200568", src:"https://www.tvinsider.com/1318054/acotar-7th-book-series-future-plans/", sure:true, checked:"2026-12-14" },
+    isbn:"9798260200568", src:"https://www.tvinsider.com/1318054/acotar-7th-book-series-future-plans/", sure:true, checked:"2026-12-28" },
   { title:"Longtime Listener", author:"B.K. Borison", series:"Heartstrings #3", format:"Novel", date:"2027-02-23", when:"Feb 23, 2027", why:"series", tie:"Heartstrings",
     blurb:"The third romance in the radio themed Heartstrings series after First Time Caller.",
     cover:"https://images.booksense.com/images/558/195/9798217195558.jpg",
@@ -349,11 +349,23 @@ const RELEASES = [
     note:"First of a duology.",
     cover:"https://images4.penguinrandomhouse.com/cover/9780593975138",
     isbn:"9780593975121", src:"https://www.penguinrandomhouse.com/books/773240/defy-the-dusk-by-danielle-l-jensen/9780593975138", sure:true, checked:"2026-12-14" },
+  { title:"Lightning & Thunder", author:"Sara Raasch", series:"Heroes and Romance #1", format:"Novel", date:"2026-12-29", when:"Dec 29, 2026", why:"pick", tie:"Romantasy",
+    blurb:"When his brother disappears, Zeus's sarcastic vigilante heir is pushed into an uneasy alliance with a world-famous descendant of Thor.",
+    buzz:"A romantasy rom com about the descendants of gods, out in a deluxe sprayed-edge paperback",
+    note:"First of a new series.",
+    cover:"https://cdn.shopify.com/s/files/1/0674/5433/7265/files/9781250428813_p0.jpg?v=1767024780",
+    isbn:"9781250428813", src:"https://www.target.com/p/lightning-and-thunder-by-sara-raasch-paperback/-/A-1007933525", sure:true, checked:"2026-12-28" },
+  { title:"The Divine", author:"Harper L. Woods", series:"Coven of Bones #4", format:"Novel", date:"2026-12-29", when:"Dec 29, 2026", why:"pick", tie:"Romantasy",
+    blurb:"Margot traded her soul to save the man she loves, and now the voice she cursed is her only hope of saving them both.",
+    buzz:"The next book in Harper L. Woods's bestselling dark witch and vampire romantasy series",
+    note:"Book 4, so start with book 1.",
+    cover:"https://images-us.bookshop.org/ingram/9781250365262.jpg?v=198ed48765fdacc835b24184c2f8b396&width=600",
+    isbn:"9781250365262", src:"https://bookshop.org/p/books/the-divine-harper-l-woods/dfc7587ba4d2172b", sure:true, checked:"2026-12-28" },
   { title:"Emily Wilde's History of Dark Faerie", author:"Heather Fawcett", series:"Emily Wilde #4", format:"Novel", date:"2027-01-19", when:"Jan 19, 2027", why:"pick", tie:"Fantasy",
     blurb:"The faerie-studying scholar Emily Wilde returns for a fourth adventure into the darker corners of the fae world.",
     buzz:"Among Goodreads' most popular January 2027 releases",
     note:"Book 4, so start with Emily Wilde's Encyclopaedia of Faeries.",
-    isbn:"9780593973868", src:"https://booksofbrilliance.com/2026/12/10/most-anticipated-books-january-2027-goodreads/", sure:false, checked:"2026-12-14" },
+    isbn:"9780593973868", src:"https://www.penguinrandomhouse.com/books/770051/emily-wildes-history-of-dark-faerie-by-heather-fawcett/9780593973868", sure:true, checked:"2026-12-28" },
   { title:"The Lady of Thorns", author:"Tasha Suri", format:"Novel", date:"2027-04-06", when:"Apr 6, 2027", why:"pick", tie:"Romantasy",
     blurb:"A woman condemned for a prince's murder can win her freedom only by entering a cursed city and piercing the heart of the sorceress who rules it.",
     buzz:"Gothic romantasy from the author of the Burning Kingdoms trilogy",
