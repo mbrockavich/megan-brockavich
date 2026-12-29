@@ -103,6 +103,14 @@
   .proj-row small { font-size: 0.74rem; color: var(--ink-soft); font-weight: 700; }
   .proj-big { font-family: 'Fredoka'; font-size: 1.5rem; font-weight: 600; color: var(--rose-deep); margin-top: 8px; line-height: 1.15; }
   .pace-note { font-size: 0.82rem; color: var(--ink-soft); margin-top: 12px; line-height: 1.45; }
+  .pace-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+  .pace-pick button { border: none; cursor: pointer; font: 800 0.78rem 'Nunito', sans-serif; padding: 5px 11px; border-radius: 999px; background: #F2EEF0; color: var(--ink-soft); }
+  .pace-pick button.on { background: var(--rose); color: #fff; }
+  .pace-pick input[type=number] { width: 76px; padding: 5px 10px; border-radius: 999px; font-size: 0.82rem; border-width: 2px; }
+  .club-note { margin-top: 12px; background: var(--lilac); color: #4E3C78; border-radius: 14px; padding: 10px 12px; font-size: 0.82rem; font-weight: 700; line-height: 1.4; }
+  .club-note b { font-family: 'Fredoka'; font-weight: 500; font-size: 0.92rem; }
+  .dl-extra { margin-top: 8px; }
+  .dl-extra[hidden] { display: none; }
 
   /* books */
   .section-h { display: flex; justify-content: space-between; align-items: center; margin: 22px 4px 10px; }
@@ -160,7 +168,7 @@
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); margin: 0 0 5px 4px; }
   .field .hint { font-size: 0.74rem; color: var(--ink-soft); margin: 4px 0 0 4px; line-height: 1.35; }
-  input[type=text], input[type=number], input[type=search] {
+  input[type=text], input[type=number], input[type=search], input[type=date] {
     width: 100%; border: 2px solid var(--line); background: var(--paper); border-radius: 14px; padding: 12px 14px;
     font: 600 1rem 'Nunito', sans-serif; color: var(--ink); outline: none;
   }
@@ -209,8 +217,8 @@
   .toggle small { display: block; font-size: 0.74rem; color: var(--ink-soft); font-weight: 600; }
   .seg-wrap { margin-bottom: 12px; }
   .seg-wrap > span { display: block; font-size: 0.78rem; font-weight: 800; color: var(--ink-soft); margin: 0 0 5px 4px; }
-  .seg { display: flex; gap: 4px; background: var(--paper); border-radius: 14px; padding: 4px; }
-  .seg label { flex: 1; position: relative; cursor: pointer; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; background: var(--paper); border-radius: 14px; padding: 4px; }
+  .seg label { flex: 1 1 30%; position: relative; cursor: pointer; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .seg label span { display: block; text-align: center; padding: 9px 4px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; color: var(--ink-soft); transition: .15s; }
   .seg input:checked + span { background: var(--rose); color: #fff; }
@@ -324,10 +332,14 @@
   <div class="seg-wrap">
     <span>Finish by</span>
     <div class="seg" role="radiogroup">
-      <label><input type="radio" name="fDl" value="" /><span>No deadline</span></label>
+      <label><input type="radio" name="fDl" value="" /><span>No goal</span></label>
       <label><input type="radio" name="fDl" value="week" /><span>Sunday</span></label>
       <label><input type="radio" name="fDl" value="month" /><span>End of month</span></label>
+      <label><input type="radio" name="fDl" value="date" /><span>Pick a date</span></label>
+      <label><input type="radio" name="fDl" value="daily" /><span>Pages a day</span></label>
     </div>
+    <div class="dl-extra" id="fDueWrap" hidden><input type="date" id="fDue" aria-label="Finish by date" /></div>
+    <div class="dl-extra" id="fPerWrap" hidden><input type="number" inputmode="numeric" id="fPer" min="1" placeholder="Pages a day, e.g. 10" aria-label="Pages a day for this book" /></div>
   </div>
 
   <button class="btn primary" id="saveBook">Add to my stack ✨</button>
@@ -373,10 +385,14 @@
       <div class="seg-wrap">
         <span>Finish by</span>
         <div class="seg" role="radiogroup">
-          <label><input type="radio" name="pDl" value="" /><span>No deadline</span></label>
+          <label><input type="radio" name="pDl" value="" /><span>No goal</span></label>
           <label><input type="radio" name="pDl" value="week" /><span>Sunday</span></label>
           <label><input type="radio" name="pDl" value="month" /><span>End of month</span></label>
+          <label><input type="radio" name="pDl" value="date" /><span>Pick a date</span></label>
+          <label><input type="radio" name="pDl" value="daily" /><span>Pages a day</span></label>
         </div>
+        <div class="dl-extra" id="pDueWrap" hidden><input type="date" id="pDue" aria-label="Finish by date" /></div>
+        <div class="dl-extra" id="pPerWrap" hidden><input type="number" inputmode="numeric" id="pPer" min="1" placeholder="Pages a day, e.g. 10" aria-label="Pages a day for this book" /></div>
       </div>
       <div class="btns">
         <span class="upload btn soft">📷 Change cover<input type="file" accept="image/*" id="pCoverIn" /></span>
@@ -415,6 +431,19 @@
   var SPINES = ["#E58FA9", "#B69BE0", "#8DB88A", "#E7B357", "#7FAFD6", "#E39A7B"];
   var $ = function (id) { return document.getElementById(id); };
 
+  /* ---------- book club ----------
+     Upcoming book club meetups. The "At N pages a day" card shows the next one and whether
+     you'd finish its book in time. Add the next meetup here once it's booked (date is YYYY-MM-DD;
+     book should match the title you use in Page Pacer, loosely). Past dates are skipped. */
+  var BOOK_CLUBS = [
+    { date: "2027-01-10", time: "11:45 AM", book: "Fallow", place: "Tate's" }
+  ];
+
+  /* ---------- books to add ----------
+     Books Claude adds for you. Each one is put on your stack once, the next time Page Pacer opens,
+     and never again (so removing it in the app sticks). Give each a fixed id. */
+  var INCOMING = [];
+
   /* ---------- dates ---------- */
   function keyOf(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -426,7 +455,20 @@
 
   /* ---------- state ---------- */
   var state = load();
-  function blank() { return { goal: 100, books: [], day: { date: keyOf(new Date()), start: {} }, history: {} }; }
+  function blank() { return { goal: 100, books: [], day: { date: keyOf(new Date()), start: {} }, history: {}, seeded: [] }; }
+  function addIncoming() {
+    var added = [];
+    INCOMING.forEach(function (n) {
+      if (state.seeded.indexOf(n.id) >= 0) return;
+      state.seeded.push(n.id);
+      if (bookById(n.id)) return;
+      var b = { id: n.id, title: n.title, author: n.author || "", total: n.total, current: n.current || 0, cover: n.cover || "", deadline: n.deadline || "", added: state.day.date };
+      if (n.dueDate) b.dueDate = n.dueDate;
+      if (n.perDay) b.perDay = n.perDay;
+      state.books.push(b); state.day.start[b.id] = b.current; added.push(b.title);
+    });
+    if (added.length) { save(); setTimeout(function () { toast("Added " + added.join(", ") + " 📚", 3500); }, 600); }
+  }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
@@ -434,6 +476,7 @@
         var b = blank();
         s.goal = s.goal || 100; s.day = s.day || b.day; s.day.start = s.day.start || {}; s.history = s.history || {};
         s.books.forEach(function (bk) { if (bk.deadline === undefined) bk.deadline = bk.inWeek ? "week" : ""; delete bk.inWeek; });
+        s.seeded = s.seeded || [];
         return s;
       }
     } catch (e) {}
@@ -468,6 +511,35 @@
   function daysLeft(kind, d) { d = d || new Date(); return kind === "month" ? daysInMonth(d) - d.getDate() + 1 : 7 - weekdayIdx(d); }
   function nextPeriodDays(kind, d) { d = d || new Date(); return kind === "month" ? daysInMonth(new Date(d.getFullYear(), d.getMonth() + 1, 1)) : 7; }
   function endLabel(kind, d) { d = d || new Date(); return kind === "month" ? new Date(d.getFullYear(), d.getMonth() + 1, 0).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "Sun"; }
+  function ymd(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function dayDiff(a, b) { return Math.round((ymd(b) - ymd(a)) / 864e5); }
+  // the day a book is due, or null (no goal, or a pages-a-day goal)
+  function dueOf(b, now) {
+    now = now || new Date();
+    if (b.deadline === "week") return addDays(weekStart(now), 6);
+    if (b.deadline === "month") return new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    if (b.deadline === "date" && b.dueDate) return parseKey(b.dueDate);
+    return null;
+  }
+  function shortDate(d) { return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+  function dueLabel(b, now) {
+    if (b.deadline === "week") return "Sun";
+    if (b.deadline === "daily") return b.perDay + "/day";
+    var d = dueOf(b, now); return d ? shortDate(d) : "";
+  }
+  // today's share and tomorrow's pace for one book, whatever kind of goal it has
+  function bookPace(b, now) {
+    now = now || new Date();
+    var rs = Math.max(0, b.total - startOf(b)), rn = Math.max(0, b.total - b.current);
+    if (b.deadline === "daily") {
+      var per = b.perDay || 1;
+      return { need: Math.min(per, rs), read: Math.min(readOf(b), per), tmr: Math.min(per, rn) };
+    }
+    var due = dueOf(b, now); if (!due) return null;
+    var left = Math.max(1, dayDiff(now, due) + 1), tmrDays = Math.max(1, left - 1);
+    var need = Math.ceil(rs / left);
+    return { need: need, read: Math.min(readOf(b), need), tmr: rn ? Math.ceil(rn / tmrDays) : 0, late: dayDiff(now, due) < 0 };
+  }
   function pace(kind) {
     var now = new Date();
     var left = daysLeft(kind, now);
@@ -531,7 +603,8 @@
 
     // pace — the card only covers "finish by Sunday"; month books show their pace on their own book
     var perAll = {}, weekPace = pace("week");
-    KINDS.forEach(function (k) { var pp = pace(k); for (var id in pp.per) perAll[id] = pp.per[id]; });
+    state.books.forEach(function (b) { if (b.deadline !== "week") { var bp = bookPace(b, now); if (bp) perAll[b.id] = bp; } });
+    for (var wid in weekPace.per) perAll[wid] = weekPace.per[wid];
     var monthName = now.toLocaleDateString(undefined, { month: "long" });
     function card(p) {
       var title = p.kind === "month" ? "Finish by end of " + monthName : "Finish by Sunday";
@@ -580,8 +653,9 @@
         if (b.deadline && pb) {
           var lft = Math.max(0, pb.need - readOf(b));
           chips += lft ? '<span class="chip butter">' + lft + " more today</span>" : '<span class="chip sage">on pace ✓</span>';
-          chips += '<span class="chip gray">' + pb.need + "/day to finish " + endLabel(b.deadline) + "</span>";
-        } else if (!b.deadline) chips += '<span class="chip gray">no deadline</span>';
+          if (b.deadline === "daily") chips += '<span class="chip gray">' + b.perDay + " pages/day goal</span>";
+          else chips += '<span class="chip gray">' + (pb.late ? "past due " : pb.need + "/day to finish ") + dueLabel(b, now) + "</span>";
+        } else if (!b.deadline) chips += '<span class="chip gray">no goal</span>';
         return '<div class="book" data-id="' + b.id + '" role="button" tabindex="0">' + coverHTML(b) +
           '<div><div class="b-title">' + esc(b.title) + '</div><div class="b-author">' + esc(b.author) + "</div>" +
           '<div class="prog"><i style="width:' + startPct + '%"></i><em style="left:' + startPct + "%;width:" + Math.max(0, pct - startPct) + '%"></em></div>' +
@@ -595,47 +669,105 @@
     }).join("");
   }
 
-  /* ---------- "at my daily goal" projection ---------- */
-  // Reads the assigned (deadline) books one after another at the daily goal, Sunday books first,
-  // using whatever is left of today's goal, and shows the day each one would be finished.
+  /* ---------- "at N pages a day" projection ---------- */
+  // Reads your goal books at the pace picked on the card (your daily goal unless you pick another).
+  // Pages-a-day books get their own pages first each day; the rest are read one after another,
+  // soonest due first, using whatever is left of today. The book club book joins in, due on club day.
+  function norm(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function nextClub(now) {
+    var today = keyOf(now);
+    return BOOK_CLUBS.filter(function (c) { return c.date >= today; }).sort(function (a, b) { return a.date.localeCompare(b.date); })[0] || null;
+  }
+  function clubBook(c) {
+    if (!c) return null;
+    var n = norm(c.book);
+    return state.books.find(function (b) { var t = norm(b.title); return t === n || t.indexOf(n + " ") === 0 || n.indexOf(t + " ") === 0; }) || null;
+  }
   function projection(now, read, goal) {
-    var order = { week: 0, month: 1 };
-    var rows = state.books.filter(function (b) { return b.deadline && !isDone(b); })
-      .sort(function (a, b) { return order[a.deadline] - order[b.deadline]; });
-    var body;
-    if (!rows.length) {
-      body = '<div class="pace-note">No assigned books right now. Give a book a "Finish by" date to see when you\'d be done.</div>';
-    } else {
-      var day = 0, cap = Math.max(0, goal - read), list = "", lastDay = 0, late = 0;
-      if (!cap) { day = 1; cap = goal; }
-      rows.forEach(function (b) {
-        var left = b.total - b.current;
-        while (left > 0) {
-          var take = Math.min(left, cap);
-          left -= take; cap -= take;
-          if (left > 0) { day++; cap = goal; }
-        }
-        lastDay = day;
-        var when = addDays(now, day);
-        var due = b.deadline === "month" ? new Date(now.getFullYear(), now.getMonth() + 1, 0) : addDays(weekStart(now), 6);
-        var ok = keyOf(when) <= keyOf(due);
-        if (!ok) late++;
-        if (!cap) { day++; cap = goal; }
-        list += '<div class="proj-row"><div><b>' + esc(b.title) + '</b><small>' + plural(b.total - b.current, "page") + ' left · due ' + endLabel(b.deadline) + '</small></div>' +
-          '<span class="chip ' + (ok ? "sage" : "butter") + '">' + (ok ? "✓ " : "late · ") + dayName(when, now) + '</span></div>';
+    var P = state.projPace || goal;
+    var club = nextClub(now), cb = clubBook(club), clubDate = club ? parseKey(club.date) : null;
+    var rows = state.books.filter(function (b) { return !isDone(b) && (b.deadline || b === cb); }).map(function (b) {
+      var due = dueOf(b, now), isClub = b === cb;
+      if (isClub && (!due || clubDate < due)) due = clubDate;
+      return { b: b, left: b.total - b.current, due: due, club: isClub && due === clubDate, daily: b.deadline === "daily" };
+    });
+    var seq = rows.filter(function (r) { return !r.daily; }).sort(function (a, b) {
+      if (!a.due) return 1; if (!b.due) return -1; return a.due - b.due;
+    });
+    var dailies = rows.filter(function (r) { return r.daily; });
+    // day by day, until everything's read (capped at about 10 years so a tiny pace can't hang)
+    var remaining = rows.filter(function (r) { return r.left > 0; }).length, d = 0;
+    while (remaining && d < 3650) {
+      var cap = d === 0 ? Math.max(0, P - read) : P;
+      dailies.forEach(function (r) {
+        if (r.left <= 0 || !cap) return;
+        var want = d === 0 ? Math.max(0, r.b.perDay - readOf(r.b)) : r.b.perDay;
+        var take = Math.min(want, r.left, cap);
+        r.left -= take; cap -= take;
+        if (r.left <= 0) { r.day = d; remaining--; }
       });
-      var endDate = addDays(now, lastDay);
-      var total = rows.reduce(function (t, b) { return t + b.total - b.current; }, 0);
-      var head = lastDay === 0 ? "Done today!" : "Done " + dayName(endDate, now);
+      for (var i = 0; i < seq.length && cap > 0; i++) {
+        var r = seq[i]; if (r.left <= 0) continue;
+        var take = Math.min(r.left, cap);
+        r.left -= take; cap -= take;
+        if (r.left <= 0) { r.day = d; remaining--; }
+      }
+      if (remaining) d++;
+    }
+    var body = "", lastDay = 0, late = 0;
+    if (!rows.length) {
+      body = '<div class="pace-note">No books with a goal right now. Give a book a "Finish by" goal to see when you\'d be done.</div>';
+    } else {
+      rows.sort(function (a, b) { return (a.day == null ? 1e9 : a.day) - (b.day == null ? 1e9 : b.day); });
+      var list = "";
+      rows.forEach(function (r) {
+        var b = r.b, day = r.day == null ? 3650 : r.day; lastDay = Math.max(lastDay, day);
+        var when = addDays(now, day), ok = !r.due || keyOf(when) <= keyOf(r.due);
+        if (!ok) late++;
+        var dueTxt = r.daily ? b.perDay + " pages a day" : r.club ? "due book club " + shortDate(r.due) : "due " + dueLabel(b, now);
+        list += '<div class="proj-row"><div><b>' + esc(b.title) + '</b><small>' + plural(b.total - b.current, "page") + " left · " + esc(dueTxt) + '</small></div>' +
+          '<span class="chip ' + (ok ? "sage" : "butter") + '">' + (ok ? "✓ " : "late · ") + dayName(when, now) + "</span></div>";
+      });
+      var total = rows.reduce(function (t, r) { return t + r.b.total - r.b.current; }, 0);
+      var head = lastDay === 0 ? "Done today!" : "Done " + dayName(addDays(now, lastDay), now);
       var sub = plural(total, "page") + " left across " + plural(rows.length, "book") + ", about " +
         plural(lastDay + 1, "reading day") + " counting today.";
       if (late) sub += " " + (late === 1 ? "One book lands" : late + " books land") + " after its due date at this pace.";
       else sub += " Everything lands on time. 💗";
       body = '<div class="proj-big">' + head + '</div><div class="pace-note" style="margin-top:4px">' + esc(sub) + '</div><div class="proj-list">' + list + "</div>";
     }
-    return '<section class="card pace-card"><div class="pace-head"><div class="label">At ' + goal + ' pages a day</div>' +
-      '<span class="pill">assigned books</span></div>' + body + "</section>";
+    if (club) {
+      var away = dayDiff(now, clubDate);
+      var line = "📚 Next book club: <b>" + esc(clubDate.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })) + "</b>" +
+        (club.time ? " at " + esc(club.time) : "") + " · " + (away === 0 ? "today" : away === 1 ? "tomorrow" : away + " days away") + "<br>";
+      if (!club.book) line += "No book picked yet.";
+      else if (!cb) line += esc(club.book) + " isn't in Page Pacer yet. Add it to see if you'll finish in time.";
+      else if (isDone(cb)) line += "You've finished " + esc(cb.title) + ". ✓";
+      else {
+        var cr = rows.find(function (r) { return r.b === cb; });
+        var fin = addDays(now, cr && cr.day != null ? cr.day : 3650), gap = dayDiff(fin, clubDate);
+        line += "At " + P + " a day you'd finish " + esc(cb.title) + " " + esc(dayName(fin, now)) + ", " +
+          (gap > 0 ? plural(gap, "day") + " before book club ✓" : gap === 0 ? "the day of book club" : plural(-gap, "day") + " after book club");
+      }
+      body += '<div class="club-note">' + line + "</div>";
+    }
+    var opts = [goal, 50, 100, 150, 200, 300].filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    var pick = '<div class="pace-pick" id="pacePick">' + opts.map(function (v) {
+      return '<button type="button" data-pace="' + v + '" class="' + (v === P ? "on" : "") + '">' + v + (v === goal ? " (goal)" : "") + "</button>";
+    }).join("") + '<input type="number" inputmode="numeric" min="1" id="paceIn" placeholder="other" aria-label="Other pages a day" value="' + (opts.indexOf(P) < 0 ? P : "") + '" /></div>';
+    return '<section class="card pace-card"><div class="pace-head"><div class="label">At ' + P + ' pages a day</div>' +
+      '<span class="pill">books with a goal</span></div>' + pick + body + "</section>";
   }
+  function setProjPace(v) {
+    if (!v || v < 1) return;
+    state.projPace = v === state.goal ? null : v; save(); render();
+  }
+  $("paceCards").addEventListener("click", function (e) {
+    var bt = e.target.closest("[data-pace]"); if (bt) setProjPace(parseInt(bt.dataset.pace, 10));
+  });
+  $("paceCards").addEventListener("change", function (e) {
+    if (e.target.id === "paceIn") setProjPace(parseInt(e.target.value, 10));
+  });
   function dayName(d, now) {
     var diff = Math.round((parseKey(keyOf(d)) - parseKey(keyOf(now))) / 864e5);
     if (diff === 0) return "today";
@@ -688,7 +820,7 @@
   $("addBtn").onclick = function () {
     draft = { id: newId(), cover: "" };
     ["fSearch", "fTitle", "fAuthor", "fTotal", "fStart"].forEach(function (k) { $(k).value = ""; });
-    $("fCurrent").value = 0; setDl("fDl", "week"); $("results").innerHTML = "";
+    $("fCurrent").value = 0; fillGoal("f", { deadline: "week" }); $("results").innerHTML = "";
     drawDraftCover(); show($("addSheet"));
     setTimeout(function () { $("fSearch").focus(); }, 320);
   };
@@ -737,6 +869,20 @@
   };
 
   function getDl(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
+  // show the date or pages-a-day box under "Finish by" when that choice is picked
+  function syncDl(p) { var v = getDl(p + "Dl"); $(p + "DueWrap").hidden = v !== "date"; $(p + "PerWrap").hidden = v !== "daily"; }
+  // read the "Finish by" choice into a book; returns an error message if something's missing
+  function readGoal(p, b) {
+    var v = getDl(p + "Dl"), due = $(p + "Due").value, per = num(p + "Per");
+    if (v === "date" && !due) return "Pick the date you want to finish by";
+    if (v === "daily" && (!per || per < 1)) return "How many pages a day for this book?";
+    b.deadline = v;
+    if (v === "date") b.dueDate = due; else delete b.dueDate;
+    if (v === "daily") b.perDay = per; else delete b.perDay;
+    return "";
+  }
+  function fillGoal(p, b) { setDl(p + "Dl", b.deadline); $(p + "Due").value = b.dueDate || ""; $(p + "Per").value = b.perDay || ""; syncDl(p); }
+  $("addSheet").addEventListener("change", function (e) { if (e.target.name === "fDl") syncDl("f"); });
   function setDl(name, v) { Array.prototype.forEach.call(document.querySelectorAll('input[name="' + name + '"]'), function (el) { el.checked = el.value === (v || ""); }); }
   function num(id) { var v = parseInt($(id).value, 10); return isNaN(v) ? null : v; }
   $("saveBook").onclick = function () {
@@ -746,7 +892,8 @@
     cur = Math.max(0, Math.min(total, cur));
     if (start == null) start = cur;
     start = Math.max(0, Math.min(cur, start));
-    var b = { id: draft.id, title: title, author: $("fAuthor").value.trim(), total: total, current: cur, cover: draft.cover, deadline: getDl("fDl"), added: state.day.date };
+    var b = { id: draft.id, title: title, author: $("fAuthor").value.trim(), total: total, current: cur, cover: draft.cover, added: state.day.date };
+    var gErr = readGoal("f", b); if (gErr) { toast(gErr); return; }
     if (cur >= total) b.finishedOn = state.day.date;
     state.books.push(b);
     state.day.start[b.id] = start;
@@ -763,7 +910,7 @@
     $("pTitle").textContent = editing.title; $("pAuthor").textContent = editing.author;
     $("pPage").value = editing.current; $("pPage").max = editing.total;
     $("pStart").value = startOf(editing); $("pTotal").value = editing.total;
-    $("pTitleIn").value = editing.title; $("pAuthorIn").value = editing.author; setDl("pDl", editing.deadline);
+    $("pTitleIn").value = editing.title; $("pAuthorIn").value = editing.author; fillGoal("p", editing);
     $("pMore").open = false;
     updateLive(); show($("pageSheet"));
   }
@@ -781,13 +928,22 @@
     lines.push("<b>" + todayHere + "</b> pages in this book today · <b>" + (others + todayHere) + "</b> / " + state.goal + " total");
     if (page >= total) lines.push("That's the last page — finished! 🎉");
     else if (getDl("pDl")) {
-      var dl = getDl("pDl"), need = Math.ceil(Math.max(0, total - st) / daysLeft(dl));
-      lines.push("Today's share to finish by " + (dl === "month" ? "end of month" : "Sunday") + ": <b>" + need + "</b> pages" + (todayHere >= need ? " ✓" : " (" + (need - todayHere) + " to go)"));
+      var tmp = { deadline: "" }, dl = getDl("pDl");
+      if (!readGoal("p", tmp)) {
+        var need, what;
+        if (dl === "daily") { need = Math.min(tmp.perDay, Math.max(0, total - st)); what = "Today's pages for this book"; }
+        else {
+          var due = dueOf(tmp), dLeft = Math.max(1, dayDiff(new Date(), due) + 1);
+          need = Math.ceil(Math.max(0, total - st) / dLeft);
+          what = "Today's share to finish by " + (dl === "month" ? "end of month" : dl === "week" ? "Sunday" : shortDate(due));
+        }
+        lines.push(what + ": <b>" + need + "</b> pages" + (todayHere >= need ? " ✓" : " (" + (need - todayHere) + " to go)"));
+      }
     }
     $("pLive").innerHTML = lines.join("<br>");
   }
-  ["pPage", "pStart", "pTotal"].forEach(function (id) { $(id).addEventListener("input", updateLive); });
-  $("pageSheet").addEventListener("change", function (e) { if (e.target.name === "pDl") updateLive(); });
+  ["pPage", "pStart", "pTotal", "pDue", "pPer"].forEach(function (id) { $(id).addEventListener("input", updateLive); });
+  $("pageSheet").addEventListener("change", function (e) { if (e.target.name === "pDl") { syncDl("p"); updateLive(); } });
   $("pageSheet").addEventListener("click", function (e) {
     var b = e.target.closest("[data-step]"); if (!b || !editing) return;
     var s = b.dataset.step, cur = num("pPage") || 0;
@@ -796,10 +952,11 @@
   });
   $("pSave").onclick = function () {
     var b = editing; if (!b) return;
+    var gErr = readGoal("p", { deadline: "" }); if (gErr) { $("pMore").open = true; toast(gErr); return; }
     var total = num("pTotal"); if (total && total > 0) b.total = total;
     var title = $("pTitleIn").value.trim(); if (title) b.title = title;
+    readGoal("p", b);
     b.author = $("pAuthorIn").value.trim();
-    b.deadline = getDl("pDl");
     var page = clampPage(num("pPage") || 0);
     var st = num("pStart"); if (st != null) state.day.start[b.id] = Math.max(0, Math.min(b.total, st));
     else if (state.day.start[b.id] == null) state.day.start[b.id] = b.current;
@@ -853,7 +1010,7 @@
   };
 
   /* ---------- go ---------- */
-  rollover(); render();
+  rollover(); addIncoming(); render();
   document.addEventListener("visibilitychange", function () { if (!document.hidden && rollover()) render(); });
   setInterval(function () { if (rollover()) render(); }, 60000);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});

@@ -40,3 +40,14 @@
 - Tags, not genres: Young Adult, Middle Grade, Short Stories, Mythology. Add them after the main genre. They show as tag toggles on the Books tab, never in the genre balance. The Stats page has no "Also tracked" section (removed Dec 2026, her call).
 - Romantasy = fantasy where the romance drives the story (Zodiac Academy, ACOTAR, Fourth Wing, Caraval). Caraval and Once Upon a Broken Heart moved to Romantasy Dec 26, 2026 (her call). Throne of Glass and Twilight stay Fantasy.
 - The genre lists live in 2026-reading-stats.html (MASTER_GENRES, AGE_TAGS, GENRE_EMOJI) and all-books.html (GENRE_EMOJI, AGE_TAGS, TAGS). Keep them in step with the guide at the top of reading-data.js.
+
+## Page Pacer (page-pacer/)
+- Books live in each device's localStorage, not in the repo. To add a book for Megan, put it in
+  `INCOMING` in page-pacer/index.html with a fixed id; it's added once on next open (ids are kept in
+  `state.seeded`, so removing it in the app sticks). Covers for those go in page-pacer/covers/.
+- `BOOK_CLUBS` in page-pacer/index.html lists upcoming book club meetups (date, time, book). The
+  "At N pages a day" card shows the next one and whether she'd finish its book in time. Add the next
+  meetup when it's booked (her Google Calendar has "Book Club" events).
+- Each book's "Finish by" goal: none, Sunday, end of month, a picked date (`dueDate`), or pages a day
+  (`perDay`). The breakdown card has a pace picker saved as `state.projPace` (null = daily goal).
+- Bump `CACHE` in page-pacer/sw.js on every change.
