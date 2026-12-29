@@ -1,4 +1,4 @@
-const CACHE = "page-pacer-v11";
+const CACHE = "page-pacer-v12";
 const FILES = ["./index.html", "./manifest.json", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon-32.png"];
 
 self.addEventListener("install", (event) => {
@@ -16,7 +16,8 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    fetch(event.request)
+    // "no-cache" makes the browser check with the server instead of reusing a stale copy.
+    fetch(event.request, event.request.url.startsWith(self.location.origin) ? { cache: "no-cache" } : {})
       .then((res) => {
         var copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));
