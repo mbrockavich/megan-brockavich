@@ -559,6 +559,63 @@ const QUESTS = [
     ]
   },
   {
+    id: "peckham-valenti-beyond-solaria",
+    kind: "author",
+    name: "The Sisters Beyond Solaria",
+    by: "Caroline Peckham & Susanne Valenti",
+    emoji: "👭",
+    color: "#2f6f73",
+    note: "Every book they wrote together outside Solaria, for after the Solaria quest. Fantasy first, then their contemporary dark romance. Everlake, Dead Men Walking and Harlequin Crew share one world, so they're in the authors' timeline order.",
+    parts: [
+      { name: "Age of Vampires", books: [
+        {title:"Eternal Reign"},
+        {title:"Eternal Shade", also:["Immortal Prince"]},
+        {title:"Eternal Curse", also:["Infernal Creatures"]},
+        {title:"Eternal Vow", also:["Wrathful Mortals"]},
+        {title:"Eternal Night", also:["Forsaken Relic"]},
+        {title:"Eternal Storm", also:["Ravaged Souls"]},
+        {title:"Eternal Love", also:["Devious Gods"]}
+      ]},
+      { name: "Forbidden Fairytales", books: [
+        {title:"Kingdom of Thieves"},
+        {title:"Kingdom of Wishes"},
+        {title:"Kingdom of Shadows"}
+      ]},
+      { name: "A Game of Malice and Greed", books: [
+        {title:"A Game of Malice and Greed"},
+        {title:"A Kingdom of Gods and Ruin"}
+      ]},
+      { name: "Crown of Hearts & Chaos", books: [
+        {title:"Hollow"},
+        {title:"Lightwing"},
+        {title:"Moonsinger", comingSoon:"2027"}
+      ]},
+      { name: "Brutal Boys of Everlake Prep", books: [
+        {title:"Kings of Quarantine"},
+        {title:"Kings of Lockdown"},
+        {title:"Kings of Anarchy"},
+        {title:"Queen of Quarantine"}
+      ]},
+      { name: "Dead Men Walking", books: [
+        {title:"The Death Club"},
+        {title:"Society of Psychos"}
+      ]},
+      { name: "The Harlequin Crew", books: [
+        {title:"Devil's Pass", tag:"prequel novella"},
+        {title:"Sinners' Playground"},
+        {title:"Dead Man's Isle"},
+        {title:"Carnival Hill"},
+        {title:"Paradise Lagoon"},
+        {title:"Gallows Bridge"}
+      ]},
+      { name: "Mafia standalones", books: [
+        {title:"Beautiful Carnage", tag:"Boys of Sinners Bay 1"},
+        {title:"Beautiful Savage", tag:"Boys of Sinners Bay 2"},
+        {title:"Forget-Me-Not Bombshell", tag:"Mafia Wars"}
+      ]}
+    ]
+  },
+  {
     id: "gregory-maguire",
     kind: "author",
     name: "Every Gregory Maguire",
