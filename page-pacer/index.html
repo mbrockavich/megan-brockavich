@@ -442,7 +442,9 @@
   /* ---------- books to add ----------
      Books Claude adds for you. Each one is put on your stack once, the next time Page Pacer opens,
      and never again (so removing it in the app sticks). Give each a fixed id. */
-  var INCOMING = [];
+  var INCOMING = [
+    { id: "poc-daniel-todd", title: "Peace Over Comfort", author: "Daniel Todd", total: 139, current: 0, cover: "covers/peace-over-comfort.jpg", deadline: "" }
+  ];
 
   /* ---------- dates ---------- */
   function keyOf(d) {
