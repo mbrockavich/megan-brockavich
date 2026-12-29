@@ -565,7 +565,7 @@ const QUESTS = [
     by: "Caroline Peckham & Susanne Valenti",
     emoji: "👭",
     color: "#2f6f73",
-    note: "Every book they wrote together outside Solaria, for after the Solaria quest. Fantasy first, then their contemporary dark romance. Everlake, Dead Men Walking and Harlequin Crew share one world, so they're in the authors' timeline order.",
+    note: "Every book they wrote together outside Solaria, for after the Solaria quest. Fantasy first, then their contemporary dark romance. The three Anarchy world series share one world (the United States of Anarchy), so they're in the authors' timeline order. Every other series is its own world.",
     parts: [
       { name: "Age of Vampires", books: [
         {title:"Eternal Reign"},
@@ -590,17 +590,17 @@ const QUESTS = [
         {title:"Lightwing"},
         {title:"Moonsinger", comingSoon:"2027"}
       ]},
-      { name: "Brutal Boys of Everlake Prep", books: [
+      { name: "Anarchy world · Brutal Boys of Everlake Prep", books: [
         {title:"Kings of Quarantine"},
         {title:"Kings of Lockdown"},
         {title:"Kings of Anarchy"},
         {title:"Queen of Quarantine"}
       ]},
-      { name: "Dead Men Walking", books: [
+      { name: "Anarchy world · Dead Men Walking", books: [
         {title:"The Death Club"},
         {title:"Society of Psychos"}
       ]},
-      { name: "The Harlequin Crew", books: [
+      { name: "Anarchy world · The Harlequin Crew", books: [
         {title:"Devil's Pass", tag:"prequel novella"},
         {title:"Sinners' Playground"},
         {title:"Dead Man's Isle"},
