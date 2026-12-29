@@ -8,7 +8,7 @@ const MEAL_PLAN = {
     { meal: 'Chowder leftovers', recipe: "Dad's Clam Chowder (Stovetop)", note: 'Thin with a splash of water when reheating; ShopRite pickup today' },
     { meal: 'Hot honey BBQ chicken quesadillas', recipe: 'Hot Honey BBQ Chicken Quesadillas', note: 'Rotisserie chicken from the order; BBQ sauce on hand' },
     { meal: 'Crab-stuffed prawns with coleslaw', recipe: 'Crab Cakes', note: 'New Year’s Eve; see the Crab-Stuffed Prawns variation' },
-    { meal: 'Pizza', note: 'New Year’s Day' },
+    { meal: 'Pizza, wings and salad', note: 'New Year’s Day; DiGiorno pizzas, hot honey wings, ranch salad kit' },
     { meal: 'Garlic cream pasta with broccoli and peas', recipe: 'Garlic Cream Pasta with Broccoli and Peas', note: '' },
     { meal: 'Taco pasta', recipe: 'Taco Pasta', note: '' },
   ],
