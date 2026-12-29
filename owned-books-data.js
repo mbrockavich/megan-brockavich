@@ -245,6 +245,7 @@ const OWNED_BOOKS = {
     {title:"Peculiar Stars", author:"Rebecca Yarros", cover:"peculiar-stars/peculiar-stars-cover.jpg"},
     {title:"The Lion & the Deathless Dark", author:"Carissa Broadbent", cover:"https://bookandmortar.com/cdn/shop/files/81WjfUa5WXL.jpg?v=1761210854&width=900"},
     {title:"'Twas the Night", author:"Kevin Johnson", cover:"https://images.booksense.com/images/458/459/9780063459458.jpg"},
+    {title:"Never Keep", author:"Caroline Peckham & Susanne Valenti", cover:"https://images.thenile.io/r1000/9781916926271.jpg"},
   ],
 };
 
