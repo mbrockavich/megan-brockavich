@@ -50,4 +50,6 @@
   meetup when it's booked (her Google Calendar has "Book Club" events).
 - Each book's "Finish by" goal: none, Sunday, end of month, a picked date (`dueDate`), or pages a day
   (`perDay`). The breakdown card has a pace picker saved as `state.projPace` (null = daily goal).
+- The Currently reading stack follows the order of `state.books`. A Reorder button (shown with 2+
+  books) turns on up and down arrows on each card; moves skip finished books and save at once.
 - Bump `CACHE` in page-pacer/sw.js on every change.

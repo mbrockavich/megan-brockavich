@@ -121,6 +121,14 @@
     transition: transform .15s ease;
   }
   .book:active { transform: scale(0.985); }
+  .section-h .sort-btn { border: none; cursor: pointer; font: 800 0.8rem 'Nunito', sans-serif; padding: 6px 13px; border-radius: 999px; background: var(--blush); color: var(--rose-deep); }
+  .section-h .sort-btn.on { background: var(--rose); color: #fff; }
+  .section-h .sort-btn[hidden] { display: none; }
+  .book.reorder { grid-template-columns: 74px 1fr 44px; cursor: default; }
+  .book.reorder:active { transform: none; }
+  .mv { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .mv button { width: 44px; height: 44px; border: none; border-radius: 14px; background: var(--blush); color: var(--rose-deep); font-size: 1.15rem; cursor: pointer; }
+  .mv button:disabled { opacity: 0.3; cursor: default; }
   .cover {
     width: 74px; height: 110px; border-radius: 6px 10px 10px 6px; object-fit: cover; display: block;
     box-shadow: inset 4px 0 0 rgba(0,0,0,0.08), 0 4px 10px rgba(74,53,64,0.18); background: var(--blush-2);
@@ -281,7 +289,7 @@
 
   <div id="paceCards"></div>
 
-  <div class="section-h"><h3>Currently reading</h3></div>
+  <div class="section-h"><h3>Currently reading</h3><button class="sort-btn" id="reorderBtn" hidden>Reorder</button></div>
   <div id="books"></div>
 
   <div id="finishedWrap" hidden>
@@ -457,6 +465,7 @@
 
   /* ---------- state ---------- */
   var state = load();
+  var reordering = false; // Reorder mode on the Currently reading stack
   function blank() { return { goal: 100, books: [], day: { date: keyOf(new Date()), start: {} }, history: {}, seeded: [] }; }
   function addIncoming() {
     var added = [];
@@ -643,10 +652,14 @@
     var thisWeek = keyOf(weekStart(now));
     var doneThisWeek = done.filter(function (b) { return b.finishedOn && b.finishedOn >= thisWeek; })
       .sort(function (a, b) { return (b.finishedOn || "").localeCompare(a.finishedOn || ""); });
+    if (reading.length < 2) reordering = false;
+    $("reorderBtn").hidden = reading.length < 2;
+    $("reorderBtn").textContent = reordering ? "Done" : "Reorder";
+    $("reorderBtn").classList.toggle("on", reordering);
     if (!reading.length) {
       $("books").innerHTML = '<div class="card empty"><div class="e">🌷📖</div><p>' + (done.length ? "All caught up! Add your next book." : "Your stack is empty.<br>Tap <b>Add a book</b> to start pacing.") + "</p></div>";
     } else {
-      $("books").innerHTML = reading.map(function (b) {
+      $("books").innerHTML = reading.map(function (b, i) {
         var pct = Math.min(100, (b.current / b.total) * 100), st = startOf(b);
         var startPct = Math.min(100, (st / b.total) * 100);
         var pb = perAll[b.id], chips = "";
@@ -658,11 +671,13 @@
           if (b.deadline === "daily") chips += '<span class="chip gray">' + b.perDay + " pages/day goal</span>";
           else chips += '<span class="chip gray">' + (pb.late ? "past due " : pb.need + "/day to finish ") + dueLabel(b, now) + "</span>";
         } else if (!b.deadline) chips += '<span class="chip gray">no goal</span>';
-        return '<div class="book" data-id="' + b.id + '" role="button" tabindex="0">' + coverHTML(b) +
+        var mv = reordering ? '<div class="mv"><button data-mv="-1" aria-label="Move up"' + (i === 0 ? " disabled" : "") + '>▲</button>' +
+          '<button data-mv="1" aria-label="Move down"' + (i === reading.length - 1 ? " disabled" : "") + ">▼</button></div>" : "";
+        return '<div class="book' + (reordering ? " reorder" : "") + '" data-id="' + b.id + '"' + (reordering ? "" : ' role="button" tabindex="0"') + ">" + coverHTML(b) +
           '<div><div class="b-title">' + esc(b.title) + '</div><div class="b-author">' + esc(b.author) + "</div>" +
           '<div class="prog"><i style="width:' + startPct + '%"></i><em style="left:' + startPct + "%;width:" + Math.max(0, pct - startPct) + '%"></em></div>' +
           '<div class="b-meta"><span>p. ' + b.current + " / " + b.total + "</span><span>" + Math.round(pct) + "%</span></div>" +
-          '<div class="chips">' + chips + "</div></div></div>";
+          '<div class="chips">' + chips + "</div></div>" + mv + "</div>";
       }).join("");
     }
     $("finishedWrap").hidden = !doneThisWeek.length;
@@ -987,9 +1002,32 @@
     save(); render(); hide();
   };
 
-  function onBookTap(e) { var el = e.target.closest("[data-id]"); if (el) openBook(el.dataset.id); }
+  function onBookTap(e) {
+    var el = e.target.closest("[data-id]"); if (!el) return;
+    if (reordering && this === $("books")) {
+      var mb = e.target.closest("[data-mv]");
+      if (mb && !mb.disabled) moveBook(el.dataset.id, +mb.dataset.mv);
+      return;
+    }
+    openBook(el.dataset.id);
+  }
+  /* ---------- reorder the stack ---------- */
+  // The stack shows books in the order of state.books, so moving a book swaps it with the
+  // next book still being read (finished books are skipped). Saved straight away.
+  function moveBook(id, dir) {
+    var idx = state.books.findIndex(function (b) { return b.id === id; });
+    if (idx < 0) return;
+    var j = idx + dir;
+    while (j >= 0 && j < state.books.length && isDone(state.books[j])) j += dir;
+    if (j < 0 || j >= state.books.length) return;
+    var tmp = state.books[idx]; state.books[idx] = state.books[j]; state.books[j] = tmp;
+    save(); render();
+    var btn = document.querySelector('#books [data-id="' + id + '"] [data-mv="' + dir + '"]');
+    if (btn && !btn.disabled) btn.focus({ preventScroll: true });
+  }
+  $("reorderBtn").onclick = function () { reordering = !reordering; render(); };
   $("books").onclick = onBookTap; $("finished").onclick = onBookTap;
-  $("books").onkeydown = function (e) { if (e.key === "Enter") onBookTap(e); };
+  $("books").onkeydown = function (e) { if (e.key === "Enter" && !reordering) onBookTap.call(this, e); };
 
   /* ---------- settings ---------- */
   $("settingsBtn").onclick = function () { $("sGoal").value = state.goal; show($("setSheet")); };
