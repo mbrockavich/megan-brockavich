@@ -441,14 +441,37 @@ function parseLocalDate(dateStr) {
   return new Date(y, m - 1, d);
 }
 
-/* True while a series entry is still unreleased. `comingSoon:"Month YYYY"`
-   counts as released from the 1st of that month, so a book that has come
-   out flips to "Released" on its own without editing it here. */
+/* True while a series entry is still unreleased, so it doesn't count
+   against being Caught Up. `comingSoon` can be:
+     true                 no date yet (always unreleased)
+     "Month D, YYYY"      exact date: released from that day
+     "Month YYYY"         released once that month is over
+     "YYYY"               released once that year is over
+   A partial date counts as unreleased until the last day it could mean
+   (the same rule the New Releases page uses), so a book isn't counted as
+   out before it is. Use the exact date whenever it's known, and the book
+   flips to "Released" on its own without editing it here. */
 function isComingSoon(sb) {
   if (!sb.comingSoon) return false;
   if (sb.comingSoon === true) return true;
-  const d = new Date(`${String(sb.comingSoon).replace(/^(\w+)\s+(\d{4})$/, "$1 1, $2")}`);
-  return isNaN(d) || d > new Date();
+  const v = String(sb.comingSoon).trim();
+  const MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+  let released;   // first moment the book counts as out
+  let m;
+  if ((m = /^(\d{4})$/.exec(v))) {
+    released = new Date(+m[1] + 1, 0, 1);
+  } else if ((m = /^([A-Za-z]+)\.?\s+(\d{4})$/.exec(v))) {
+    const mi = MONTHS.findIndex(n => n.startsWith(m[1].toLowerCase().slice(0, 3)));
+    if (mi < 0) return true;
+    released = new Date(+m[2], mi + 1, 1);
+  } else if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v))) {
+    released = new Date(+m[1], +m[2] - 1, +m[3]);
+  } else {
+    const d = new Date(v);
+    if (isNaN(d)) return true;
+    released = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  return new Date() < released;
 }
 
 /* Titles read more than once: logged in `books` this year and also in
@@ -507,8 +530,9 @@ const RATING_LEGEND = [
 /* Multi-book series touched by the 2026 shelf, in reading order.
    Read/unread is computed via findRead() above, not stored per book.
    Entries here are just {title}, plus optional `cover` (a preview image
-   for an unread book), `comingSoon:true` or `comingSoon:"Month YYYY"` (not
-   released yet), or `pubDate:"Month YYYY"` (already released, you just
+   for an unread book), `comingSoon:true`, `comingSoon:"Month D, YYYY"`,
+   `comingSoon:"Month YYYY"` or `comingSoon:"YYYY"` (not released yet; see
+   isComingSoon() for when each one flips, and prefer the exact date), or `pubDate:"Month YYYY"` (already released, you just
    haven't read it — shown on the series pop-up and the Series tab so
    you can see how old a book you're behind on actually is). Only add
    `pubDate` when you actually know it; it's fine to leave off.
@@ -549,7 +573,7 @@ const SERIES = [
     books: [
       {title:"Dungeon Crawler Carl, Vol. 1 (Graphic Novel)"},
       {title:"Dungeon Crawler Carl, Vol. 2 (Graphic Novel)", pubDate:"October 2026"},
-      {title:"Dungeon Crawler Carl, Vol. 3 (Graphic Novel)", comingSoon:"March 2027"}
+      {title:"Dungeon Crawler Carl, Vol. 3 (Graphic Novel)", comingSoon:"March 23, 2027"}
     ]
   },
   {
@@ -610,7 +634,7 @@ const SERIES = [
       {title:"A Court of Frost and Starlight"},
       {title:"A Court of Silver Flames"},
       {title:"A Court of Splintered Harmony", cover:"https://covers.openlibrary.org/b/isbn/9781639739134-L.jpg", pubDate:"October 2026"},
-      {title:"A Court of Forgotten Melody", comingSoon:"January 2027"}
+      {title:"A Court of Forgotten Melody", comingSoon:"January 12, 2027"}
     ]
   },
   {
@@ -631,7 +655,7 @@ const SERIES = [
     books: [
       {title:"First-Time Caller"},
       {title:"And Now, Back to You", cover:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1748482477i/217513554.jpg"},
-      {title:"Longtime Listener", comingSoon:"February 2027"}
+      {title:"Longtime Listener", comingSoon:"February 23, 2027"}
     ]
   },
   {
@@ -747,7 +771,7 @@ const SERIES = [
       {title:"Kingdom of Claw"},
       {title:"Roots of Darkness"},
       {title:"Dawn of the North"},
-      {title:"Embers of Chaos", comingSoon:"May 2027"},
+      {title:"Embers of Chaos", comingSoon:"May 18, 2027"},
       {title:"The Ashen Book 5", comingSoon:true}
     ]
   },
@@ -884,7 +908,7 @@ const SERIES = [
     books: [
       {title:"Quicksilver"},
       {title:"Brimstone"},
-      {title:"Fae & Alchemy Book 3", number:"3", comingSoon:"September 2027"}
+      {title:"Fae & Alchemy Book 3", number:"3", comingSoon:"September 7, 2027"}
     ]
   },
   {
@@ -1027,7 +1051,7 @@ const SERIES = [
     books: [
       {title:"Phantasma"},
       {title:"Enchantra"},
-      {title:"Daemonica", comingSoon:"September 2027"}
+      {title:"Daemonica", comingSoon:"April 13, 2027"}
     ]
   },
   {
