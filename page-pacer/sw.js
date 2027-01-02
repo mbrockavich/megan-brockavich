@@ -1,4 +1,4 @@
-const CACHE = "page-pacer-v14";
+const CACHE = "page-pacer-v15";
 const FILES = ["./index.html", "./manifest.json", "./icons/icon-180.png?v=14", "./icons/icon-192.png?v=14", "./icons/icon-512.png?v=14", "./icons/favicon-32.png?v=14"];
 
 self.addEventListener("install", (event) => {

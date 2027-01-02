@@ -3,8 +3,8 @@
   "short_name": "Page Pacer",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FFF4EE",
-  "theme_color": "#FFF4EE",
+  "background_color": "#5A0F2A",
+  "theme_color": "#5A0F2A",
   "icons": [
     {
       "src": "icons/icon-192.png?v=14",

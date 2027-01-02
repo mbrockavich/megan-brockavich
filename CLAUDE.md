@@ -52,4 +52,7 @@
   (`perDay`). The breakdown card has a pace picker saved as `state.projPace` (null = daily goal).
 - The Currently reading stack follows the order of `state.books`. A Reorder button (shown with 2+
   books) turns on up and down arrows on each card; moves skip finished books and save at once.
+- Look (Jan 2, 2027, her ask): stitched style to match the app icon, a burgundy felt page with cream
+  linen cards edged in dashed pink thread. The look lives in the palette at the top of the style block
+  and the "Stitched theme" rules at its end. Icons in page-pacer/icons come from her stitched book stack picture.
 - Bump `CACHE` in page-pacer/sw.js on every change.

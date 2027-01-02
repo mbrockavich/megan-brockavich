@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Page Pacer</title>
-<meta name="theme-color" content="#FFF4EE" />
+<meta name="theme-color" content="#5A0F2A" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Page Pacer" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=14" />
@@ -17,30 +17,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #FFF4EE;
-    --paper: #FFFFFF;
-    --blush: #FBE1E8;
-    --blush-2: #F7C6D3;
-    --rose: #D4537E;
-    --rose-deep: #B23F67;
-    --sage: #DCEBD5;
-    --sage-deep: #5E8A57;
-    --butter: #FFF0C7;
-    --butter-deep: #B8862B;
-    --lilac: #E9E1F7;
-    --ink: #4A3540;
-    --ink-soft: #8C7380;
-    --line: #F1DCE2;
-    --shadow: 0 6px 22px rgba(180, 90, 120, 0.12);
+    --felt: #5A0F2A;
+    --felt-deep: #3F0A1E;
+    --cream: #F7E4DA;
+    --paper: #FCF0E8;
+    --blush: #F5D0D6;
+    --blush-2: #E8A3B3;
+    --rose: #B0355F;
+    --rose-deep: #7D1838;
+    --sage: #F8DCCB;
+    --sage-deep: #94462C;
+    --butter: #F9E3C6;
+    --butter-deep: #9A5A1C;
+    --lilac: #EFCFDA;
+    --ink: #4A1226;
+    --ink-soft: #8A5363;
+    --line: #EBC6CC;
+    --thread: rgba(176, 53, 95, 0.55);
+    --shadow: 0 6px 18px rgba(25, 0, 10, 0.35);
     --r: 22px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { background: var(--cream); }
+  html { background: var(--felt-deep); }
   body {
-    background:
-      radial-gradient(circle at 12% 0%, #FDE3EA 0, transparent 38%),
-      radial-gradient(circle at 100% 30%, #EFE6FB 0, transparent 35%),
-      var(--cream);
+    background-color: var(--felt);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.09) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px),
+      radial-gradient(circle at 50% -10%, #7E1B3E 0, transparent 55%);
     color: var(--ink);
     font-family: 'Nunito', system-ui, sans-serif;
     min-height: 100vh;
@@ -250,6 +254,37 @@
     .ring .big { font-size: 2rem; }
     .pace-box .n { font-size: 1.6rem; }
   }
+  /* Stitched theme (Jan 2027): burgundy felt page, cream linen patches with dashed thread stitching, like the app icon. */
+  .card, .book, .sheet, .toggle, .seg, .live, .result, .proj-row {
+    background-image:
+      repeating-linear-gradient(0deg, rgba(125,24,56,0.03) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(125,24,56,0.025) 0 1px, transparent 1px 3px);
+  }
+  .card, .book { outline: 2px dashed var(--thread); outline-offset: -7px; border: 3px solid #E9C7C0; }
+  .card { padding: 20px; }
+  .book { padding: 14px; }
+  .sheet { border-top: 3px solid #E9C7C0; outline: 2px dashed var(--thread); outline-offset: -8px; }
+  .brand h1 { color: #F8D5DC; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+  .brand .sub, .home { color: #E7AABB; }
+  .section-h h3 { color: #F8D5DC; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+  .shelf small { color: #EBB9C6; }
+  .icon-btn { background: var(--paper); color: var(--rose-deep); outline: 1.5px dashed var(--thread); outline-offset: -5px; }
+  .section-h .sort-btn { outline: 1.5px dashed var(--thread); outline-offset: -4px; }
+  .fab, .btn.primary { background: var(--rose-deep); outline: 2px dashed rgba(248, 213, 220, 0.75); outline-offset: -6px; }
+  .fab { box-shadow: 0 10px 24px rgba(20, 0, 8, 0.5); border: 2px solid #C4587A; }
+  .btn.soft, .step, .mv button { outline: 1.5px dashed var(--thread); outline-offset: -5px; }
+  .bar i, .prog i, .pace-pick button.on, .seg input:checked + span, .switch input:checked + i {
+    background-image: repeating-linear-gradient(115deg, rgba(255,255,255,0.13) 0 2px, transparent 2px 5px);
+  }
+  .bar.hit i { background: linear-gradient(180deg, #CF6F8A, var(--rose)); }
+  .bar.future { background: #F9E6E6; }
+  .prog em { background: #DC8FA4; }
+  .pill { color: var(--rose-deep); }
+  .club-note { color: var(--rose-deep); }
+  .week, details { border-top: 2px dashed var(--line); }
+  .scrim { background: rgba(30, 0, 12, 0.5); }
+  .toast { background: var(--rose-deep); outline: 1.5px dashed rgba(248, 213, 220, 0.7); outline-offset: -4px; }
+  .cover { box-shadow: inset 4px 0 0 rgba(0,0,0,0.12), 0 4px 10px rgba(30,0,12,0.35); }
 </style>
 </head>
 <body>
@@ -271,8 +306,8 @@
     <div class="today">
       <div class="ring">
         <svg viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="50" fill="none" stroke="#FBE1E8" stroke-width="13" />
-          <circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#D4537E" stroke-width="13" stroke-linecap="round"
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#F5D0D6" stroke-width="13" />
+          <circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#B0355F" stroke-width="13" stroke-linecap="round"
                   stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset .8s ease" />
         </svg>
         <div class="num"><div class="big" id="todayPages">0</div><div class="of" id="todayOf">of 100 pages</div></div>
@@ -436,7 +471,7 @@
   "use strict";
   var KEY = "pagePacer.v1";
   var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  var SPINES = ["#E58FA9", "#B69BE0", "#8DB88A", "#E7B357", "#7FAFD6", "#E39A7B"];
+  var SPINES = ["#8E1F45", "#C4587A", "#A3304F", "#CF6F8A", "#6E1431", "#B8466A"];
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- book club ----------
